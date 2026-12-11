@@ -239,14 +239,21 @@ def text_png(path, text, style, size, cy_pct, dark=False, italic=False, cx_pct=5
     img.save(path)
 
 
-def image_png(it, path):
-    """Download the Drive image and place it on a transparent 1080x1920 frame, rounded with a soft shadow."""
-    from PIL import Image, ImageDraw, ImageFilter
+def load_image(it):
+    """An item's picture: a repo file or a Drive file id."""
+    from PIL import Image
     src = os.path.join(ROOT, it['file']) if it.get('file') else os.path.join(WORK, f"dl-{it['drive']}")
     if not os.path.exists(src):
         import gdown
+        os.makedirs(WORK, exist_ok=True)
         gdown.download(id=it['drive'], output=src, quiet=True)
-    im = Image.open(src).convert('RGBA')
+    return Image.open(src)
+
+
+def image_png(it, path):
+    """Download the Drive image and place it on a transparent 1080x1920 frame, rounded with a soft shadow."""
+    from PIL import Image, ImageDraw, ImageFilter
+    im = load_image(it).convert('RGBA')
     if it.get('full'):
         im.resize((W, H)).save(path); return
     w = int(W * float(it.get('w', 80)) / 100); h = int(w * im.height / im.width)
@@ -425,10 +432,18 @@ def render(job, src, outdir):
         dxy = ((float(it.get('fx', it.get('x', 50))) - float(it.get('x', 50))) * W / 100, (float(it.get('fy', it.get('y', 45))) - float(it.get('y', 45))) * H / 100)
         imgs.append((p, a, b, it.get('anim', 'fade'), dxy, crop_png(p)))
 
+    # ranking table: one keyframed PNG stream (ffconcat) laid over the whole video
+    table = None
+    if job.get('table'):
+        import table as tbl
+        table, _n = tbl.build(job['table'], lambda t: src_to_out(t, segs), out_dur, WORK, W, H, FPS, font, load_image)
+
     # every kept piece is its own input, trimmed on its own, so sound and picture can't drift apart
     cmd = ['ffmpeg', '-y', '-v', 'error', '-stats']
     for s, e in segs:
         cmd += ['-ss', f'{s:.4f}', '-t', f'{e - s + 0.2:.4f}', '-i', src]
+    if table:
+        cmd += ['-f', 'concat', '-safe', '0', '-i', table]
     for p, a, b, an, _, _o in imgs:
         cmd += ['-i', p]  # single still frame: overlay repeats it, nothing is buffered
     for p, a, b, _o in overlays:
@@ -444,6 +459,10 @@ def render(job, src, outdir):
             cat += f'[v{i}]'
     fc.append(f"{cat}concat=n={len(segs)}:v=1:a={1 if has_audio else 0}[vc]" + ('[aout]' if has_audio else ''))
     last, base = 'vc', len(segs)
+    if table:
+        fc.append(f"[{base}:v]fps={FPS},format=rgba[tbl]")
+        fc.append(f"[{last}][tbl]overlay=0:0:eof_action=pass[vt]")
+        last, base = 'vt', base + 1
     for k, (p, a, b, an, dxy, (ox, oy)) in enumerate(imgs):
         d = b - a
         fc.append(f"[{base + k}:v]format=rgba[im{k}]")
