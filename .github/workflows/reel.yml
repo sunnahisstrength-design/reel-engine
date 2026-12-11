@@ -76,7 +76,8 @@ jobs:
           DRIVE_UPLOAD_URL: ${{ secrets.DRIVE_UPLOAD_URL }}
         run: |
           set -o pipefail
-          python render.py ${{ matrix.file }} 2>&1 | grep -v 'frame=' | tail -200 > _out/run-log-${{ matrix.id }}.txt
+          (while sleep 15; do echo "mem: $(free -m | awk 'NR==2{print $3"/"$2" MB"}') disk: $(df -h /tmp | awk 'NR==2{print $4}') free"; done) &
+          python -u render.py ${{ matrix.file }} 2>&1 | grep --line-buffered -v 'frame=' | tee _out/run-log-${{ matrix.id }}.txt | tail -c 2000000
       - uses: actions/upload-artifact@v4
         if: always()
         with:

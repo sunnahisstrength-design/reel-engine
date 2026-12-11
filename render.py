@@ -432,6 +432,7 @@ def render(job, src, outdir):
     table = None
     if job.get('table'):
         import table as tbl
+        print('building table overlay', flush=True)
         table, _n = tbl.build(job['table'], lambda t: src_to_out(t, segs), out_dur, WORK, W, H, FPS, font, load_image)
 
     # every kept piece is its own input, trimmed on its own, so sound and picture can't drift apart
