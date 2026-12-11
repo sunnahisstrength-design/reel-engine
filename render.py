@@ -242,11 +242,7 @@ def text_png(path, text, style, size, cy_pct, dark=False, italic=False, cx_pct=5
 def load_image(it):
     """An item's picture: a repo file or a Drive file id."""
     from PIL import Image
-    src = os.path.join(ROOT, it['file']) if it.get('file') else os.path.join(WORK, f"dl-{it['drive']}")
-    if not os.path.exists(src):
-        import gdown
-        os.makedirs(WORK, exist_ok=True)
-        gdown.download(id=it['drive'], output=src, quiet=True)
+    src = os.path.join(ROOT, it['file']) if it.get('file') else get_video(it['drive'])  # same Drive download path as videos
     return Image.open(src)
 
 
