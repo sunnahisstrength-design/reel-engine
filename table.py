@@ -3,7 +3,7 @@ then flies into its row and stays there.
 
 job["table"] = {
   "items": [{"row": 10, "file": "data/img/x.png" | "drive": "<id>", "t": <source seconds>}...],
-  "end": <source seconds, table fades out>  (optional; default: end of video),
+  "start": <source seconds, table slides in> (optional; default 0), "end": <source seconds, table fades out> (optional),
   "x0": 62, "x1": 90, "y0": 8.5, "y1": 63,   # table box, % of frame
   "pop_x": 31, "pop_y": 40, "pop_w": 40, "pop_h": 32,  # big pop-up card: centre, max width and height in %
   "hold": 1.2, "fly": 0.45, "rows": 10
@@ -51,6 +51,7 @@ def build(cfg, to_out, out_dur, work, W, H, FPS, font, load_image):
     ncw = int((X1 - X0) * 0.40)
     hold, fly, pop_in = float(cfg.get('hold', 1.2)), float(cfg.get('fly', 0.45)), 0.28
     end = to_out(float(cfg['end'])) if cfg.get('end') is not None else out_dur + 1
+    start = to_out(float(cfg['start'])) if cfg.get('start') is not None else 0.0
 
     # static table
     tb = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dr = ImageDraw.Draw(tb)
@@ -111,9 +112,9 @@ def build(cfg, to_out, out_dur, work, W, H, FPS, font, load_image):
         return thumbs[it['k']]
 
     def state(t):
-        if t >= end + 0.3:
+        if t >= end + 0.3 or t < start:
             return ('gone',)
-        enter = min(1.0, t / 0.3)
+        enter = min(1.0, (t - start) / 0.3)
         leave = 0.0 if t < end else (t - end) / 0.3
         placed = tuple(it['k'] for it in items if t >= it['t'] + hold + fly)
         act = None
