@@ -5,7 +5,7 @@ job["table"] = {
   "items": [{"row": 10, "file": "data/img/x.png" | "drive": "<id>", "t": <source seconds>}...],
   "end": <source seconds, table fades out>  (optional; default: end of video),
   "x0": 62, "x1": 90, "y0": 8.5, "y1": 63,   # table box, % of frame
-  "pop_x": 31, "pop_y": 40, "pop_w": 40,     # big pop-up card, centre and width in %
+  "pop_x": 31, "pop_y": 40, "pop_w": 40, "pop_h": 32,  # big pop-up card: centre, max width and height in %
   "hold": 1.2, "fly": 0.45, "rows": 10
 }
 Builds keyframe PNGs plus an ffconcat list; render.py overlays it as one input stream.
@@ -90,7 +90,8 @@ def build(cfg, to_out, out_dur, work, W, H, FPS, font, load_image):
 
     def pop_rect(it):
         a = it['im'].height / it['im'].width
-        w = W * cfg.get('pop_w', 40) / 100; h = min(w * a, H * 0.32); w = h / a if w * a > H * 0.32 else w
+        mh = H * cfg.get('pop_h', 32) / 100
+        w = W * cfg.get('pop_w', 40) / 100; h = min(w * a, mh); w = h / a if w * a > mh else w
         return W * cfg.get('pop_x', 31) / 100, H * cfg.get('pop_y', 40) / 100, w, h
 
     def slot_rect(it):
