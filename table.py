@@ -180,7 +180,11 @@ def build(cfg, to_out, out_dur, work, W, H, FPS, font, load_image):
             p = os.path.join(d, f'k{i:05d}.png'); draw(st).save(p, compress_level=1)
             if ck is not None:
                 cache[ck] = p
-        lines += [f"file '{p}'", f'duration {cnt / FPS:.5f}']
+        # split long holds into short entries: a sparse stream makes ffmpeg buffer the main video until the next frame (OOM)
+        while cnt > 0:
+            c = min(cnt, 6)
+            lines += [f"file '{p}'", f'duration {c / FPS:.5f}']
+            cnt -= c
     lines.append(f"file '{p}'")
     lp = os.path.join(d, 'list.ffconcat'); open(lp, 'w').write('\n'.join(lines) + '\n')
     return lp, len(runs)
