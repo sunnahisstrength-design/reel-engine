@@ -11,6 +11,7 @@ Each clip below is a short stretch of the recording, labelled "Clip <k>".
 For every clip, write EXACTLY what is said, word for word, as heard: keep repeated words, restarts, false starts,
 stumbles, cut-off words (end them with "-"), fillers (um, uh), and anything said to someone off camera.
 Do not correct, complete or tidy the speech. If a clip has no clear words, write "(noise)", "(breath)" or "(mumble)".
+Judge each clip only by its own audio: clips are separate, so never carry words over from another clip.
 Return JSON only: {"clips": [{"k": <k>, "text": "..."}]} with one entry per clip, in order."""
 
 def main(cfg_path):
@@ -19,7 +20,7 @@ def main(cfg_path):
     work = '/tmp/ask'; os.makedirs(work, exist_ok=True)
     key = os.environ['GEMINI_API_KEY']; models = gemini_models()[:3]
     res, log = [], []
-    clips = cfg['clips']; step = cfg.get('batch', 40)
+    clips = cfg['clips']; step = 1 if cfg.get('single') else cfg.get('batch', 40)
     for c0 in range(0, len(clips), step):
         parts = [{'text': PROMPT}]
         for k, a, b in clips[c0:c0 + step]:
