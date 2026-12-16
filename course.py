@@ -284,7 +284,12 @@ def part(cfg_path, k):
     try:
         src = source(p['drive_id'])
         if cfg['stage'] == 'transcribe':
-            words = R.words_from_audio(R.load_wav16(src, 'a.wav'))
+            if cfg.get('whisper'):
+                os.environ['WHISPER'] = cfg['whisper']
+            audio16 = R.load_wav16(src, 'a.wav')
+            if cfg.get('save_audio'):  # small mono copy for checking cuts by ear / energy
+                R.sh(['ffmpeg', '-y', '-v', 'error', '-i', os.path.join(R.WORK, 'a.wav'), '-c:a', 'libopus', '-b:a', '24k', os.path.join(outdir, f'p{k}.audio.ogg')])
+            words = R.words_from_audio(audio16)
             json.dump(words, open(os.path.join(outdir, f'p{k}.words.json'), 'w'))
             model, ph, lines, drop = decide(words)
             cut = sorted({i for kk in drop for i in ph[kk]} | {i for i, w in enumerate(words) if w['t'].lower().strip('.,?!') in FILLERS})
