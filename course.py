@@ -306,7 +306,8 @@ def part(cfg_path, k):
             out = os.path.join(R.WORK, f'p{k}.mp4')
             opts = {'lead_in': cfg.get('lead_in', 0.0) if k == 1 else 0.0,
                     'cards': [c for c in cfg.get('cards', []) if c['part'] == k],
-                    'marks': [m for m in cfg.get('marks', []) if m['part'] == k]}
+                    'marks': [m for m in cfg.get('marks', []) if m['part'] == k],
+                    'missed_speech': cfg.get('missed_speech', True), 'keep_upto': cfg.get('keep_upto', 0.0)}
             if cfg['stage'] == 'sample':
                 opts['sample'] = cfg['sample']
             if chunk:

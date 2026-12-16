@@ -293,7 +293,8 @@ def cut_part2(src, words, cut, opts, out):
     kept = [i for i in range(len(words)) if i not in cut]
     voice = Voice(db, words, kept)
     cards = {c['word']: c for c in opts.get('cards', [])}
-    segs, fw = build_segs(words, cut, voice, dur, opts.get('lead_in', 0.0), set(cards))
+    segs, fw = build_segs(words, cut, voice, dur, opts.get('lead_in', 0.0), set(cards),
+                          missed_speech=opts.get('missed_speech', True), keep_upto=opts.get('keep_upto', 0.0))
     # groups split at cards
     plan = []  # ('segs', [...]) / ('card', card)
     for s, f in zip(segs, fw):
