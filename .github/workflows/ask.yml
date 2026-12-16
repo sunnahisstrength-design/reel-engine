@@ -1,0 +1,38 @@
+name: ask
+on:
+  push:
+    branches: [main]
+    paths: ['asks/*.json']
+permissions:
+  contents: write
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Ask
+        env:
+          OUT: ${{ github.workspace }}/_out
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          pip install -q requests
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          for f in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'asks/*.json'); do python ask.py "$f"; done
+      - name: Publish results to the out branch
+        if: always()
+        run: |
+          for try in 1 2 3; do
+            rm -rf /tmp/ob && mkdir -p /tmp/ob && cd /tmp/ob
+            git init -q
+            git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+            if git fetch -q --depth 1 origin out 2>/dev/null; then git checkout -q FETCH_HEAD -- . 2>/dev/null || true; fi
+            cp -r "$GITHUB_WORKSPACE/_out/." . 2>/dev/null || true
+            git checkout -q --orphan out
+            git add -A
+            git -c user.name=reel-bot -c user.email=reel-bot@users.noreply.github.com commit -q -m "ask results ${{ github.sha }}" || true
+            git push -q -f origin out && break
+            sleep 5
+          done
