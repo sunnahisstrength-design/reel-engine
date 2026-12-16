@@ -383,7 +383,13 @@ def cut_part2(src, words, cut, opts, out):
             if c:
                 marks.append({'label': m['label'], 't': c['t']}); continue
         marks.append({'label': m['label'], 't': round(to_out(words[m['word']]['s'] - 0.15), 2)})
+    on_voice = []  # cut edges where the voice is still going (last/first 60 ms above the speech threshold)
+    for (a1, b1), (a2, b2) in zip(segs, segs[1:]):
+        e1 = voice.db[max(0, int(b1 * 50) - 3):int(b1 * 50)]
+        s2 = voice.db[int(a2 * 50):int(a2 * 50) + 3]
+        if (len(e1) and e1.max() > voice.thr + 3) or (len(s2) and s2.max() > voice.thr + 3):
+            on_voice.append([round(b1, 2), round(a2, 2), round(to_out(a2), 2)])
     o = R.probe(out)
-    return {'raw_s': round(dur, 1), 'size': [w, h], 'fps': fr, 'pieces': len(segs), 'cards': card_out, 'marks': marks, 'voice': voice.info,
+    return {'raw_s': round(dur, 1), 'size': [w, h], 'fps': fr, 'pieces': len(segs), 'cuts_on_voice': len(on_voice), 'on_voice': on_voice[:60], 'cards': card_out, 'marks': marks, 'voice': voice.info,
             'out_s': round(float(o['format']['duration']), 2),
             'out_streams': [(x['codec_type'], x.get('duration')) for x in o['streams']]}
