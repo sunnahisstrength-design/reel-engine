@@ -275,7 +275,13 @@ def encode_group(src, full_wav, segs, w, h, fr, out, work):
             i, j = min(n, round(a * SR)), min(n, round(b * SR))
             wi.setpos(i); data = wi.readframes(j - i)
             need = (round(b * SR) - round(a * SR)) * 4
-            wo.writeframes(data + b'\0' * max(0, need - len(data)))
+            data = data + b'\0' * max(0, need - len(data))
+            x = np.frombuffer(data, dtype=np.int16).reshape(-1, 2).astype(np.float32)
+            f = min(len(x) // 2, SR // 200)  # 5 ms fade at each cut: no clicks
+            if f:
+                r = np.linspace(0, 1, f, dtype=np.float32)[:, None]
+                x[:f] *= r; x[-f:] *= r[::-1]
+            wo.writeframes(x.astype(np.int16).tobytes())
     fs = os.path.join(work, 'filter.txt')
     open(fs, 'w').write(f"[0:v]fps={fr},scale={w}:{h},setsar=1,select='{expr}',setpts=N/{fr}/TB[v]")
     sh(['ffmpeg', '-y', '-v', 'error', '-ss', f'{x0:.3f}', '-to', f'{segs[-1][1] + 1:.3f}', '-i', src, '-i', cw, '-filter_complex_script', fs,
@@ -293,8 +299,11 @@ def cut_part2(src, words, cut, opts, out):
     kept = [i for i in range(len(words)) if i not in cut]
     voice = Voice(db, words, kept)
     cards = {c['word']: c for c in opts.get('cards', [])}
-    segs, fw = build_segs(words, cut, voice, dur, opts.get('lead_in', 0.0), set(cards),
-                          missed_speech=opts.get('missed_speech', True), keep_upto=opts.get('keep_upto', 0.0))
+    if opts.get('segs'):  # hand-picked segments (source seconds), cut points already in silence
+        segs = [(max(0.0, a), min(dur, b)) for a, b in opts['segs']]; fw = [None] * len(segs)
+    else:
+        segs, fw = build_segs(words, cut, voice, dur, opts.get('lead_in', 0.0), set(cards),
+                              missed_speech=opts.get('missed_speech', True), keep_upto=opts.get('keep_upto', 0.0))
     # groups split at cards
     plan = []  # ('segs', [...]) / ('card', card)
     for s, f in zip(segs, fw):

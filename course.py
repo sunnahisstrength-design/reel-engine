@@ -308,6 +308,8 @@ def part(cfg_path, k):
                     'cards': [c for c in cfg.get('cards', []) if c['part'] == k],
                     'marks': [m for m in cfg.get('marks', []) if m['part'] == k],
                     'missed_speech': cfg.get('missed_speech', True), 'keep_upto': cfg.get('keep_upto', 0.0)}
+            if os.path.exists(f'course/{name}/p{k}.segs.json'):
+                opts['segs'] = json.load(open(f'course/{name}/p{k}.segs.json'))
             if cfg['stage'] == 'sample':
                 opts['sample'] = cfg['sample']
             if chunk:
