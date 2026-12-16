@@ -21,28 +21,30 @@ def main(cfg_path):
     key = os.environ['GEMINI_API_KEY']; models = gemini_models()[:3]
     res, log = [], []
     clips = cfg['clips']; step = 1 if cfg.get('single') else cfg.get('batch', 40)
-    for c0 in range(0, len(clips), step):
+    def one(c0):
         parts = [{'text': PROMPT}]
         for k, a, b in clips[c0:c0 + step]:
             p = os.path.join(work, f'{k}.ogg')
             subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', f'{max(0, a - 0.25):.2f}', '-to', f'{b + 0.25:.2f}', '-i', cfg['audio'],
                             '-ac', '1', '-c:a', 'libopus', '-b:a', '32k', p], check=True)
             parts += [{'text': f'Clip {k}:'}, {'inline_data': {'mime_type': 'audio/ogg', 'data': base64.b64encode(open(p, 'rb').read()).decode()}}]
-        got = None
         for model in models:
-            for attempt in range(3):
+            for attempt in range(2):
                 try:
-                    r = requests.post(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent', params={'key': key}, timeout=900,
+                    r = requests.post(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent', params={'key': key}, timeout=180,
                                       json={'contents': [{'parts': parts}], 'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.0}})
-                    if r.status_code == 429:
-                        time.sleep(30); continue
+                    if r.status_code in (429, 503):
+                        time.sleep(10); continue
                     r.raise_for_status()
-                    got = json.loads(r.json()['candidates'][0]['content']['parts'][0]['text'])['clips']; break
+                    return json.loads(r.json()['candidates'][0]['content']['parts'][0]['text'])['clips'], model
                 except Exception as e:
-                    log.append(f'{model}: {e}'); time.sleep(5)
-            if got is not None:
-                log.append(f'batch {c0}: {model}'); break
-        res += got or [{'k': k, 'text': 'FAILED'} for k, _, _ in clips[c0:c0 + step]]
+                    log.append(f'{model}: {str(e)[:120]}'); time.sleep(3)
+        return [{'k': k, 'text': 'FAILED'} for k, _, _ in clips[c0:c0 + step]], None
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(cfg.get('workers', 8)) as ex:
+        for got, model in ex.map(one, range(0, len(clips), step)):
+            res += got
+            json.dump({'clips': res, 'log': log}, open(os.path.join(out, f'{name}.result.json'), 'w'), indent=0)
     json.dump({'clips': res, 'log': log}, open(os.path.join(out, f'{name}.result.json'), 'w'), indent=0)
     print('\n'.join(log))
 
