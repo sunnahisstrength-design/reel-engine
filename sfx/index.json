@@ -1,0 +1,684 @@
+{
+ "files": {
+  "sfx/click/ov-2aa20191.wav": {
+   "creator": "Idk564789",
+   "dur": 0.7,
+   "license": "cc0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "provider": "freesound",
+   "query": "click",
+   "source": "https://freesound.org/people/Idk564789/sounds/685878",
+   "tags": {
+    "click": 0.251,
+    "swipe": 0.729,
+    "tick": 0.013,
+    "typing": 0.007
+   },
+   "title": "Click - Sound Effect (HD).mp3",
+   "top": "swipe"
+  },
+  "sfx/click/ov-2b284b3c.wav": {
+   "creator": "Garuda1982",
+   "dur": 3.0,
+   "license": "by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "provider": "freesound",
+   "query": "click",
+   "source": "https://freesound.org/people/Garuda1982/sounds/543181",
+   "tags": {
+    "click": 0.0,
+    "ding": 0.0,
+    "pop": 0.024,
+    "swipe": 0.976
+   },
+   "title": "ink pen cap open close click sound effect",
+   "top": "swipe"
+  },
+  "sfx/click/ov-3d33a9a6.wav": {
+   "creator": "Duisterwho",
+   "dur": 2.51,
+   "license": "cc0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "provider": "freesound",
+   "query": "click",
+   "source": "https://freesound.org/people/Duisterwho/sounds/644213",
+   "tags": {
+    "glitch": 0.0,
+    "impact": 0.0,
+    "notification": 1.0,
+    "pop": 0.0
+   },
+   "title": "Mouse click sound effect - vocal",
+   "top": "notification"
+  },
+  "sfx/click/ov-73a10d1d.wav": {
+   "creator": "GowlerMusic",
+   "dur": 3.0,
+   "license": "by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "provider": "freesound",
+   "query": "click",
+   "source": "https://freesound.org/people/GowlerMusic/sounds/264862",
+   "tags": {
+    "click": 0.0,
+    "ding": 0.0,
+    "glitch": 0.999,
+    "tick": 0.0
+   },
+   "title": "Censor Beep",
+   "top": "glitch"
+  },
+  "sfx/click/ov-7a3bfd3b.wav": {
+   "creator": "deleted_user_7146007",
+   "dur": 2.44,
+   "license": "cc0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "provider": "freesound",
+   "query": "click",
+   "source": "https://freesound.org/people/deleted_user_7146007/sounds/383435",
+   "tags": {
+    "click": 0.014,
+    "pop": 0.0,
+    "swipe": 0.967,
+    "tick": 0.018
+   },
+   "title": "Click Sound Effect 2",
+   "top": "swipe"
+  },
+  "sfx/ding/ov-1d6ba21a.wav": {
+   "creator": "andersmmg",
+   "dur": 0.15,
+   "license": "by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "provider": "freesound",
+   "query": "ding",
+   "source": "https://freesound.org/people/andersmmg/sounds/523424",
+   "tags": {
+    "ding": 0.0,
+    "glitch": 0.0,
+    "notification": 0.943,
+    "swipe": 0.057
+   },
+   "title": "Ding 3",
+   "top": "notification"
+  },
+  "sfx/ding/ov-40c787f4.wav": {
+   "creator": "xtrgamr",
+   "dur": 1.45,
+   "license": "by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "provider": "freesound",
+   "query": "ding",
+   "source": "https://freesound.org/people/xtrgamr/sounds/253546",
+   "tags": {
+    "click": 0.0,
+    "ding": 0.0,
+    "glitch": 1.0,
+    "notification": 0.0
+   },
+   "title": "SCORE COUNT.wav",
+   "top": "glitch"
+  },
+  "sfx/ding/ov-495dd0d7.wav": {
+   "creator": "RoccoGermani",
+   "dur": 3.0,
+   "license": "cc0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "provider": "freesound",
+   "query": "ding",
+   "source": "https://freesound.org/people/RoccoGermani/sounds/591131",
+   "tags": {
+    "bell": 0.0,
+    "ding": 1.0,
+    "notification": 0.0,
+    "swipe": 0.0
+   },
+   "title": "Shine Sound Effect.wav",
+   "top": "ding"
+  },
+  "sfx/ding/ov-6acd800e.wav": {
+   "creator": "smowens",
+   "dur": 3.0,
+   "license": "cc0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "provider": "freesound",
+   "query": "ding",
+   "source": "https://freesound.org/people/smowens/sounds/118633",
+   "tags": {
+    "bell": 0.0,
+    "ding": 1.0,
+    "glitch": 0.0,
+    "notification": 0.0
+   },
+   "title": "Lift Bell.wav",
+   "top": "ding"
+  },
+  "sfx/ding/ov-e418a99b.wav": {
+   "creator": "soundbytez",
+   "dur": 2.25,
+   "license": "by",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "provider": "freesound",
+   "query": "ding",
+   "source": "https://freesound.org/people/soundbytez/sounds/121408",
+   "tags": {
+    "bell": 0.016,
+    "click": 0.0,
+    "ding": 0.984,
+    "tick": 0.0
+   },
+   "title": "finger_cymbals_side05.wav",
+   "top": "ding"
+  },
+  "sfx/pop/ov-0d031aa2.wav": {
+   "creator": "BeezleFM",
+   "dur": 0.18,
+   "license": "by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "provider": "freesound",
+   "query": "pop",
+   "source": "https://freesound.org/people/BeezleFM/sounds/512135",
+   "tags": {
+    "notification": 0.0,
+    "pop": 1.0,
+    "swoosh": 0.0,
+    "whoosh": 0.0
+   },
+   "title": "Pop-up Sound",
+   "top": "pop"
+  },
+  "sfx/pop/ov-0f2793da.wav": {
+   "creator": "SplendidJams",
+   "dur": 0.11,
+   "license": "cc0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "provider": "freesound",
+   "query": "pop",
+   "source": "https://freesound.org/people/SplendidJams/sounds/570459",
+   "tags": {
+    "pop": 1.0,
+    "swoosh": 0.0,
+    "thud": 0.0,
+    "whoosh": 0.0
+   },
+   "title": "Simple Pop Sound Effect",
+   "top": "pop"
+  },
+  "sfx/pop/ov-8a497b13.wav": {
+   "creator": "Ch0cchi",
+   "dur": 0.11,
+   "license": "by",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "provider": "freesound",
+   "query": "pop",
+   "source": "https://freesound.org/people/Ch0cchi/sounds/15348",
+   "tags": {
+    "pop": 1.0,
+    "swoosh": 0.0,
+    "thud": 0.0,
+    "whoosh": 0.0
+   },
+   "title": "BUBBLE POP .wav",
+   "top": "pop"
+  },
+  "sfx/pop/ov-bb937bd7.wav": {
+   "creator": "waveplaySFX",
+   "dur": 0.34,
+   "license": "cc0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "provider": "freesound",
+   "query": "pop",
+   "source": "https://freesound.org/people/waveplaySFX/sounds/246420",
+   "tags": {
+    "click": 0.0,
+    "glitch": 0.998,
+    "notification": 0.0,
+    "swipe": 0.001
+   },
+   "title": "[Media] game sound sfx (short, generic, menu)",
+   "top": "glitch"
+  },
+  "sfx/pop/ov-c37ec0cd.wav": {
+   "creator": "FreqMan",
+   "dur": 1.86,
+   "license": "by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "provider": "freesound",
+   "query": "pop",
+   "source": "https://freesound.org/people/FreqMan/sounds/20060",
+   "tags": {
+    "impact": 0.002,
+    "swoosh": 0.562,
+    "thud": 0.0,
+    "whoosh": 0.436
+   },
+   "title": "whip.wav",
+   "top": "swoosh"
+  },
+  "sfx/riser/ov-0bd7bf60.wav": {
+   "creator": "soneproject",
+   "dur": 3.0,
+   "license": "cc0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "provider": "freesound",
+   "query": "riser",
+   "source": "https://freesound.org/people/soneproject/sounds/334522",
+   "tags": {
+    "notification": 0.0,
+    "riser": 1.0,
+    "swoosh": 0.0,
+    "whoosh": 0.0
+   },
+   "title": "rise-crash.wav",
+   "top": "riser"
+  },
+  "sfx/riser/ov-33d8c379.wav": {
+   "creator": "newlocknew",
+   "dur": 3.0,
+   "license": "by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "provider": "freesound",
+   "query": "riser",
+   "source": "https://freesound.org/people/newlocknew/sounds/497544",
+   "tags": {
+    "boom": 0.016,
+    "impact": 0.966,
+    "thud": 0.018,
+    "whoosh": 0.0
+   },
+   "title": "Swish hit (13lrs).wav",
+   "top": "impact"
+  },
+  "sfx/riser/ov-4cb9dc5a.wav": {
+   "creator": "original_sound",
+   "dur": 3.0,
+   "license": "by",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "provider": "freesound",
+   "query": "riser",
+   "source": "https://freesound.org/people/original_sound/sounds/494981",
+   "tags": {
+    "glitch": 0.012,
+    "impact": 0.0,
+    "riser": 0.987,
+    "whoosh": 0.0
+   },
+   "title": "Risers - Horror Whooshes Tension Builder 1.mp3",
+   "top": "riser"
+  },
+  "sfx/riser/ov-96a9062b.wav": {
+   "creator": "Rizzard",
+   "dur": 1.66,
+   "license": "cc0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "provider": "freesound",
+   "query": "riser",
+   "source": "https://freesound.org/people/Rizzard/sounds/561207",
+   "tags": {
+    "glitch": 0.0,
+    "riser": 1.0,
+    "swoosh": 0.0,
+    "whoosh": 0.0
+   },
+   "title": "Riser",
+   "top": "riser"
+  },
+  "sfx/riser/ov-a9465347.wav": {
+   "creator": "soneproject",
+   "dur": 3.0,
+   "license": "cc0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "provider": "freesound",
+   "query": "riser",
+   "source": "https://freesound.org/people/soneproject/sounds/334525",
+   "tags": {
+    "glitch": 0.0,
+    "notification": 0.0,
+    "riser": 1.0,
+    "whoosh": 0.0
+   },
+   "title": "rise5.wav",
+   "top": "riser"
+  },
+  "sfx/swoosh/ov-0984181c.wav": {
+   "creator": "Vilkas_Sound",
+   "dur": 0.88,
+   "license": "by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "provider": "freesound",
+   "query": "swoosh",
+   "source": "https://freesound.org/people/Vilkas_Sound/sounds/460472",
+   "tags": {
+    "riser": 0.0,
+    "swipe": 0.0,
+    "swoosh": 0.0,
+    "whoosh": 1.0
+   },
+   "title": "VS_Short Whoosh 1.mp3",
+   "top": "whoosh"
+  },
+  "sfx/swoosh/ov-2068f6d9.wav": {
+   "creator": "D4XX",
+   "dur": 0.32,
+   "license": "cc0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "provider": "freesound",
+   "query": "swoosh",
+   "source": "https://freesound.org/people/D4XX/sounds/607252",
+   "tags": {
+    "riser": 0.0,
+    "swipe": 0.0,
+    "swoosh": 0.001,
+    "whoosh": 0.999
+   },
+   "title": "Swoosh 1",
+   "top": "whoosh"
+  },
+  "sfx/swoosh/ov-4d666aac.wav": {
+   "creator": "GregorQuendel",
+   "dur": 3.0,
+   "license": "by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "provider": "freesound",
+   "query": "swoosh",
+   "source": "https://freesound.org/people/GregorQuendel/sounds/421879",
+   "tags": {
+    "boom": 0.575,
+    "impact": 0.087,
+    "thud": 0.245,
+    "whoosh": 0.092
+   },
+   "title": "Fire - Effects - Swooshes - Bursts, evolving",
+   "top": "boom"
+  },
+  "sfx/swoosh/ov-c47f3953.wav": {
+   "creator": "MasterEngine",
+   "dur": 3.0,
+   "license": "cc0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "provider": "freesound",
+   "query": "swoosh",
+   "source": "https://freesound.org/people/MasterEngine/sounds/418002",
+   "tags": {
+    "glitch": 0.0,
+    "notification": 0.997,
+    "riser": 0.003,
+    "swipe": 0.0
+   },
+   "title": "Swoosh FX Loud.wav",
+   "top": "notification"
+  },
+  "sfx/swoosh/ov-d81d654b.wav": {
+   "creator": "D4XX",
+   "dur": 0.64,
+   "license": "cc0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "provider": "freesound",
+   "query": "swoosh",
+   "source": "https://freesound.org/people/D4XX/sounds/607250",
+   "tags": {
+    "riser": 0.0,
+    "swipe": 0.0,
+    "swoosh": 0.0,
+    "whoosh": 1.0
+   },
+   "title": "Swoosh 3",
+   "top": "whoosh"
+  },
+  "sfx/thud/ov-33fba93b.wav": {
+   "creator": "newagesoup",
+   "dur": 2.33,
+   "license": "cc0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "provider": "freesound",
+   "query": "thud",
+   "source": "https://freesound.org/people/newagesoup/sounds/339365",
+   "tags": {
+    "boom": 0.0,
+    "impact": 0.968,
+    "swipe": 0.0,
+    "thud": 0.032
+   },
+   "title": "drop05.wav",
+   "top": "impact"
+  },
+  "sfx/thud/ov-807ecdbb.wav": {
+   "creator": "sgrowe",
+   "dur": 0.82,
+   "license": "cc0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "provider": "freesound",
+   "query": "thud",
+   "source": "https://freesound.org/people/sgrowe/sounds/342530",
+   "tags": {
+    "ding": 0.748,
+    "pop": 0.001,
+    "riser": 0.001,
+    "thud": 0.25
+   },
+   "title": "Light Thud 4",
+   "top": "ding"
+  },
+  "sfx/thud/ov-92496458.wav": {
+   "creator": "newagesoup",
+   "dur": 2.27,
+   "license": "cc0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "provider": "freesound",
+   "query": "thud",
+   "source": "https://freesound.org/people/newagesoup/sounds/339359",
+   "tags": {
+    "boom": 0.001,
+    "impact": 0.981,
+    "pop": 0.0,
+    "thud": 0.018
+   },
+   "title": "drop03.wav",
+   "top": "impact"
+  },
+  "sfx/thud/ov-a3d0735c.wav": {
+   "creator": "sgrowe",
+   "dur": 0.91,
+   "license": "cc0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "provider": "freesound",
+   "query": "thud",
+   "source": "https://freesound.org/people/sgrowe/sounds/342533",
+   "tags": {
+    "boom": 0.012,
+    "ding": 0.0,
+    "impact": 0.0,
+    "thud": 0.988
+   },
+   "title": "Light Thud 1",
+   "top": "thud"
+  },
+  "sfx/thud/ov-c73fcf52.wav": {
+   "creator": "newagesoup",
+   "dur": 0.4,
+   "license": "cc0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "provider": "freesound",
+   "query": "thud",
+   "source": "https://freesound.org/people/newagesoup/sounds/339364",
+   "tags": {
+    "riser": 0.037,
+    "swipe": 0.788,
+    "swoosh": 0.018,
+    "whoosh": 0.156
+   },
+   "title": "drop06.wav",
+   "top": "swipe"
+  },
+  "sfx/typing/ov-2c1e5d2a.wav": {
+   "creator": "Caitlin_100",
+   "dur": 3.0,
+   "license": "cc0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "provider": "freesound",
+   "query": "typing",
+   "source": "https://freesound.org/people/Caitlin_100/sounds/365543",
+   "tags": {
+    "click": 0.741,
+    "pop": 0.147,
+    "swipe": 0.049,
+    "tick": 0.063
+   },
+   "title": "Typing on an iPhone.mp3",
+   "top": "click"
+  },
+  "sfx/typing/ov-2ec994cb.wav": {
+   "creator": "hykenfreak",
+   "dur": 3.0,
+   "license": "by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "provider": "freesound",
+   "query": "typing",
+   "source": "https://freesound.org/people/hykenfreak/sounds/248181",
+   "tags": {
+    "boom": 0.96,
+    "glitch": 0.007,
+    "notification": 0.018,
+    "riser": 0.01
+   },
+   "title": "Transformers Type SFX",
+   "top": "boom"
+  },
+  "sfx/typing/ov-4120e44d.wav": {
+   "creator": "LloydEvans09",
+   "dur": 0.1,
+   "license": "cc0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "provider": "freesound",
+   "query": "typing",
+   "source": "https://freesound.org/people/LloydEvans09/sounds/185828",
+   "tags": {
+    "ding": 0.002,
+    "notification": 0.001,
+    "pop": 0.06,
+    "swipe": 0.935
+   },
+   "title": "Little thing",
+   "top": "swipe"
+  },
+  "sfx/typing/ov-d3408503.wav": {
+   "creator": "hykenfreak",
+   "dur": 3.0,
+   "license": "by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "provider": "freesound",
+   "query": "typing",
+   "source": "https://freesound.org/people/hykenfreak/sounds/248182",
+   "tags": {
+    "boom": 0.521,
+    "glitch": 0.275,
+    "impact": 0.173,
+    "riser": 0.027
+   },
+   "title": "Transformers Type SFX 2",
+   "top": "boom"
+  },
+  "sfx/typing/ov-e6f5b053.wav": {
+   "creator": "hykenfreak",
+   "dur": 3.0,
+   "license": "by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "provider": "freesound",
+   "query": "typing",
+   "source": "https://freesound.org/people/hykenfreak/sounds/331621",
+   "tags": {
+    "impact": 0.001,
+    "swoosh": 0.287,
+    "thud": 0.0,
+    "whoosh": 0.712
+   },
+   "title": "Flame Ignition",
+   "top": "whoosh"
+  },
+  "sfx/whoosh/ov-24206cf1.wav": {
+   "creator": "FreqMan",
+   "dur": 3.0,
+   "license": "by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "provider": "freesound",
+   "query": "whoosh",
+   "source": "https://freesound.org/people/FreqMan/sounds/25076",
+   "tags": {
+    "riser": 0.0,
+    "swipe": 0.0,
+    "swoosh": 0.0,
+    "whoosh": 1.0
+   },
+   "title": "whoosh07.wav",
+   "top": "whoosh"
+  },
+  "sfx/whoosh/ov-547ca133.wav": {
+   "creator": "FreqMan",
+   "dur": 3.0,
+   "license": "by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "provider": "freesound",
+   "query": "whoosh",
+   "source": "https://freesound.org/people/FreqMan/sounds/25073",
+   "tags": {
+    "riser": 0.0,
+    "swipe": 0.0,
+    "swoosh": 0.0,
+    "whoosh": 1.0
+   },
+   "title": "whoosh04.wav",
+   "top": "whoosh"
+  },
+  "sfx/whoosh/ov-99361e67.wav": {
+   "creator": "Raclure",
+   "dur": 0.52,
+   "license": "cc0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "provider": "freesound",
+   "query": "whoosh",
+   "source": "https://freesound.org/people/Raclure/sounds/405553",
+   "tags": {
+    "riser": 0.024,
+    "swipe": 0.0,
+    "swoosh": 0.92,
+    "whoosh": 0.056
+   },
+   "title": "Fading/whooshing sound effect",
+   "top": "swoosh"
+  },
+  "sfx/whoosh/ov-d541f407.wav": {
+   "creator": "Electroviolence",
+   "dur": 3.0,
+   "license": "cc0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "provider": "freesound",
+   "query": "whoosh",
+   "source": "https://freesound.org/people/Electroviolence/sounds/234555",
+   "tags": {
+    "boom": 0.692,
+    "impact": 0.307,
+    "thud": 0.001,
+    "whoosh": 0.0
+   },
+   "title": "Swoosh Explosion",
+   "top": "boom"
+  },
+  "sfx/whoosh/ov-f24cc60c.wav": {
+   "creator": "tyops",
+   "dur": 3.0,
+   "license": "by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "provider": "freesound",
+   "query": "whoosh",
+   "source": "https://freesound.org/people/tyops/sounds/250843",
+   "tags": {
+    "bell": 0.0,
+    "glitch": 0.0,
+    "notification": 0.0,
+    "riser": 1.0
+   },
+   "title": "Spaceship",
+   "top": "riser"
+  }
+ }
+}
