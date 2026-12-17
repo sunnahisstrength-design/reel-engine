@@ -1,0 +1,55 @@
+name: sfx
+# Fill the sound-effect library: Openverse search -> clean to mono 48 kHz -16 LUFS -> CLAP tags -> commit sfx/ to main.
+on:
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: 'comma-separated tags to fetch'
+        default: 'whoosh,swoosh,click,pop,typing,thud,riser,ding'
+      per_tag:
+        description: 'files per tag'
+        default: '5'
+  push:
+    branches: [main]
+    paths: ['sfx/fetch.json']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install
+        run: |
+          pip install -q requests numpy "transformers>=4.48,<5" --extra-index-url https://download.pytorch.org/whl/cpu "torch==2.8.*"
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: clap-v1
+      - name: Fetch and tag
+        env:
+          OPENVERSE_CLIENT_ID: ${{ secrets.OPENVERSE_CLIENT_ID }}
+          OPENVERSE_CLIENT_SECRET: ${{ secrets.OPENVERSE_CLIENT_SECRET }}
+          WORK: /tmp/reel
+        run: |
+          tags="${{ github.event.inputs.tags }}"; per="${{ github.event.inputs.per_tag }}"
+          if [ -f sfx/fetch.json ] && [ -z "$tags" ]; then
+            tags=$(python3 -c "import json;print(','.join(json.load(open('sfx/fetch.json'))['tags']))")
+            per=$(python3 -c "import json;print(json.load(open('sfx/fetch.json')).get('per_tag',5))")
+          fi
+          python -u sfx.py fetch "${tags:-whoosh,swoosh,click,pop,typing,thud,riser,ding}" "${per:-5}"
+      - name: Commit the library
+        run: |
+          git add sfx
+          git -c user.name=reel-bot -c user.email=reel-bot@users.noreply.github.com commit -q -m "SFX library: fetch + CLAP tags" || exit 0
+          for try in $(seq 1 25); do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && break
+            sleep $((3 + RANDOM % 8))
+          done

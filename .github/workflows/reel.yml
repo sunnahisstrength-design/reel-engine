@@ -27,8 +27,9 @@ jobs:
           inc = []
           for f in sys.argv[1:]:
               j = json.load(open(f))
-              heavy = j.get('step') != 'render' or bool(j.get('verify')) or (j.get('cut_mode', 'natural') == 'natural' and j.get('recover', True))
-              inc.append({'file': f, 'id': f.split('/')[-1][:-5], 'drive': j.get('drive_id', 'none'), 'heavy': 'yes' if heavy else 'no'})
+              ref = bool(j.get('ref_url') or j.get('ref_drive_id')) and not (j.get('step') == 'render' and j.get('ref_style'))
+              heavy = ref or j.get('step') != 'render' or bool(j.get('verify')) or (j.get('cut_mode', 'natural') == 'natural' and j.get('recover', True))
+              inc.append({'file': f, 'id': f.split('/')[-1][:-5], 'drive': j.get('drive_id', 'none'), 'heavy': 'yes' if heavy else 'no', 'ref': 'yes' if ref else 'no'})
           print('matrix=' + json.dumps({'include': inc}))
           print('count=' + str(len(inc)))
           PY
@@ -55,7 +56,17 @@ jobs:
           else
             pip install -q -r requirements-render.txt 2>&1 | tail -20 > _out/install-${{ matrix.id }}.txt
           fi
+          pip install -q -U yt-dlp 2>&1 | tail -3 >> _out/install-${{ matrix.id }}.txt  # fresh every run: sites break old versions
+          if [ "${{ matrix.ref }}" = "yes" ]; then
+            pip install -q "earshot[listen] @ git+https://github.com/Leonxlnx/earshot" 2>&1 | tail -5 >> _out/install-${{ matrix.id }}.txt
+          fi
           which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Cache earshot listening models
+        if: matrix.ref == 'yes'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/earshot
+          key: earshot-v1
       - name: Cache speech model
         if: matrix.heavy == 'yes'
         uses: actions/cache@v4
@@ -74,6 +85,7 @@ jobs:
           OUT: ${{ github.workspace }}/_out
           WORK: /tmp/reel
           DRIVE_UPLOAD_URL: ${{ secrets.DRIVE_UPLOAD_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           set -o pipefail
           (while sleep 15; do echo "mem: $(free -m | awk 'NR==2{print $3"/"$2" MB"}') disk: $(df -h /tmp | awk 'NR==2{print $4}') free"; done) &
@@ -96,7 +108,7 @@ jobs:
           path: _out
       - name: Publish results to the out branch
         run: |
-          for try in 1 2 3; do
+          for try in $(seq 1 25); do  # parallel runs collide on the out branch
             rm -rf /tmp/ob && mkdir -p /tmp/ob && cd /tmp/ob
             git init -q
             git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
@@ -107,5 +119,5 @@ jobs:
             git add -A
             git -c user.name=reel-bot -c user.email=reel-bot@users.noreply.github.com commit -q -m "results ${{ github.sha }}" || true
             git push -q -f origin out && break
-            sleep 5
+            sleep $((3 + RANDOM % 8))
           done

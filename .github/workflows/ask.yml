@@ -24,7 +24,7 @@ jobs:
       - name: Publish results to the out branch
         if: always()
         run: |
-          for try in 1 2 3; do
+          for try in $(seq 1 25); do
             rm -rf /tmp/ob && mkdir -p /tmp/ob && cd /tmp/ob
             git init -q
             git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
@@ -34,5 +34,5 @@ jobs:
             git add -A
             git -c user.name=reel-bot -c user.email=reel-bot@users.noreply.github.com commit -q -m "ask results ${{ github.sha }}" || true
             git push -q -f origin out && break
-            sleep 5
+            sleep $((3 + RANDOM % 8))
           done

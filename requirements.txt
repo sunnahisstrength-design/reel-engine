@@ -8,3 +8,4 @@ nltk
 numpy>=2.1
 gdown>=5.2
 pillow>=10
+pillow-heif>=0.18

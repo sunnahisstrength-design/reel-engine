@@ -241,9 +241,14 @@ def text_png(path, text, style, size, cy_pct, dark=False, italic=False, cx_pct=5
 
 def load_image(it):
     """An item's picture: a repo file or a Drive file id."""
-    from PIL import Image
+    from PIL import Image, ImageOps
+    try:
+        import pillow_heif
+        pillow_heif.register_heif_opener()  # iPhone HEIC photos
+    except ImportError:
+        pass
     src = os.path.join(ROOT, it['file']) if it.get('file') else get_video(it['drive'])  # same Drive download path as videos
-    return Image.open(src)
+    return ImageOps.exif_transpose(Image.open(src))
 
 
 def image_png(it, path):
@@ -277,6 +282,36 @@ def crop_png(path):
 
 
 LAST_EDGE_REPORT = {}
+LAST_BEATS = {}
+
+
+def zoom_filter(zooms, out_dur):
+    """zoompan expression for punch-ins / slow pushes. zooms: [{a, b, scale, kind}] in output seconds."""
+    zs = sorted((z for z in zooms if z['b'] - z['a'] > 0.1), key=lambda z: z['a'])
+    expr = '1'
+    for z in reversed(zs):
+        sc, a, b = float(z.get('scale', 1.12)), z['a'], z['b']
+        v = f"(1+{sc - 1:.4f}*min(1,(it-{a:.3f})/{max(0.3, b - a):.3f}))" if z.get('kind') == 'slow-push' else f'{sc:.4f}'
+        expr = f"if(between(it,{a:.3f},{b:.3f}),{v},{expr})"
+    return (f"zoompan=z='{expr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS}")
+
+
+def auto_zooms(segs, cfg, out_dur):
+    """Punch in on every other cut, at least every_s apart (jump-cut style), holding until the next cut."""
+    every, sc, kind = float(cfg.get('every_s') or 3.0), float(cfg.get('scale') or 1.12), cfg.get('kind') or 'punch-in'
+    starts, t = [], 0.0
+    for a, b in segs:
+        starts.append(t); t += b - a
+    starts.append(out_dur)
+    out, last, flip = [], -99, False
+    for i in range(len(starts) - 1):
+        a, b = starts[i], starts[i + 1]
+        if a - last < every or b - a < 0.6:
+            continue
+        flip = not flip
+        if flip:
+            out.append({'a': a, 'b': b, 'scale': sc, 'kind': kind}); last = a
+    return out
 
 
 RECOVERED = []
@@ -418,13 +453,18 @@ def render(job, src, outdir):
     # image overlays: full-frame transparent PNGs so they can slide
     imgs = []
     for k, it in enumerate(job.get('items') or []):
-        if it.get('type', 'image') != 'image' or not (it.get('drive') or it.get('file')):
+        typ = it.get('type', 'image')
+        if not ((typ == 'image' and (it.get('drive') or it.get('file'))) or (typ == 'card' and (it.get('html') or it.get('text')))):
             continue
         a, b = src_to_out(float(it['s']), segs), src_to_out(float(it['e']), segs)
         if b - a < 0.2:
             continue
         p = os.path.join(tmp, f'img{k:03d}.png')
-        image_png(it, p)
+        if typ == 'card':
+            import cards
+            cards.card_png(it, p, W, H, WORK)
+        else:
+            image_png(it, p)
         dxy = ((float(it.get('fx', it.get('x', 50))) - float(it.get('x', 50))) * W / 100, (float(it.get('fy', it.get('y', 45))) - float(it.get('y', 45))) * H / 100)
         imgs.append((p, a, b, it.get('anim', 'fade'), dxy, crop_png(p)))
 
@@ -456,6 +496,13 @@ def render(job, src, outdir):
             cat += f'[v{i}]'
     fc.append(f"{cat}concat=n={len(segs)}:v=1:a={1 if has_audio else 0}[vc]" + ('[aout]' if has_audio else ''))
     last, base = 'vc', len(segs)
+    zooms = [{'a': src_to_out(float(z['s']), segs), 'b': src_to_out(float(z['e']), segs), 'scale': z.get('scale', 1.12), 'kind': z.get('kind')}
+             for z in (job.get('zooms') or [])]
+    if job.get('zoom_auto'):
+        zooms += auto_zooms(segs, job['zoom_auto'], out_dur)
+    if zooms:
+        fc.append(f"[vc]{zoom_filter(zooms, out_dur)},setsar=1[vz]")
+        last = 'vz'
     if table:
         fc.append(f"[{base}:v]fps={FPS},format=rgba[tbl]")
         fc.append(f"[{last}][tbl]overlay=0:0:eof_action=pass[vt]")
@@ -489,9 +536,45 @@ def render(job, src, outdir):
     cmd += ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '30', '-pix_fmt', 'yuv420p', '-r', str(FPS), '-movflags', '+faststart', preview]
     sh(cmd)
     sh(['ffmpeg', '-y', '-v', 'error', '-i', final, '-vf', f'fps=1/{max(out_dur / 8, 0.5):.3f},scale=270:480,tile=8x1', '-frames:v', '1', os.path.join(outdir, 'sheet.jpg')])
-    json.dump({'segments': segs, 'captions': cap_list, 'out_dur': out_dur}, open(os.path.join(outdir, 'timeline.json'), 'w'))
+    joins, t = [], 0.0
+    for a, b in segs[:-1]:
+        t += b - a; joins.append(round(t, 3))
+    LAST_BEATS.clear()
+    LAST_BEATS.update({'hook': [0.05] if (hook.get('text') or '').strip() else [], 'item-pop': [round(x[1], 3) for x in imgs],
+                       'graphic': [round(x[1], 3) for x in imgs], 'zoom': [round(z['a'], 3) for z in zooms], 'transition': joins,
+                       'text-in': [c['a'] for c in cap_list], 'emphasis': [], 'other': []})
+    for e in job.get('beats') or []:  # hand-placed beats: {"t": source seconds, "on": "emphasis"}
+        LAST_BEATS.setdefault(e.get('on', 'emphasis'), []).append(round(src_to_out(float(e['t']), segs), 3))
+    json.dump({'segments': segs, 'captions': cap_list, 'out_dur': out_dur, 'zooms': zooms, 'beats': LAST_BEATS},
+              open(os.path.join(outdir, 'timeline.json'), 'w'))
     return {'raw_s': round(dur, 2), 'final_s': out_dur, 'pieces': len(segs), 'captions': len(cap_list),
             'final_mb': round(os.path.getsize(final) / 1048576, 1), 'preview_mb': round(os.path.getsize(preview) / 1048576, 1)}, segs
+
+
+def finish_sound(job, final, outdir, out_dur):
+    """SFX matched to the reference (or listed by hand), then the whole mix to -14 LUFS. Rebuilds preview + sheet."""
+    import sfx
+    ev = []
+    if isinstance(job.get('sfx'), list):  # [{"t": output seconds, "tag": "whoosh"} or {"file": "sfx/..."}]
+        used = {}
+        for e in job['sfx']:
+            f = e.get('file') or sfx.pick(e.get('tag', 'whoosh'), used)
+            if f:
+                ev.append({'t': float(e['t']), 'file': f, 'tag': e.get('tag'), 'gain': float(e.get('gain', 0.32))})
+    elif job.get('sfx') == 'auto' and job.get('ref_style'):
+        st = dict(job['ref_style']); st.setdefault('ref_duration', (job.get('ref_style') or {}).get('ref_duration'))
+        ev = sfx.plan(st, LAST_BEATS, out_dur)
+    lufs = job.get('lufs', -14)
+    if not ev and lufs is None:
+        return {'sfx': 0}
+    mixed = final + '.mixed.mp4'
+    res = sfx.mix(final, ev, mixed, float(lufs if lufs is not None else -14))
+    os.replace(mixed, final)
+    res['events'] = ev
+    preview = os.path.join(outdir, 'preview.mp4')
+    sh(['ffmpeg', '-y', '-v', 'error', '-i', final, '-vf', 'scale=540:960', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '30',
+        '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', preview])
+    return res
 
 
 def check(final, words, segs, verify=True):
@@ -580,6 +663,15 @@ def main(job_path):
                 done.append({'id': fid, 'status': r.status_code})
             status['moved'] = done; status['ok'] = all(d['status'] == 200 for d in done)
             raise StopIteration
+        if job.get('step') in ('ref', 'transcribe') and (job.get('ref_url') or job.get('ref_drive_id')):
+            import refstyle
+            try:
+                status['ref'] = refstyle.analyse(job, outdir)['suggest']
+            except Exception as e:
+                status['ref_error'] = str(e)[:500]
+            if job['step'] == 'ref':
+                status['ok'] = 'ref_error' not in status
+                raise StopIteration
         src = get_video(job['drive_id'])
         info = probe(src)
         v = next(s for s in info['streams'] if s['codec_type'] == 'video')
@@ -601,13 +693,29 @@ def main(job_path):
                 rows = -(-n // 8)
                 sh(['ffmpeg', '-y', '-v', 'error', '-i', src, '-vf', f'fps={n}/{dur:.3f},scale=220:-2,tile=8x{rows}',
                     '-frames:v', '1', '-q:v', '4', os.path.join(outdir, 'frames.jpg')])
+        elif job.get('step') == 'ref':
+            pass
         elif job.get('step') == 'render':
+            if (job.get('ref_url') or job.get('ref_drive_id')) and not job.get('ref_style'):
+                import refstyle
+                job['ref_style'] = refstyle.analyse(job, outdir)['suggest']
             status['result'], segs = render(job, src, outdir)
+            final = os.path.join(outdir, 'final.mp4')
+            status['sound'] = finish_sound(job, final, outdir, status['result']['final_s'])
+            if job.get('listen', True) and os.environ.get('GEMINI_API_KEY'):
+                try:
+                    import listen
+                    status['listen'] = listen.check(final, WORK)
+                except Exception as e:
+                    status['listen'] = {'ok': None, 'error': str(e)[:300]}
             status['check'] = check(os.path.join(outdir, 'final.mp4'), job['words'], segs, bool(job.get('verify')))
             status['edges'] = dict(LAST_EDGE_REPORT)
             status['recovered'] = list(RECOVERED)
             status['segs'] = [[round(a, 3), round(b, 3)] for a, b in segs]
-            if job.get('drive_folder'):
+            held = status.get('listen', {}).get('ok') is False and not job.get('deliver_anyway')
+            if held:
+                status['delivery'] = 'held: the listening check flagged problems (see listen.issues). Fix them, or set deliver_anyway.'
+            if job.get('drive_folder') and not held:
                 status['drive'] = drive_upload(os.path.join(outdir, 'final.mp4'), job.get('drive_name', job_id + '.mp4'), job['drive_folder'])
                 if job.get('drive_parent'):  # put the video's folder where the owner keeps it
                     status['drive_move'] = drive_move(drive_parent_of(status['drive']), job['drive_parent'])
