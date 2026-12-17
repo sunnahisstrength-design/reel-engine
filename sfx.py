@@ -171,7 +171,7 @@ def plan(style, beats, out_dur):
         return []
     ref_dur = float(style.get('ref_duration') or out_dur) or out_dur
     budget = max(1, round((style.get('sfx_count') or len(smap)) * out_dur / ref_dur))
-    prio = ['hook', 'item-pop', 'graphic', 'text-in', 'zoom', 'transition', 'emphasis', 'other']
+    prio = ['hook', 'emphasis', 'item-pop', 'graphic', 'text-in', 'zoom', 'transition', 'other']  # hand-placed beats win
     cands = []
     for rank, kind in enumerate(prio):
         if kind not in smap:
