@@ -4,7 +4,7 @@ and turn that into a style log (out/<id>/ref.json) plus suggested job settings.
 
 Never takes music from the reference: only timings and tags of its sound effects are used.
 """
-import json, os, subprocess
+import json, os, re, subprocess
 
 WORK = os.environ.get('WORK', '/tmp/reel')
 
@@ -68,16 +68,28 @@ def earshot_events(path, outdir):
 def analyse(job, outdir):
     """Download + watch + earshot -> ref.json. Returns the style log."""
     os.makedirs(outdir, exist_ok=True)
-    path = download(job, os.path.join(WORK, 'ref'))
     log = {'source': job.get('ref_url') or ('drive:' + job.get('ref_drive_id', ''))}
+    url = job.get('ref_url') or ''
+    try:
+        path = download(job, os.path.join(WORK, 'ref'))
+    except Exception as e:
+        # the runner can't fetch it; Gemini's API accepts a public YouTube link directly
+        if not re.search(r'(youtube\.com|youtu\.be)/', url):
+            raise
+        path, log['download_error'] = None, str(e)[:300]
     try:
         import gem
-        uri, mime = gem.upload(path, 'video/mp4')
+        uri, mime = gem.upload(path, 'video/mp4') if path else (url, 'video/mp4')
         log['watch'] = gem.ask_json(WATCH_PROMPT, uri, mime)
     except Exception as e:
         log['watch_error'] = str(e)[:500]
         log['watch'] = {}
-    log['earshot'], log['earshot_meta'] = earshot_events(path, outdir)
+    if path:
+        log['earshot'], log['earshot_meta'] = earshot_events(path, outdir)
+    else:
+        log['earshot'], log['earshot_meta'] = [], {'skipped': 'reference not downloaded; sound events come from Gemini only'}
+    if not log['watch'] and not path:
+        raise RuntimeError('Could not use the reference: ' + log.get('download_error', '') + ' ' + log.get('watch_error', ''))
     log['suggest'] = suggest(log)
     json.dump(log, open(os.path.join(outdir, 'ref.json'), 'w'), indent=1)
     return log
