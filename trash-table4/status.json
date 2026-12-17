@@ -1,0 +1,11 @@
+{
+ "job": "trash-table4",
+ "step": "move",
+ "started": "2026-12-11T11:20:06Z",
+ "moves": [],
+ "trashed": [
+  200
+ ],
+ "ok": true,
+ "finished": "2026-12-11T11:20:09Z"
+}

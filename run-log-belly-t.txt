@@ -1,0 +1,19 @@
++ ffmpeg -y -v error -i /tmp/reel/src-1_HnbBpwrgK2gW070UNI6HswTUMLckxD- -vn -ac 1 -ar 16000 /tmp/reel/src16k.wav
+Downloading: "https://download.pytorch.org/torchaudio/models/wav2vec2_fairseq_base_ls960_asr_ls960.pth" to /home/runner/.cache/torch/hub/checkpoints/wav2vec2_fairseq_base_ls960_asr_ls960.pth
+  0%|          | 0.00/360M [00:00<?, ?B/s]  5%|▌         | 18.2M/360M [00:00<00:01, 191MB/s] 16%|█▌        | 57.4M/360M [00:00<00:00, 318MB/s] 27%|██▋       | 99.0M/360M [00:00<00:00, 371MB/s] 38%|███▊      | 137M/360M [00:00<00:00, 383MB/s]  49%|████▊     | 175M/360M [00:00<00:00, 388MB/s] 60%|██████    | 216M/360M [00:00<00:00, 403MB/s] 72%|███████▏  | 260M/360M [00:00<00:00, 420MB/s] 83%|████████▎ | 300M/360M [00:00<00:00, 419MB/s] 96%|█████████▌| 344M/360M [00:00<00:00, 433MB/s]100%|██████████| 360M/360M [00:00<00:00, 399MB/s]
+2026-11-26 23:21:53 - whisperx.alignment - WARNING - Failed to align segment ("and it's good-"): backtrack failed, resorting to original
++ ffmpeg -y -v error -i /tmp/reel/src-1_HnbBpwrgK2gW070UNI6HswTUMLckxD- -vf scale=540:960:force_original_aspect_ratio=increase,crop=540:960,fps=30 -c:v libx264 -preset veryfast -b:v 800k -maxrate 1600k -bufsize 1600k -g 30 -c:a aac -b:a 64k -ac 1 -movflags +faststart /home/runner/work/reel-engine/reel-engine/_out/belly-t/proxy.mp4
+{
+ "job": "belly-t",
+ "step": "transcribe",
+ "started": "2026-11-26T23:20:30Z",
+ "source": {
+  "duration": 170.53,
+  "codec": "h264",
+  "mb": 246.2
+ },
+ "words": 712,
+ "proxy_mb": 18.0,
+ "ok": true,
+ "finished": "2026-11-26T23:23:10Z"
+}

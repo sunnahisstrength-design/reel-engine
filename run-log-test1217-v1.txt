@@ -1,0 +1,147 @@
++ ffmpeg -y -v error -i /tmp/reel/src-1X5rgATY9poDwzw8yGHbX69T3P1-sm63T -vn -ac 1 -ar 16000 /tmp/reel/refine.wav
++ ffmpeg -y -v error -i /tmp/reel/src-1X5rgATY9poDwzw8yGHbX69T3P1-sm63T -vn -af aresample=48000:async=1:first_pts=0 -ac 2 -ar
++ ffmpeg -y -v error -stats -ss 15.5960 -t 6.0640 -i /tmp/reel/src-1X5rgATY9poDwzw8yGHbX69T3P1-sm63T -ss 29.8730 -t 5.0540 -i /tmp/reel/src-1X5rgATY9poDwzw8yGHbX69T3P1-sm63T -ss 38.1220 -t 6.1660 -i /tmp/reel/src-1X5rgATY9poDwzw8yGHbX69T3P1-sm63T -ss 46.3650 -t 3.6050 -i /tmp/reel/src-1X5rgATY9poDwzw8yGHbX69T3P1-sm63T -ss 51.3430 -t 3.1560 -i /tmp/reel/src-1X5rgATY9poDwzw8yGHbX69T3P1-sm63T -ss 58.83
++ ffmpeg -y -v error -i /home/runner/work/reel-engine/reel-engine/_out/test1217-v1/final.mp4 -vf fps=1/7.235,scale=270:480,tile=8x1 -frames:v 1 /home/runner/work/reel-engine/reel-engine/_out/test1217-v1/sheet.jpg
++ ffmpeg -y -v error -i /home/runner/work/reel-engine/reel-engine/_out/test1217-v1/final.mp4 -vf scale=540:960 -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 96k -movflags +faststart /home/runner/work/reel-engine/reel-engine/_out/test1217-v1/preview.mp4
+{
+ "job": "test1217-v1",
+ "step": "render",
+ "started": "2026-12-17T21:46:29Z",
+ "source": {
+  "duration": 163.62,
+  "codec": "hevc",
+  "mb": 800.3
+ },
+ "result": {
+  "raw_s": 163.62,
+  "final_s": 57.882,
+  "pieces": 13,
+  "captions": 68,
+  "final_mb": 20.1,
+  "preview_mb": 3.4
+ },
+ "sound": {
+  "input_lufs": -15.53,
+  "target_lufs": -14.0,
+  "sfx": 4,
+  "events": [
+   {
+    "t": 0.05,
+    "tag": "whoosh",
+    "on": "hook",
+    "file": "sfx/whoosh/ov-547ca133.wav",
+    "gain": 0.32
+   },
+   {
+    "t": 5.864,
+    "tag": "whoosh",
+    "on": "transition",
+    "file": "sfx/whoosh/ov-24206cf1.wav",
+    "gain": 0.32
+   },
+   {
+    "t": 10.718,
+    "tag": "whoosh",
+    "on": "transition",
+    "file": "sfx/swoosh/ov-d81d654b.wav",
+    "gain": 0.32
+   },
+   {
+    "t": 16.684,
+    "tag": "whoosh",
+    "on": "transition",
+    "file": "sfx/whoosh/ov-547ca133.wav",
+    "gain": 0.32
+   }
+  ]
+ },
+ "listen": {
+  "ok": false,
+  "issues": [
+   {
+    "t": 0.5,
+    "kind": "repeat",
+    "heard": "Assalamu alaykum. Assalamu alaykum",
+    "note": "greeting repeated"
+   }
+  ],
+  "model": "gemini-3.8-flash"
+ },
+ "check": {
+  "silences_over_0.35s": 13,
+  "longest_silence_s": 0.73
+ },
+ "edges": {
+  "cuts": 12,
+  "cuts_on_voice": 0,
+  "at_src": [],
+  "thr_db": -44.2
+ },
+ "recovered": [
+  [
+   110.423,
+   "three"
+  ],
+  [
+   110.683,
+   "months."
+  ]
+ ],
+ "segs": [
+  [
+   15.596,
+   21.46
+  ],
+  [
+   29.873,
+   34.727
+  ],
+  [
+   38.122,
+   44.088
+  ],
+  [
+   46.365,
+   49.77
+  ],
+  [
+   51.343,
+   54.299
+  ],
+  [
+   58.831,
+   63.1
+  ],
+  [
+   85.284,
+   88.819
+  ],
+  [
+   93.971,
+   97.865
+  ],
+  [
+   108.382,
+   111.643
+  ],
+  [
+   126.752,
+   131.92
+  ],
+  [
+   139.372,
+   145.45
+  ],
+  [
+   147.443,
+   149.769
+  ],
+  [
+   152.382,
+   158.688
+  ]
+ ],
+ "delivery": "held: the listening check flagged problems (see listen.issues). Fix them, or set deliver_anyway.",
+ "ok": true,
+ "finished": "2026-12-17T21:48:33Z"
+}

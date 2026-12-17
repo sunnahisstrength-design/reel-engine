@@ -1,0 +1,147 @@
++ ffmpeg -y -v error -i /tmp/reel/src-1X5rgATY9poDwzw8yGHbX69T3P1-sm63T -vn -ac 1 -ar 16000 /tmp/reel/refine.wav
++ ffmpeg -y -v error -i /tmp/reel/src-1X5rgATY9poDwzw8yGHbX69T3P1-sm63T -vn -af aresample=48000:async=1:first_pts=0 -ac 2 -ar
++ ffmpeg -y -v error -stats -ss 15.5960 -t 1.3440 -i /tmp/reel/src-1X5rgATY9poDwzw8yGHbX69T3P1-sm63T -ss 17.3020 -t 4.3580 -i /tmp/reel/src-1X5rgATY9poDwzw8yGHbX69T3P1-sm63T -ss 29.8730 -t 5.0540 -i /tmp/reel/src-1X5rgATY9poDwzw8yGHbX69T3P1-sm63T -ss 38.1220 -t 6.1660 -i /tmp/reel/src-1X5rgATY9poDwzw8yGHbX69T3P1-sm63T -ss 46.3650 -t 3.6050 -i /tmp/reel/src-1X5rgATY9poDwzw8yGHbX69T3P1-sm63T -ss 51.34
++ ffmpeg -y -v error -i /home/runner/work/reel-engine/reel-engine/_out/test1217-v2/final.mp4 -vf fps=1/7.162,scale=270:480,tile=8x1 -frames:v 1 /home/runner/work/reel-engine/reel-engine/_out/test1217-v2/sheet.jpg
++ ffmpeg -y -v error -i /home/runner/work/reel-engine/reel-engine/_out/test1217-v2/final.mp4 -vf scale=540:960 -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 96k -movflags +faststart /home/runner/work/reel-engine/reel-engine/_out/test1217-v2/preview.mp4
+{
+ "job": "test1217-v2",
+ "step": "render",
+ "started": "2026-12-17T21:52:13Z",
+ "source": {
+  "duration": 163.62,
+  "codec": "hevc",
+  "mb": 800.3
+ },
+ "result": {
+  "raw_s": 163.62,
+  "final_s": 57.3,
+  "pieces": 14,
+  "captions": 67,
+  "final_mb": 19.8,
+  "preview_mb": 3.3
+ },
+ "sound": {
+  "input_lufs": -15.51,
+  "target_lufs": -14.0,
+  "sfx": 4,
+  "events": [
+   {
+    "t": 0.05,
+    "tag": "whoosh",
+    "on": "hook",
+    "file": "sfx/whoosh/ov-547ca133.wav",
+    "gain": 0.32
+   },
+   {
+    "t": 1.144,
+    "tag": "whoosh",
+    "on": "transition",
+    "file": "sfx/whoosh/ov-24206cf1.wav",
+    "gain": 0.32
+   },
+   {
+    "t": 35.217,
+    "tag": "thud",
+    "on": "emphasis",
+    "file": "sfx/thud/ov-a3d0735c.wav",
+    "gain": 0.32
+   },
+   {
+    "t": 54.319,
+    "tag": "thud",
+    "on": "emphasis",
+    "file": "sfx/thud/ov-807ecdbb.wav",
+    "gain": 0.32
+   }
+  ]
+ },
+ "listen": {
+  "ok": true,
+  "issues": [],
+  "model": "gemini-3.8-flash"
+ },
+ "check": {
+  "silences_over_0.35s": 13,
+  "longest_silence_s": 0.73
+ },
+ "edges": {
+  "cuts": 13,
+  "cuts_on_voice": 1,
+  "at_src": [
+   16.74
+  ],
+  "thr_db": -44.3
+ },
+ "recovered": [
+  [
+   110.423,
+   "three"
+  ],
+  [
+   110.683,
+   "months."
+  ]
+ ],
+ "segs": [
+  [
+   15.596,
+   16.74
+  ],
+  [
+   17.302,
+   21.46
+  ],
+  [
+   29.873,
+   34.727
+  ],
+  [
+   38.122,
+   44.088
+  ],
+  [
+   46.365,
+   49.77
+  ],
+  [
+   51.343,
+   54.299
+  ],
+  [
+   58.831,
+   63.1
+  ],
+  [
+   85.284,
+   88.819
+  ],
+  [
+   93.971,
+   97.865
+  ],
+  [
+   108.382,
+   111.623
+  ],
+  [
+   126.752,
+   131.92
+  ],
+  [
+   139.372,
+   145.45
+  ],
+  [
+   147.443,
+   149.769
+  ],
+  [
+   152.382,
+   158.688
+  ]
+ ],
+ "drive": "1oMRg-i_ZWoWculBNcyPrXiwYCilpd44X",
+ "drive_move": "already there",
+ "ok": true,
+ "finished": "2026-12-17T21:57:04Z"
+}

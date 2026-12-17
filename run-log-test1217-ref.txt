@@ -1,0 +1,38 @@
+{
+ "job": "test1217-ref",
+ "step": "ref",
+ "started": "2026-12-17T14:03:27Z",
+ "ref": {
+  "cap": {
+   "style": "plain",
+   "n": 4,
+   "size": 48,
+   "y": 78.0
+  },
+  "hook_look": {
+   "bg": "white",
+   "italic": false,
+   "y": 78.0,
+   "secs": 2.8,
+   "style": "plain"
+  },
+  "zoom_every_s": 210.98,
+  "zoom_scale": 1.136,
+  "zoom_kind": "punch-in",
+  "ref_duration": 1476.84,
+  "sfx_map": {
+   "hook": "whoosh",
+   "graphic": "whoosh",
+   "transition": "thud",
+   "emphasis": "thud"
+  },
+  "sfx_count": 15,
+  "pacing": {
+   "cuts_per_min": 22,
+   "keeps_breaths": false,
+   "notes": "Fast-paced creator documentary style featuring rapid B-roll cutaways, archival imagery, 3D motion graphic metaphors, and zero dead air."
+  }
+ },
+ "ok": true,
+ "finished": "2026-12-17T14:21:57Z"
+}

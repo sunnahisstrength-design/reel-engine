@@ -1,0 +1,12 @@
+{
+ "job": "trash-lf1216-v1",
+ "step": "move",
+ "started": "2026-12-16T20:22:31Z",
+ "moves": [],
+ "trashed": [
+  200,
+  200
+ ],
+ "ok": true,
+ "finished": "2026-12-16T20:22:35Z"
+}

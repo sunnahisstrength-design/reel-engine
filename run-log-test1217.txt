@@ -1,0 +1,17 @@
++ ffmpeg -y -v error -i /tmp/reel/src-1X5rgATY9poDwzw8yGHbX69T3P1-sm63T -vn -ac 1 -ar 16000 /tmp/reel/src16k.wav
++ ffmpeg -y -v error -i /tmp/reel/src-1X5rgATY9poDwzw8yGHbX69T3P1-sm63T -vf scale=540:960:force_original_aspect_ratio=increase,crop=540:960,fps=30 -c:v libx264 -preset veryfast -b:v 837k -maxrate 1674k -bufsize 1674k -g 30 -c:a aac -b:a 64k -ac 1 -movflags +faststart /home/runner/work/reel-engine/reel-engine/_out/test1217/proxy.mp4
++ ffmpeg -y -v error -i /tmp/reel/src-1X5rgATY9poDwzw8yGHbX69T3P1-sm63T -vf fps=16/163.619,scale=220:-2,tile=8x2 -frames:v 1 -q:v 4 /home/runner/work/reel-engine/reel-engine/_out/test1217/frames.jpg
+{
+ "job": "test1217",
+ "step": "transcribe",
+ "started": "2026-12-17T13:54:24Z",
+ "source": {
+  "duration": 163.62,
+  "codec": "hevc",
+  "mb": 800.3
+ },
+ "words": 294,
+ "proxy_mb": 17.9,
+ "ok": true,
+ "finished": "2026-12-17T13:59:49Z"
+}

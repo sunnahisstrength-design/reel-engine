@@ -1,0 +1,14 @@
+{
+ "job": "test1217",
+ "step": "transcribe",
+ "started": "2026-12-17T13:54:24Z",
+ "source": {
+  "duration": 163.62,
+  "codec": "hevc",
+  "mb": 800.3
+ },
+ "words": 294,
+ "proxy_mb": 17.9,
+ "ok": true,
+ "finished": "2026-12-17T13:59:49Z"
+}
