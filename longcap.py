@@ -332,6 +332,30 @@ def browse(cfg, src, priv):
     return {'files': len(files), 'failed': sum('error' in f for f in files)}
 
 
+HEAR = """Listen to the whole track. It may go quietly under a Muslim creator's talking video. That creator only accepts human voices, no musical instruments at all.
+Return JSON only: {"instruments": ["every instrument, drum, synth pad, daf, string or bass you hear, with times; empty list if truly voices only"],
+"voices_only": bool, "confidence": 0-1, "singers": "male/female/children/mixed", "words": "language and what is sung, or wordless humming/vocalising",
+"names_or_religious_content": "", "mood": "", "energy_curve": "how it develops, with times", "tempo_feel": "", "fits": "how well it suits a serious, motivational New Year message, 0-10 and why",
+"sounds_like_known_song": "title/artist if you recognise a published nasheed, else empty"}"""
+
+
+def hear(cfg, src, priv):
+    """Fetch audio tracks by link and have Gemini check what is in them."""
+    import gem, requests
+    out = {}
+    for t in cfg['tracks']:
+        p = os.path.join(priv, t['id'] + '.mp3')
+        try:
+            r = requests.get(t['url'], headers={'User-Agent': 'Mozilla/5.0', 'Referer': 'https://pixabay.com/'}, timeout=120)
+            r.raise_for_status()
+            open(p, 'wb').write(r.content)
+            out[t['id']] = gem.ask_json(cfg.get('prompt', HEAR), *gem.upload(p, 'audio/mpeg'))
+        except Exception as e:
+            out[t['id']] = {'error': str(e)[:300]}
+    json.dump(out, open(os.path.join(priv, 'hear.json'), 'w'), indent=1, ensure_ascii=False)
+    return {'failed': sum('error' in v for v in out.values())}
+
+
 def cut(cfg, src, priv):
     out = os.path.join(R.WORK, 'cut.mp4')
     chk = cut_file(src, cfg['segs'], out, cfg.get('crf', 17), cfg.get('preset', 'medium'))
@@ -365,7 +389,7 @@ def main(path):
     try:
         os.makedirs(R.WORK, exist_ok=True)
         src = R.get_video(cfg['drive_id']) if cfg.get('drive_id') else None
-        st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut, 'watch': watch, 'broll': broll, 'browse': browse}[cfg['stage']](cfg, src, priv))
+        st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut, 'watch': watch, 'broll': broll, 'browse': browse, 'hear': hear}[cfg['stage']](cfg, src, priv))
         seal(priv, outdir, cfg.get('pub', 'longcap/results.pub.pem'))
         st['ok'] = True
     except Exception as e:
