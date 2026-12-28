@@ -50,6 +50,7 @@ def mix_sfx(src, events, out):
 def analyze(cfg, src, priv):
     json.dump(R.probe(src), open(os.path.join(priv, 'probe.json'), 'w'))
     proxy(src, os.path.join(priv, 'proxy.mp4'))
+    R.sh(['ffmpeg', '-y', '-v', 'error', '-i', src, '-map', '0:a:0', '-c:a', 'libopus', '-b:a', '160k', '-ar', '48000', os.path.join(priv, 'audio.ogg')])
     os.environ['WHISPER'] = cfg.get('whisper', 'medium.en')
     json.dump(R.words_from_audio(R.load_wav16(src, 'long16.wav')), open(os.path.join(priv, 'words.json'), 'w'))
     return {}
