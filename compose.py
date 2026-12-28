@@ -4,6 +4,7 @@
 plan (JSON): {"fps": 30, "frames": N,
   "shots": [{"s": frame, "e": frame, "src": "base" | clip id, "in": seconds (clips), "speed": 1.0, "z": [from, to], "c": [x, y] (0-1, zoom centre),
              "look": "talk" | "clip" | "none", "dim": 0-1 (talk: how far the room is darkened), "dark": 0-1 (clip exposure), "mono": 0-1,
+             "pos": [x, y] (0-1, which part to keep when the clip has another shape),
              "blank": "#rrggbb" (instead of src: plain colour)}],
   "blocks": [{"s": frame, "e": frame, "behind": bool, "out": "cut" | "fade",
               "words": [{"t": text, "f": "H" | "S" | "M", "z": size in 1080p px, "x": left, "y": baseline (1080p px), "at": frame, "col": "#rrggbb"}]}]}
@@ -71,10 +72,10 @@ def smooth(x):
 
 class Reader:
     """Sequential frames of a file from a time, converted to the output rate."""
-    def __init__(self, path, start, speed, fps, w, h, crop=True):
+    def __init__(self, path, start, speed, fps, w, h, crop=True, pos=(.5, .5)):
         vf = (f'setpts=(PTS-STARTPTS)/{speed},' if speed != 1 else 'setpts=PTS-STARTPTS,') + f'fps={fps}'
         if crop:
-            vf += f',scale={w}:{h}:force_original_aspect_ratio=increase:flags=bicubic,crop={w}:{h}'
+            vf += f',scale={w}:{h}:force_original_aspect_ratio=increase:flags=bicubic,crop={w}:{h}:(iw-{w})*{pos[0]}:(ih-{h})*{pos[1]}'
         self.p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{max(0, start):.4f}', '-i', path, '-an', '-vf', vf, '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'],
                                   stdout=subprocess.PIPE, bufsize=w * h * 3)
         self.w, self.h, self.last = w, h, None
@@ -91,10 +92,18 @@ class Reader:
         self.p.stdout.close(); self.p.kill(); self.p.wait()
 
 
+def opts():
+    import onnxruntime as ort
+    o = ort.SessionOptions()
+    if os.environ.get("OMP_NUM_THREADS"):
+        o.intra_op_num_threads = int(os.environ["OMP_NUM_THREADS"])
+    return o
+
+
 class Matte:
     def __init__(self, model, w=960, h=540):
         import onnxruntime as ort
-        self.s = ort.InferenceSession(model, providers=['CPUExecutionProvider'])
+        self.s = ort.InferenceSession(model, opts(), providers=['CPUExecutionProvider'])
         self.w, self.h = w, h
         self.reset()
 
@@ -167,7 +176,7 @@ def render(plan, files, out, W, H, model=None, crf=18, preset='fast', span=None,
             talk, rd = sh.get('look') == 'talk', None
             if not sh.get('blank'):
                 start = sh['s'] / fps if sh['src'] == 'base' else sh.get('in', 0)
-                rd = Reader(files[sh['src']], start - (.5 / fps if sh['src'] == 'base' and sh['s'] else 0), sh.get('speed', 1), fps, W, H)
+                rd = Reader(files[sh['src']], start - (.5 / fps if sh['src'] == 'base' and sh['s'] else 0), sh.get('speed', 1), fps, W, H, pos=sh.get('pos', (.5, .5)))
                 if talk and matte:
                     matte.reset()
                 for _ in range(sh['s'], a):
