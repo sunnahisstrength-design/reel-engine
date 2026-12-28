@@ -263,13 +263,16 @@ def broll(cfg, src, priv):
     for c in cfg['clips']:
         p = os.path.join(R.WORK, c['id'] + '.mp4')
         try:
-            r = requests.get(c['url'], headers={'User-Agent': 'Mozilla/5.0'}, timeout=300)
-            r.raise_for_status()
-            open(p, 'wb').write(r.content)
+            if c.get('drive'):
+                os.replace(R.get_video(c['drive']), p)
+            else:
+                r = requests.get(c['url'], headers={'User-Agent': 'Mozilla/5.0'}, timeout=300)
+                r.raise_for_status()
+                open(p, 'wb').write(r.content)
             v = video_stream(R.probe(p))
             d = float(R.probe(p)['format']['duration'])
             got[c['id']] = {'w': v['width'], 'h': v['height'], 'fps': v['r_frame_rate'], 'd': d}
-            R.sh(['ffmpeg', '-y', '-v', 'error', '-i', p, '-an', '-vf', 'scale=960:540:force_original_aspect_ratio=increase,crop=960:540,fps=30', '-t', '20',
+            R.sh(['ffmpeg', '-y', '-v', 'error', '-i', p, '-an', '-vf', 'scale=960:960:force_original_aspect_ratio=decrease:force_divisible_by=2,fps=30', '-t', str(cfg.get('max_s', 60)),
                   '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '26', os.path.join(priv, c['id'] + '.mp4')])
         except Exception as e:
             got[c['id']] = {'error': str(e)[:200]}
