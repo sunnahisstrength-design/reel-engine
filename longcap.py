@@ -280,6 +280,58 @@ def broll(cfg, src, priv):
     return {'clips': len(got), 'failed': sum('error' in g for g in got.values())}
 
 
+def browse(cfg, src, priv):
+    """Contact sheet (6 frames) of every video in Drive folders, read straight from Drive without downloading whole files."""
+    import requests
+    from concurrent.futures import ThreadPoolExecutor
+    from course import drive_token
+    H = {'Authorization': 'Bearer ' + drive_token('Unsorted')[0]}
+    files = []
+    for folder in cfg['folders']:
+        todo = [(folder, '')]
+        while todo:
+            fid, path = todo.pop()
+            page = None
+            while True:
+                r = requests.get('https://www.googleapis.com/drive/v3/files', headers=H, timeout=60, params={
+                    'q': f"'{fid}' in parents and trashed=false", 'pageSize': 1000, 'pageToken': page, 'supportsAllDrives': 'true', 'includeItemsFromAllDrives': 'true',
+                    'fields': 'nextPageToken,files(id,name,mimeType,size,videoMediaMetadata,imageMediaMetadata)'})
+                r.raise_for_status()
+                j = r.json()
+                for f in j['files']:
+                    if f['mimeType'].endswith('folder'):
+                        todo.append((f['id'], path + f['name'] + '/'))
+                    else:
+                        files.append(dict(f, path=path, folder=folder))
+                page = j.get('nextPageToken')
+                if not page:
+                    break
+    files.sort(key=lambda f: (f['folder'], f['path'], f['name']))
+    for k, f in enumerate(files):
+        f['k'] = f'{cfg.get("tag", "b")}{k:03d}'
+
+    def sheet(f):
+        if not f['mimeType'].startswith('video'):
+            return
+        try:
+            u = f"https://www.googleapis.com/drive/v3/files/{f['id']}?alt=media"
+            hd = 'Authorization: ' + H['Authorization'] + '\r\n'
+            d = float(subprocess.run(['ffprobe', '-v', 'error', '-headers', hd, '-show_entries', 'format=duration', '-of', 'csv=p=0', u],
+                                     capture_output=True, text=True, timeout=120).stdout.strip())
+            f['d'] = d
+            for i in range(6):
+                subprocess.run(['ffmpeg', '-y', '-v', 'error', '-headers', hd, '-ss', f'{d * (i + .5) / 6:.2f}', '-i', u, '-frames:v', '1',
+                                '-vf', 'scale=320:180:force_original_aspect_ratio=decrease,pad=320:180:(ow-iw)/2:0', os.path.join(R.WORK, f"{f['k']}_{i}.jpg")], timeout=180, check=True)
+            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', os.path.join(R.WORK, f['k'] + '_%d.jpg'), '-vf', 'tile=6x1', '-frames:v', '1',
+                            os.path.join(priv, f['k'] + '.jpg')], check=True)
+        except Exception as e:
+            f['error'] = type(e).__name__
+    with ThreadPoolExecutor(6) as ex:
+        list(ex.map(sheet, files))
+    json.dump(files, open(os.path.join(priv, 'files.json'), 'w'), indent=1)
+    return {'files': len(files), 'failed': sum('error' in f for f in files)}
+
+
 def cut(cfg, src, priv):
     out = os.path.join(R.WORK, 'cut.mp4')
     chk = cut_file(src, cfg['segs'], out, cfg.get('crf', 17), cfg.get('preset', 'medium'))
@@ -313,7 +365,7 @@ def main(path):
     try:
         os.makedirs(R.WORK, exist_ok=True)
         src = R.get_video(cfg['drive_id']) if cfg.get('drive_id') else None
-        st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut, 'watch': watch, 'broll': broll}[cfg['stage']](cfg, src, priv))
+        st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut, 'watch': watch, 'broll': broll, 'browse': browse}[cfg['stage']](cfg, src, priv))
         seal(priv, outdir, cfg.get('pub', 'longcap/results.pub.pem'))
         st['ok'] = True
     except Exception as e:
