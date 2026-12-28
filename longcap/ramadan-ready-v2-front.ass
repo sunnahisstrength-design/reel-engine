@@ -178,6 +178,16 @@ Dialogue: 0,0:04:29.48,0:04:30.51,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3
 Dialogue: 0,0:04:30.51,0:04:31.24,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}or you'll delay
 Dialogue: 0,0:04:31.24,0:04:31.93,d,,0,0,0,,{\an2\fnCapAnton\fs693.4\1c&HE6F3FB&\1a&H66&\bord0\shad0\move(960,902,960,832,0,260)\fad(140,120)\t(0,689,\fscx103\fscy103)}GO BADLY
 Dialogue: 0,0:04:31.24,0:04:31.93,d,,0,0,0,,{\an2\fnCapSerif\fs195.0\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,422,960,396,0,220)\fad(160,110)}both
+Dialogue: 0,0:04:58.81,0:05:00.13,d,,0,0,0,,{\an2\fnCapAnton\fs211.5\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1025)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}MAKE IT SLOW RELEASE
+Dialogue: 0,0:04:59.75,0:05:04.44,d,,0,0,0,,{\an1\fnCapSerif\fs101.9\1c&H2A3514&\1a&H00&\bord0\shad0\move(1237,145,1283,145,0,200)\fad(110,110)}oats
+Dialogue: 0,0:04:59.75,0:05:04.44,d,,0,0,0,,{\an7\pos(1249,62)\bord0\shad0\1c&H105A82&\fad(200,110)\p1}m 0 0 l 5 0 5 480 0 480{\p0}
+Dialogue: 0,0:05:00.23,0:05:04.44,d,,0,0,0,,{\an1\fnCapSerif\fs101.9\1c&H2A3514&\1a&H00&\bord0\shad0\move(1237,225,1283,225,0,200)\fad(110,110)}wholegrain bread
+Dialogue: 0,0:05:01.15,0:05:04.44,d,,0,0,0,,{\an1\fnCapSerif\fs101.9\1c&H2A3514&\1a&H00&\bord0\shad0\move(1237,305,1283,305,0,200)\fad(110,110)}rice
+Dialogue: 0,0:05:01.64,0:05:04.44,d,,0,0,0,,{\an1\fnCapSerif\fs101.9\1c&H2A3514&\1a&H00&\bord0\shad0\move(1237,385,1283,385,0,200)\fad(110,110)}potatoes
+Dialogue: 0,0:05:02.32,0:05:04.44,d,,0,0,0,,{\an1\fnCapSerif\fs101.9\1c&H2A3514&\1a&H00&\bord0\shad0\move(1237,465,1283,465,0,200)\fad(110,110)}eggs or yoghurt
+Dialogue: 0,0:05:03.08,0:05:04.44,d,,0,0,0,,{\an1\fnCapSerif\fs101.9\1c&H105A82&\1a&H00&\bord0\shad0\move(1237,545,1283,545,0,200)\fad(110,110)}fruit and water
+Dialogue: 0,0:05:04.00,0:05:05.98,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,862)\fad(80,50)}Eat late, near Fajr
+Dialogue: 0,0:05:04.98,0:05:05.98,d,,0,0,0,,{\an2\fnCapSerif\fs192.4\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1057,960,1031,0,220)\fad(160,110)}that protects your sleep
 Dialogue: 0,0:05:06.53,0:05:07.53,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}because this one {\fnCapSerif\fs114\1c&H4BB0E3&}catches people{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
 Dialogue: 0,0:05:17.30,0:05:17.76,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}Don't drink a {\fnCapSerif\fs114\1c&H4BB0E3&}litre of water{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
 Dialogue: 0,0:05:17.76,0:05:18.45,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}just {\fnCapSerif\fs114\1c&H4BB0E3&}before Fajr{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
