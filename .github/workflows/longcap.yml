@@ -41,6 +41,7 @@ jobs:
           OUT: ${{ github.workspace }}/_out
           WORK: /tmp/reel
           DRIVE_UPLOAD_URL: ${{ secrets.DRIVE_UPLOAD_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           set -o pipefail
           python -u longcap.py "$CFG" 2>&1 | grep --line-buffered -v 'frame='

@@ -233,6 +233,50 @@ def cut_file(src, segs, out, crf=17, preset='medium', fade=0.012):
             'streams': [[x['codec_type'], x.get('duration')] for x in o['streams']], 'mb': round(os.path.getsize(out) / 1048576)}
 
 
+WATCH = """You are a senior video editor. Study this YouTube video closely, WITH sound, so another talking-head video can be edited in the same style.
+Return JSON only:
+{"duration": seconds, "summary": "what makes the edit feel the way it does",
+ "look": {"setting": "", "colour_grade": "", "fonts": ["describe each typeface used and where"], "colours": ["#hex and role"], "text_positions": "", "overlays": "grain, light leaks, borders, vignettes, frames..."},
+ "talking_head": {"share_pct": number, "framing": "", "zooms": "how often, how big, how fast, on what kind of words", "background_treatment": ""},
+ "captions": {"always_on": bool, "description": "size, case, words per group, animation, highlight, placement"},
+ "broll": {"share_pct": number, "average_shot_s": number, "kinds": ["stock, archive, screen, animation, paper cut-out, ..."], "treatment": "colour, speed, borders, scale moves", "how_matched": "literal or metaphor, with examples"},
+ "graphics": ["each kind of motion graphic, exactly how it looks and moves"],
+ "transitions": ["kinds and when"],
+ "sound": {"music": "", "sfx": ["kind and when"]},
+ "timeline": [{"t": seconds, "end": seconds, "said": "few words", "on_screen": "exactly what is seen: shot, graphic, text, colours, movement", "sfx": ""}],
+ "copy_these": ["the 10 techniques most worth copying, concrete enough to rebuild"]}
+Log EVERY shot and graphic change in the timeline for the first 150 seconds, then the most distinctive moments of the rest."""
+
+
+def watch(cfg, src, priv):
+    """Gemini watches public YouTube links and describes the editing."""
+    import gem
+    for k, url in enumerate(cfg['urls']):
+        json.dump(gem.ask_json(cfg.get('prompt', WATCH), url, 'video/mp4'), open(os.path.join(priv, f'watch{k}.json'), 'w'), indent=1)
+    return {}
+
+
+def broll(cfg, src, priv):
+    """Fetch stock clips by direct link and make a contact sheet of each, plus small copies, for choosing."""
+    import requests
+    got = {}
+    for c in cfg['clips']:
+        p = os.path.join(R.WORK, c['id'] + '.mp4')
+        try:
+            r = requests.get(c['url'], headers={'User-Agent': 'Mozilla/5.0'}, timeout=300)
+            r.raise_for_status()
+            open(p, 'wb').write(r.content)
+            v = video_stream(R.probe(p))
+            d = float(R.probe(p)['format']['duration'])
+            got[c['id']] = {'w': v['width'], 'h': v['height'], 'fps': v['r_frame_rate'], 'd': d}
+            R.sh(['ffmpeg', '-y', '-v', 'error', '-i', p, '-an', '-vf', 'scale=960:540:force_original_aspect_ratio=increase,crop=960:540,fps=30', '-t', '20',
+                  '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '26', os.path.join(priv, c['id'] + '.mp4')])
+        except Exception as e:
+            got[c['id']] = {'error': str(e)[:200]}
+    json.dump(got, open(os.path.join(priv, 'broll.json'), 'w'), indent=1)
+    return {'clips': len(got), 'failed': sum('error' in g for g in got.values())}
+
+
 def cut(cfg, src, priv):
     out = os.path.join(R.WORK, 'cut.mp4')
     chk = cut_file(src, cfg['segs'], out, cfg.get('crf', 17), cfg.get('preset', 'medium'))
@@ -264,8 +308,9 @@ def main(path):
     os.makedirs(outdir, exist_ok=True); os.makedirs(priv, exist_ok=True)
     st = {'stage': cfg['stage'], 'ok': False}
     try:
-        src = R.get_video(cfg['drive_id'])
-        st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut}[cfg['stage']](cfg, src, priv))
+        os.makedirs(R.WORK, exist_ok=True)
+        src = R.get_video(cfg['drive_id']) if cfg.get('drive_id') else None
+        st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut, 'watch': watch, 'broll': broll}[cfg['stage']](cfg, src, priv))
         seal(priv, outdir, cfg.get('pub', 'longcap/results.pub.pem'))
         st['ok'] = True
     except Exception as e:
