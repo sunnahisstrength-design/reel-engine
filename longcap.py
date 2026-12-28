@@ -12,6 +12,8 @@ longcap/<name>.json:
       -> captioned video in Drive, check.json, proxy.mp4 (480p of the result)
   {"stage": "frames", "drive_id": "...", "at": [seconds, ...], "spans": [[start, end], ...], "pub": "longcap/<key>.pub.pem"}
       -> stills for thumbnails (pub: optional, another public key to encrypt to)
+  {"stage": "cut", "drive_id": "...", "segs": [[a, b], ...], "folder": "...", "drive_name": "....mp4", "crf": 17, "preset": "medium"}
+      -> only these source seconds, joined; source size and frame rate kept; to Drive, check.json, proxy.mp4, audio.ogg
 
 This repo is public, so everything but status.json leaves the runner encrypted to longcap/results.pub.pem.
 """
@@ -189,6 +191,61 @@ def frames(cfg, src, priv):
     return {}
 
 
+def cut_file(src, segs, out, crf=17, preset='medium', fade=0.012):
+    """Join the source-second ranges in `segs`. Size and nominal frame rate stay; sound is cut to the sample, with tiny fades."""
+    import wave
+    import numpy as np
+    info = R.probe(src)
+    v = video_stream(info)
+    num, den = map(int, v['r_frame_rate'].split('/'))
+    fps, sr = num / den, 48000
+    fr = [(round(a * fps), round(b * fps)) for a, b in segs]
+    if any(b <= a for a, b in fr) or any(a2 < b1 for (_, b1), (a2, _) in zip(fr, fr[1:])):
+        raise ValueError('segs must be in order and must not overlap')
+    os.makedirs(R.WORK, exist_ok=True)
+    full, cut = os.path.join(R.WORK, 'full.wav'), os.path.join(R.WORK, 'cut.wav')
+    R.sh(['ffmpeg', '-y', '-v', 'error', '-i', src, '-map', '0:a:0', '-af', f'aresample={sr}:async=1:first_pts=0', '-ac', '2', '-ar', str(sr), full])
+    f = int(fade * sr)
+    ramp = np.linspace(0, 1, f, dtype=np.float32)[:, None]
+    with wave.open(full, 'rb') as wi, wave.open(cut, 'wb') as wo:
+        wo.setparams(wi.getparams())
+        for a, b in fr:
+            i, j = round(a / fps * sr), round(b / fps * sr)
+            wi.setpos(min(i, wi.getnframes()))
+            x = np.frombuffer(wi.readframes(j - i), np.int16).reshape(-1, 2).astype(np.float32)
+            x = np.vstack([x, np.zeros((j - i - len(x), 2), np.float32)])
+            x[:f] *= ramp; x[-f:] *= ramp[::-1]
+            wo.writeframes(x.round().astype(np.int16).tobytes())
+    pick = '+'.join(f'between(n,{a},{b - 1})' for a, b in fr)
+    graph = f"[0:v:0]fps={num}/{den}:start_time=0,select='{pick}',setpts=N*{den}/{num}/TB[v]"
+    ten = '10' in v.get('pix_fmt', '')
+    cmd = ['ffmpeg', '-y', '-v', 'error', '-stats', '-i', src, '-i', cut, '-filter_complex', graph, '-map', '[v]', '-map', '1:a', '-r', f'{num}/{den}']
+    cmd += ['-c:v', 'libx265', '-tag:v', 'hvc1', '-pix_fmt', 'yuv420p10le'] if ten else ['-c:v', 'libx264', '-pix_fmt', 'yuv420p']
+    cmd += ['-preset', preset, '-crf', str(crf), '-maxrate', '45M', '-bufsize', '90M']
+    for flag, key in (('-color_primaries', 'color_primaries'), ('-color_trc', 'color_transfer'), ('-colorspace', 'color_space'), ('-color_range', 'color_range')):
+        if v.get(key) and v[key] != 'unknown':
+            cmd += [flag, v[key]]
+    R.sh(cmd + ['-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', out])
+    o = R.probe(out)
+    v2 = video_stream(o)
+    return {'size': [[v['width'], v['height']], [v2['width'], v2['height']]], 'fps': [v['r_frame_rate'], v2['r_frame_rate']],
+            'frames': [sum(b - a for a, b in fr), packets(out)], 'pieces': len(fr), 'seconds': round(sum(b - a for a, b in fr) / fps, 2),
+            'streams': [[x['codec_type'], x.get('duration')] for x in o['streams']], 'mb': round(os.path.getsize(out) / 1048576)}
+
+
+def cut(cfg, src, priv):
+    out = os.path.join(R.WORK, 'cut.mp4')
+    chk = cut_file(src, cfg['segs'], out, cfg.get('crf', 17), cfg.get('preset', 'medium'))
+    json.dump(chk, open(os.path.join(priv, 'check.json'), 'w'))
+    if chk['frames'][0] != chk['frames'][1]:
+        raise RuntimeError(f"frame count is off: {chk['frames']}")
+    proxy(out, os.path.join(priv, 'proxy.mp4'))
+    R.sh(['ffmpeg', '-y', '-v', 'error', '-i', out, '-map', '0:a:0', '-c:a', 'libopus', '-b:a', '160k', '-ar', '48000', os.path.join(priv, 'audio.ogg')])
+    from course import drive_put
+    chk['drive_file'] = drive_put(out, cfg['drive_name'], cfg['folder'])
+    return chk
+
+
 def seal(priv, outdir, pub='longcap/results.pub.pem'):
     """tar the results, encrypt with a one-off AES key, and wrap that key with the public key."""
     key = os.path.join(R.WORK, 'aes.key')
@@ -208,7 +265,7 @@ def main(path):
     st = {'stage': cfg['stage'], 'ok': False}
     try:
         src = R.get_video(cfg['drive_id'])
-        st.update({'analyze': analyze, 'render': render, 'frames': frames}[cfg['stage']](cfg, src, priv))
+        st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut}[cfg['stage']](cfg, src, priv))
         seal(priv, outdir, cfg.get('pub', 'longcap/results.pub.pem'))
         st['ok'] = True
     except Exception as e:
