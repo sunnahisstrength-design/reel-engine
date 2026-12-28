@@ -47,7 +47,25 @@ def mix_sfx(src, events, out):
     R.sh(cmd + ['-filter_complex', ';'.join(fc), '-map', '[m]', '-c:a', 'aac', '-b:a', '320k', out])
 
 
+def words_whole(cfg, audio):
+    """Second listen: one pass over the whole file with a stronger model and a vocabulary prompt.
+    Catches speech the chunked pass drops. Returns words aligned to the audio, and the raw segments."""
+    from faster_whisper import WhisperModel
+    from whisperx.alignment import load_align_model, align
+    m = WhisperModel(cfg.get('whisper', 'large-v3-turbo'), device='cpu', compute_type='int8')
+    segs = [{'start': s.start, 'end': s.end, 'text': s.text.strip()}
+            for s in m.transcribe(audio, language='en', vad_filter=True, condition_on_previous_text=False, beam_size=5,
+                                  initial_prompt=cfg.get('prompt'), hotwords=cfg.get('prompt'))[0]]
+    model, meta = load_align_model('en', 'cpu')
+    res = align([dict(s) for s in segs], model, meta, audio, 'cpu', return_char_alignments=False)
+    return {'segments': segs, 'words': [{'t': w['word'], 's': w.get('start'), 'e': w.get('end'), 'p': w.get('score')}
+                                        for sg in res['segments'] for w in sg['words']]}
+
+
 def analyze(cfg, src, priv):
+    if cfg.get('second_listen'):
+        json.dump(words_whole(cfg, R.load_wav16(src, 'long16.wav')), open(os.path.join(priv, 'words2.json'), 'w'))
+        return {}
     json.dump(R.probe(src), open(os.path.join(priv, 'probe.json'), 'w'))
     proxy(src, os.path.join(priv, 'proxy.mp4'))
     R.sh(['ffmpeg', '-y', '-v', 'error', '-i', src, '-map', '0:a:0', '-c:a', 'libopus', '-b:a', '160k', '-ar', '48000', os.path.join(priv, 'audio.ogg')])
