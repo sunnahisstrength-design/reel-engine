@@ -27,7 +27,7 @@ jobs:
           if grep -q '"analyze"' "$cfg"; then
             { pip install -r requirements.txt && pip install --no-deps whisperx==3.8.6 && python -m nltk.downloader -q punkt punkt_tab; } 2>&1 | tail -5
           else
-            pip install -q -r requirements-render.txt
+            pip install -q -r requirements-render.txt onnxruntime
           fi
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
       - uses: actions/cache@v4

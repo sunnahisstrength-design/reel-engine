@@ -7,6 +7,8 @@ longcap/<name>.json:
   {"stage": "render", "drive_id": "...", "ass": "longcap/<name>.ass", "folder": "...", "drive_name": "....mp4", "crf": 17, "preset": "medium",
    "sfx": [{"t": seconds, "file": "sfx/pop/....wav", "gain": 0.2}],
    "gain_points": [[seconds, dB], ...]}   (optional: slow level ride on the original sound, straight lines between points)
+      "back_ass": "longcap/<name>-back.ass", "behind": [[start, end], ...]   (optional: text that sits behind the speaker
+      during these seconds; the speaker is cut out with Robust Video Matting)
       -> captioned video in Drive, check.json, proxy.mp4 (480p of the result)
 
 This repo is public, so everything but status.json leaves the runner encrypted to longcap/results.pub.pem.
@@ -83,6 +85,61 @@ def analyze(cfg, src, priv):
     return {}
 
 
+RVM_URL = 'https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx'
+
+
+def speaker_matte(src, spans, out, w=1920, h=1080):
+    """Grey video, one frame per source frame: the speaker's cut-out inside `spans`, solid white everywhere else."""
+    import urllib.request
+    import numpy as np, onnxruntime as ort
+    model = os.path.join(R.WORK, 'rvm.onnx')
+    if not os.path.exists(model):
+        urllib.request.urlretrieve(RVM_URL, model)
+    net = ort.InferenceSession(model, providers=['CPUExecutionProvider'])
+    v = video_stream(R.probe(src))
+    num, den = map(int, v['r_frame_rate'].split('/'))
+    total, white = packets(src), b'\xff' * (w * h)
+    todo = sorted((max(0, round(a * num / den)), round(b * num / den)) for a, b in spans)
+    enc = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'gray', '-s', f'{w}x{h}', '-r', f'{num}/{den}', '-i', '-',
+                            '-c:v', 'ffv1', '-pix_fmt', 'gray', out], stdin=subprocess.PIPE)
+    pos = 0
+    for a, b in todo:
+        b = min(b, total)
+        for _ in range(pos, a):
+            enc.stdin.write(white)
+        dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{max(0, (a - 0.5) * den / num):.5f}', '-i', src, '-map', '0:v:0', '-frames:v', str(b - a),
+                                '-vf', f'scale={w}:{h}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+        rec = [np.zeros((1, 1, 1, 1), np.float32)] * 4
+        for _ in range(a, b):
+            buf = dec.stdout.read(w * h * 3)
+            if len(buf) < w * h * 3:
+                enc.stdin.write(white); continue
+            x = np.frombuffer(buf, np.uint8).reshape(1, h, w, 3).transpose(0, 3, 1, 2).astype(np.float32) / 255
+            res = net.run(None, {'src': x, 'r1i': rec[0], 'r2i': rec[1], 'r3i': rec[2], 'r4i': rec[3],
+                                 'downsample_ratio': np.array([576 / w], np.float32)})
+            rec = res[2:]
+            enc.stdin.write((res[1][0, 0] * 255).round().astype(np.uint8).tobytes())
+        dec.stdout.close(); dec.wait()
+        pos = b
+    for _ in range(pos, total):
+        enc.stdin.write(white)
+    enc.stdin.close()
+    if enc.wait():
+        raise RuntimeError('matte encoding failed')
+
+
+def caption_filter(cfg, src, v, matte_index):
+    """Filter graph that puts the captions on: behind the speaker first (if any), then in front."""
+    fonts = f'fontsdir={R.FONT_DIR}'
+    front = f"ass={os.path.join(R.ROOT, cfg['ass'])}:{fonts}"
+    if not cfg.get('behind'):
+        return f'[0:v:0]{front}[vout]'
+    on = '+'.join(f'between(t,{a},{b})' for a, b in cfg['behind'])
+    return (f"[0:v:0]split[v0][v1];[v0]ass={os.path.join(R.ROOT, cfg['back_ass'])}:{fonts}[bg];"
+            f"[{matte_index}:v]scale={v['width']}:{v['height']}:flags=bicubic,format=gray[m];[v1][m]alphamerge[fg];"
+            f"[bg][fg]overlay=0:0:format=auto:enable='{on}',{front}[vout]")
+
+
 def render(cfg, src, priv):
     v = video_stream(R.probe(src))
     ten = '10' in v.get('pix_fmt', '')
@@ -92,8 +149,11 @@ def render(cfg, src, priv):
         mixed = os.path.join(R.WORK, 'mixed.m4a')
         mix_sfx(src, cfg.get('sfx') or [], mixed, cfg.get('gain_points'))
         cmd, amap = cmd + ['-i', mixed], '1:a:0'
-    cmd += ['-map', '0:v:0', '-map', amap, '-vf',
-           f"ass={os.path.join(R.ROOT, cfg['ass'])}:fontsdir={R.FONT_DIR}", '-fps_mode', 'passthrough']
+    if cfg.get('behind'):
+        matte = os.path.join(R.WORK, 'matte.mkv')
+        speaker_matte(src, cfg['behind'], matte)
+        cmd += ['-i', matte]
+    cmd += ['-filter_complex', caption_filter(cfg, src, v, 2 if amap.startswith('1') else 1), '-map', '[vout]', '-map', amap, '-fps_mode', 'passthrough']
     if ten:
         cmd += ['-c:v', 'libx265', '-tag:v', 'hvc1', '-pix_fmt', 'yuv420p10le']
     else:

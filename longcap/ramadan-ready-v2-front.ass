@@ -1,0 +1,357 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: None
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: d,InterCapBold,60,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.02,0:00:03.14,d,,0,0,0,,{\an1\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(110,862)\fad(80,50)}It's Tuesday, the 9th of February
+Dialogue: 0,0:00:02.16,0:00:03.14,d,,0,0,0,,{\an1\fnCapSerif\fs192.4\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(110,1057,110,1031,0,220)\fad(160,110)}day 2 of Ramadan
+Dialogue: 0,0:00:03.14,0:00:04.86,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}You woke up {\fnCapSerif\fs114\1c&HE6F3FB&}before 5{\fnInterCapBold\fs85.8\1c&HE6F3FB&} for suhoor
+Dialogue: 0,0:00:04.86,0:00:07.01,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}prayed Fajr and got {\fnCapSerif\fs114\1c&HE6F3FB&}to your desk{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:00:07.13,0:00:08.31,d,,0,0,0,,{\an2\fnCapAnton\fs221.9\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1027)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}3:15 PM
+Dialogue: 0,0:00:08.27,0:00:09.31,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}Asr has just come in
+Dialogue: 0,0:00:09.31,0:00:10.57,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}There's a {\fnCapSerif\fs114\1c&HE6F3FB&}spreadsheet{\fnInterCapBold\fs85.8\1c&HE6F3FB&} open
+Dialogue: 0,0:00:10.57,0:00:11.59,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}and the numbers are {\fnCapSerif\fs114\1c&HE6F3FB&}swimming{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:00:11.59,0:00:12.75,d,,0,0,0,,{\an2\fnCapSerif\fs192.4\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1057,960,1031,0,220)\fad(160,110)}Your head feels heavy
+Dialogue: 0,0:00:12.75,0:00:14.29,d,,0,0,0,,{\an1\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(110,847)\fad(80,50)}and you think
+Dialogue: 0,0:00:13.49,0:00:14.29,d,,0,0,0,,{\an1\fnCapAnton\fs264.3\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(110,1035)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}IT’S THE FAST
+Dialogue: 0,0:00:14.29,0:00:15.47,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}{\fnCapSerif\fs114\1c&HE6F3FB&}By Friday{\fnInterCapBold\fs85.8\1c&HE6F3FB&}, you've decided
+Dialogue: 0,0:00:15.47,0:00:17.80,d,,0,0,0,,{\an1\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(110,862)\fad(80,50)}that Ramadan and a working week
+Dialogue: 0,0:00:16.92,0:00:17.80,d,,0,0,0,,{\an1\fnCapSerif\fs192.4\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(110,1057,110,1031,0,220)\fad(160,110)}don't mix
+Dialogue: 0,0:00:17.80,0:00:18.72,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}I want to {\fnCapSerif\fs114\1c&HE6F3FB&}challenge{\fnInterCapBold\fs85.8\1c&HE6F3FB&} that
+Dialogue: 0,0:00:18.72,0:00:20.92,d,,0,0,0,,{\an1\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(110,840)\fad(80,50)}because I don't think it's the fast
+Dialogue: 0,0:00:20.14,0:00:20.92,d,,0,0,0,,{\an1\fnCapAnton\fs277.3\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(110,1038)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}IT’S THE ROUTINE
+Dialogue: 0,0:00:20.92,0:00:21.70,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}we build around it
+Dialogue: 0,0:00:21.70,0:00:23.58,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}Assalamu alaikum, I'm {\fnCapSerif\fs114\1c&H4BB0E3&}Abu Numaan{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:00:28.90,0:00:30.38,d,,0,0,0,,{\an2\fnCapSerif\fs192.4\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1057,960,1031,0,220)\fad(160,110)}so they can be their best
+Dialogue: 0,0:00:29.94,0:00:33.26,d,,0,0,0,,{\an1\fnCapSerif\fs119.6\1c&H2A3514&\1a&H00&\bord0\shad0\move(1243,268,1289,268,0,200)\fad(110,110)}for their work
+Dialogue: 0,0:00:29.94,0:00:33.26,d,,0,0,0,,{\an7\pos(1255,170)\bord0\shad0\1c&H105A82&\fad(200,110)\p1}m 0 0 l 5 0 5 354 0 354{\p0}
+Dialogue: 0,0:00:30.90,0:00:33.26,d,,0,0,0,,{\an1\fnCapSerif\fs119.6\1c&H2A3514&\1a&H00&\bord0\shad0\move(1243,386,1289,386,0,200)\fad(110,110)}their ibadah
+Dialogue: 0,0:00:32.00,0:00:33.26,d,,0,0,0,,{\an1\fnCapSerif\fs119.6\1c&H105A82&\1a&H00&\bord0\shad0\move(1243,504,1289,504,0,200)\fad(110,110)}and their family
+Dialogue: 0,0:00:32.86,0:00:34.58,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}This is {\fnCapSerif\fs114\1c&H4BB0E3&}exactly{\fnInterCapBold\fs85.8\1c&HE6F3FB&} how we did it
+Dialogue: 0,0:00:35.22,0:00:36.76,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}I've coached {\fnCapSerif\fs114\1c&H4BB0E3&}Muslim men{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:00:36.76,0:00:37.95,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}in jobs {\fnCapSerif\fs114\1c&H4BB0E3&}just like yours{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:00:37.95,0:00:38.63,d,,0,0,0,,{\an2\fnCapAnton\fs398.7\1c&HE6F3FB&\1a&H48&\bord0\shad0\move(960,786,960,716,0,260)\fad(140,120)\t(0,679,\fscx103\fscy103)}ACCOUNTANTS
+Dialogue: 0,0:00:38.63,0:00:39.13,d,,0,0,0,,{\an2\fnCapAnton\fs398.7\1c&HE6F3FB&\1a&H48&\bord0\shad0\move(960,786,960,716,0,260)\fad(140,120)\t(0,500,\fscx103\fscy103)}MANAGERS
+Dialogue: 0,0:00:39.13,0:00:41.51,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}people who live in meetings and {\fnCapSerif\fs114\1c&HE6F3FB&}spreadsheet{\fnInterCapBold\fs85.8\1c&HE6F3FB&}s
+Dialogue: 0,0:00:41.51,0:00:42.27,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}I'll take you through
+Dialogue: 0,0:00:42.79,0:00:43.83,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}we have left
+Dialogue: 0,0:00:43.43,0:00:47.93,d,,0,0,0,,{\an1\fnCapSerif\fs106.7\1c&H2A3514&\1a&H00&\bord0\shad0\move(58,257,104,257,0,200)\fad(110,110)}your sleep
+Dialogue: 0,0:00:43.43,0:00:47.93,d,,0,0,0,,{\an7\pos(70,170)\bord0\shad0\1c&H105A82&\fad(200,110)\p1}m 0 0 l 5 0 5 560 0 560{\p0}
+Dialogue: 0,0:00:43.85,0:00:47.93,d,,0,0,0,,{\an1\fnCapSerif\fs106.7\1c&H2A3514&\1a&H00&\bord0\shad0\move(58,369,104,369,0,200)\fad(110,110)}your caffeine
+Dialogue: 0,0:00:44.39,0:00:47.93,d,,0,0,0,,{\an1\fnCapSerif\fs106.7\1c&H2A3514&\1a&H00&\bord0\shad0\move(58,481,104,481,0,200)\fad(110,110)}your food and water
+Dialogue: 0,0:00:45.49,0:00:47.93,d,,0,0,0,,{\an1\fnCapSerif\fs106.7\1c&H2A3514&\1a&H00&\bord0\shad0\move(58,593,104,593,0,200)\fad(110,110)}your manager
+Dialogue: 0,0:00:46.65,0:00:47.93,d,,0,0,0,,{\an1\fnCapSerif\fs106.7\1c&H105A82&\1a&H00&\bord0\shad0\move(58,705,104,705,0,200)\fad(110,110)}the last 10 nights
+Dialogue: 0,0:00:52.32,0:00:53.36,d,,0,0,0,,{\an2\fnCapAnton\fs221.9\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1027)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}I’M A COACH, NOT A DOCTOR
+Dialogue: 0,0:00:53.36,0:00:54.56,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}So if you have a {\fnCapSerif\fs114\1c&H4BB0E3&}medical condition{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:00:54.56,0:00:57.32,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,862)\fad(80,50)}or take regular medication
+Dialogue: 0,0:00:56.00,0:00:57.32,d,,0,0,0,,{\an2\fnCapSerif\fs192.4\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1057,960,1031,0,220)\fad(160,110)}speak to your GP first
+Dialogue: 0,0:00:57.32,0:00:58.66,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}about adjusting it for Ramadan
+Dialogue: 0,0:00:58.66,0:00:59.56,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}Here's the one sentence
+Dialogue: 0,0:00:59.56,0:01:00.69,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}I want you to {\fnCapSerif\fs114\1c&H4BB0E3&}remember{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:01:04.12,0:01:05.70,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}And that isn't only {\fnCapSerif\fs114\1c&H4BB0E3&}my opinion{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:01:17.78,0:01:19.85,d,,0,0,0,,{\an1\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(110,876)\fad(80,50)}The sleepiness shows up
+Dialogue: 0,0:01:18.84,0:01:19.85,d,,0,0,0,,{\an1\fnCapAnton\fs211.5\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(110,1025)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}WHEN THE ROUTINE CHANGES
+Dialogue: 0,0:01:19.85,0:01:20.63,d,,0,0,0,,{\an2\fnCapAnton\fs398.7\1c&HE6F3FB&\1a&H48&\bord0\shad0\move(960,786,960,716,0,260)\fad(140,120)\t(0,780,\fscx103\fscy103)}LATER NIGHTS
+Dialogue: 0,0:01:20.63,0:01:21.51,d,,0,0,0,,{\an2\fnCapAnton\fs398.7\1c&HE6F3FB&\1a&H48&\bord0\shad0\move(960,786,960,716,0,260)\fad(140,120)\t(0,880,\fscx103\fscy103)}EARLIER MORNINGS
+Dialogue: 0,0:01:21.51,0:01:22.32,d,,0,0,0,,{\an2\fnCapAnton\fs398.7\1c&HE6F3FB&\1a&H48&\bord0\shad0\move(960,786,960,716,0,260)\fad(140,120)\t(0,809,\fscx103\fscy103)}EATING DIFFERENT
+Dialogue: 0,0:01:22.32,0:01:23.24,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}and it {\fnCapSerif\fs114\1c&HE6F3FB&}shows up early{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:01:23.24,0:01:24.81,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}Now, I'm not saying {\fnCapSerif\fs114\1c&H4BB0E3&}fasting is effortless{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:01:24.81,0:01:25.65,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}The same {\fnCapSerif\fs114\1c&H4BB0E3&}review{\fnInterCapBold\fs85.8\1c&HE6F3FB&} says
+Dialogue: 0,0:01:25.65,0:01:27.40,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}the share of {\fnCapSerif\fs114\1c&H4BB0E3&}REM sleep{\fnInterCapBold\fs85.8\1c&HE6F3FB&} tends to drop
+Dialogue: 0,0:01:27.40,0:01:28.30,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}The evidence is {\fnCapSerif\fs114\1c&H4BB0E3&}mixed{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:01:28.30,0:01:30.40,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,876)\fad(80,50)}partly because Ramadan
+Dialogue: 0,0:01:29.16,0:01:30.40,d,,0,0,0,,{\an2\fnCapAnton\fs211.5\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1025)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}CHANGES EVERYTHING AT ONCE
+Dialogue: 0,0:01:30.40,0:01:31.78,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}But almost everything that changes
+Dialogue: 0,0:01:32.94,0:01:33.94,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}So let's start with the one
+Dialogue: 0,0:01:33.94,0:01:35.68,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}that decides {\fnCapSerif\fs114\1c&H4BB0E3&}everything else{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:01:46.09,0:01:47.65,d,,0,0,0,,{\an2\fnCapSerif\fs192.4\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1057,960,1031,0,220)\fad(160,110)}The sum nobody does
+Dialogue: 0,0:01:47.15,0:01:55.93,d,,0,0,0,,{\an1\fnCapAnton\fs120.1\1c&H2A3514&\1a&H00&\bord0\shad0\move(58,253,104,253,0,200)\fad(110,110)}6:00
+Dialogue: 0,0:01:47.15,0:01:55.93,d,,0,0,0,,{\an1\fnCapSerif\fs104.7\1c&H2A3514&\1a&H00&\bord0\shad0\move(201.7712275598681,255,247.7712275598681,255,0,200)\fad(110,110)}finish work
+Dialogue: 0,0:01:47.15,0:01:55.93,d,,0,0,0,,{\an7\pos(70,170)\bord0\shad0\1c&H105A82&\fad(200,110)\p1}m 0 0 l 5 0 5 560 0 560{\p0}
+Dialogue: 0,0:01:48.63,0:01:55.93,d,,0,0,0,,{\an1\fnCapAnton\fs120.1\1c&H2A3514&\1a&H00&\bord0\shad0\move(58,365,104,365,0,200)\fad(110,110)}7:30
+Dialogue: 0,0:01:48.63,0:01:55.93,d,,0,0,0,,{\an1\fnCapSerif\fs104.7\1c&H2A3514&\1a&H00&\bord0\shad0\move(201.7712275598681,367,247.7712275598681,367,0,200)\fad(110,110)}home
+Dialogue: 0,0:01:49.64,0:01:50.94,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}if {\fnCapSerif\fs114\1c&H4BB0E3&}the train{\fnInterCapBold\fs85.8\1c&HE6F3FB&} behaves
+Dialogue: 0,0:01:50.72,0:01:55.93,d,,0,0,0,,{\an1\fnCapSerif\fs104.7\1c&H2A3514&\1a&H00&\bord0\shad0\move(58,479,104,479,0,200)\fad(110,110)}break fast, pray, eat
+Dialogue: 0,0:01:52.78,0:01:55.93,d,,0,0,0,,{\an1\fnCapAnton\fs120.1\1c&H2A3514&\1a&H00&\bord0\shad0\move(58,589,104,589,0,200)\fad(110,110)}10:00
+Dialogue: 0,0:01:52.78,0:01:55.93,d,,0,0,0,,{\an1\fnCapSerif\fs104.7\1c&H2A3514&\1a&H00&\bord0\shad0\move(224.67620707648246,591,270.67620707648246,591,0,200)\fad(110,110)}bed, at best
+Dialogue: 0,0:01:54.84,0:01:55.93,d,,0,0,0,,{\an1\fnCapAnton\fs120.1\1c&H2A3514&\1a&H00&\bord0\shad0\move(58,701,104,701,0,200)\fad(110,110)}5:00
+Dialogue: 0,0:01:54.84,0:01:55.93,d,,0,0,0,,{\an1\fnCapSerif\fs104.7\1c&H2A3514&\1a&H00&\bord0\shad0\move(201.7712275598681,703,247.7712275598681,703,0,200)\fad(110,110)}up before
+Dialogue: 0,0:02:06.43,0:02:06.95,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}And that's {\fnCapSerif\fs114\1c&H4BB0E3&}the night{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:02:06.95,0:02:07.81,d,,0,0,0,,{\an2\fnCapAnton\fs221.9\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1027)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}YOU’LL BLAME ON RAMADAN
+Dialogue: 0,0:02:07.81,0:02:10.13,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,862)\fad(80,50)}But you don't even realise
+Dialogue: 0,0:02:08.65,0:02:10.13,d,,0,0,0,,{\an2\fnCapSerif\fs192.4\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1057,960,1031,0,220)\fad(160,110)}that's just how you usually live
+Dialogue: 0,0:02:10.13,0:02:10.89,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}{\fnCapSerif\fs114\1c&H4BB0E3&}Here's what helps{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:02:10.89,0:02:12.06,d,,0,0,0,,{\an2\fnCapAnton\fs211.5\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1025)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}TAKE SUHOOR LATE
+Dialogue: 0,0:02:20.36,0:02:21.18,d,,0,0,0,,{\an2\fnCapSerif\fs156.0\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1023,960,997,0,220)\fad(160,110)}you don't need to be
+Dialogue: 0,0:02:21.14,0:02:22.18,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}You need to be up {\fnCapSerif\fs114\1c&H4BB0E3&}in time{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:02:22.18,0:02:23.44,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}to eat and {\fnCapSerif\fs114\1c&H4BB0E3&}make wudu{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:02:23.44,0:02:24.56,d,,0,0,0,,{\an2\fnCapSerif\fs192.4\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1057,960,1031,0,220)\fad(160,110)}That's sleep you can keep
+Dialogue: 0,0:02:24.56,0:02:26.30,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,870)\fad(80,50)}Then build the evening
+Dialogue: 0,0:02:25.54,0:02:26.30,d,,0,0,0,,{\an2\fnCapAnton\fs221.9\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1027)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}ON PURPOSE
+Dialogue: 0,0:02:26.30,0:02:27.16,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}Break your fast, pray
+Dialogue: 0,0:02:27.16,0:02:28.60,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}eat something {\fnCapSerif\fs114\1c&H4BB0E3&}light enough{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:02:39.65,0:02:40.43,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}And {\fnCapSerif\fs114\1c&H4BB0E3&}tahajjud{\fnInterCapBold\fs85.8\1c&HE6F3FB&}?
+Dialogue: 0,0:02:40.43,0:02:43.43,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,862)\fad(80,50)}Salman (RA) told Abu Darda (RA)
+Dialogue: 0,0:02:42.97,0:02:43.43,d,,0,0,0,,{\an2\fnCapSerif\fs192.4\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1057,960,1031,0,220)\fad(160,110)}to sleep
+Dialogue: 0,0:02:43.43,0:02:44.49,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}and only in the {\fnCapSerif\fs114\1c&H4BB0E3&}last part{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:02:44.49,0:02:45.16,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}of {\fnCapSerif\fs114\1c&H4BB0E3&}the night{\fnInterCapBold\fs85.8\1c&HE6F3FB&} to get up
+Dialogue: 0,0:02:54.24,0:02:55.14,d,,0,0,0,,{\an2\fnCapAnton\fs211.5\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1025)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}SLEEP IS NOT THE ENEMY
+Dialogue: 0,0:02:55.14,0:02:55.74,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}of {\fnCapSerif\fs114\1c&H4BB0E3&}worship{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:02:55.74,0:02:57.22,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,862)\fad(80,50)}You structure it
+Dialogue: 0,0:02:56.42,0:02:57.22,d,,0,0,0,,{\an2\fnCapSerif\fs192.4\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1057,960,1031,0,220)\fad(160,110)}around your worship
+Dialogue: 0,0:02:57.42,0:02:59.16,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}Now the one that surprises people
+Dialogue: 0,0:02:59.16,0:03:00.88,d,,0,0,0,,{\an2\fnCapAnton\fs221.9\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1027)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}IF COFFEE GETS YOU FROM 9 TO 5
+Dialogue: 0,0:03:00.88,0:03:02.66,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,862)\fad(80,50)}then think about a day
+Dialogue: 0,0:03:01.64,0:03:02.66,d,,0,0,0,,{\an2\fnCapSerif\fs192.4\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1057,960,1031,0,220)\fad(160,110)}without it in Ramadan
+Dialogue: 0,0:03:02.66,0:03:04.26,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}No coffee from {\fnCapSerif\fs114\1c&H4BB0E3&}Fajr till Maghrib{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:03:04.26,0:03:05.69,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}You haven't {\fnCapSerif\fs114\1c&H4BB0E3&}reduced{\fnInterCapBold\fs85.8\1c&HE6F3FB&} your caffeine
+Dialogue: 0,0:03:05.69,0:03:07.13,d,,0,0,0,,{\an2\fnCapSerif\fs156.0\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1023,960,997,0,220)\fad(160,110)}overnight
+Dialogue: 0,0:03:20.02,0:03:21.30,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,876)\fad(80,50)}So when someone says
+Dialogue: 0,0:03:20.64,0:03:21.30,d,,0,0,0,,{\an2\fnCapAnton\fs211.5\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1025)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}"IT’S ONLY A DAY"
+Dialogue: 0,0:03:21.30,0:03:22.54,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,862)\fad(80,50)}they're describing
+Dialogue: 0,0:03:21.88,0:03:22.54,d,,0,0,0,,{\an2\fnCapSerif\fs192.4\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1057,960,1031,0,220)\fad(160,110)}the peak
+Dialogue: 0,0:03:22.54,0:03:23.22,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}not {\fnCapSerif\fs114\1c&H4BB0E3&}the whole thing{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:03:23.22,0:03:24.48,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}And look at {\fnCapSerif\fs114\1c&H4BB0E3&}the timing{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:03:24.00,0:03:26.62,d,,0,0,0,,{\an1\fnCapAnton\fs137.1\1c&H105A82&\1a&H00&\bord0\shad0\move(1219,265,1265,265,0,200)\fad(110,110)}DAY 1
+Dialogue: 0,0:03:24.00,0:03:26.62,d,,0,0,0,,{\an1\fnCapSerif\fs119.6\1c&H2A3514&\1a&H00&\bord0\shad0\move(1402.3258125,268,1448.3258125,268,0,200)\fad(110,110)}no coffee
+Dialogue: 0,0:03:24.00,0:03:26.62,d,,0,0,0,,{\an7\pos(1231,170)\bord0\shad0\1c&H105A82&\fad(200,110)\p1}m 0 0 l 5 0 5 236 0 236{\p0}
+Dialogue: 0,0:03:25.16,0:03:26.62,d,,0,0,0,,{\an1\fnCapAnton\fs137.1\1c&H105A82&\1a&H00&\bord0\shad0\move(1219,383,1265,383,0,200)\fad(110,110)}DAY 2-3
+Dialogue: 0,0:03:25.16,0:03:26.62,d,,0,0,0,,{\an1\fnCapSerif\fs119.6\1c&H2A3514&\1a&H00&\bord0\shad0\move(1478.9733125,386,1524.9733125,386,0,200)\fad(110,110)}headache
+Dialogue: 0,0:03:26.30,0:03:27.04,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}Now, I can't {\fnCapSerif\fs114\1c&H4BB0E3&}prove{\fnInterCapBold\fs85.8\1c&HE6F3FB&} this
+Dialogue: 0,0:03:27.04,0:03:27.83,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}is behind the {\fnCapSerif\fs114\1c&H4BB0E3&}sleepiness{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:03:27.83,0:03:28.33,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}in the {\fnCapSerif\fs114\1c&H4BB0E3&}first week{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:03:28.33,0:03:29.04,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}we just talked about
+Dialogue: 0,0:03:29.04,0:03:30.02,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}but the {\fnCapSerif\fs114\1c&H4BB0E3&}pattern{\fnInterCapBold\fs85.8\1c&HE6F3FB&} fits
+Dialogue: 0,0:03:30.02,0:03:31.01,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}What you {\fnCapSerif\fs114\1c&H4BB0E3&}blame{\fnInterCapBold\fs85.8\1c&HE6F3FB&} on the fast
+Dialogue: 0,0:03:31.01,0:03:32.48,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,870)\fad(80,50)}may be what you did
+Dialogue: 0,0:03:31.76,0:03:32.48,d,,0,0,0,,{\an2\fnCapAnton\fs221.9\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1027)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}TO YOUR COFFEE HABIT
+Dialogue: 0,0:03:32.48,0:03:33.94,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,862)\fad(80,50)}The fix is boring
+Dialogue: 0,0:03:33.25,0:03:33.94,d,,0,0,0,,{\an2\fnCapSerif\fs192.4\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1057,960,1031,0,220)\fad(160,110)}but it works
+Dialogue: 0,0:03:34.83,0:03:35.91,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}Don't meet withdrawal
+Dialogue: 0,0:03:35.91,0:03:37.72,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,876)\fad(80,50)}for the first time
+Dialogue: 0,0:03:36.50,0:03:37.72,d,,0,0,0,,{\an2\fnCapAnton\fs211.5\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1025)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}ON DAY ONE OF RAMADAN
+Dialogue: 0,0:03:54.70,0:03:55.72,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}{\fnCapSerif\fs114\1c&H4BB0E3&}One more thing{\fnInterCapBold\fs85.8\1c&HE6F3FB&}, it's about iftar
+Dialogue: 0,0:03:55.72,0:03:57.75,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}In a study of {\fnCapSerif\fs114\1c&H4BB0E3&}12 healthy{\fnInterCapBold\fs85.8\1c&HE6F3FB&} sleepers
+Dialogue: 0,0:03:57.75,0:03:58.91,d,,0,0,0,,{\an2\fnCapSerif\fs156.0\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1023,960,997,0,220)\fad(160,110)}of caffeine
+Dialogue: 0,0:03:58.87,0:04:01.74,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,862)\fad(80,50)}about 2-3 cups of coffee
+Dialogue: 0,0:04:00.83,0:04:01.74,d,,0,0,0,,{\an2\fnCapSerif\fs192.4\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1057,960,1031,0,220)\fad(160,110)}6 hours before bed
+Dialogue: 0,0:04:01.74,0:04:02.24,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}cost them
+Dialogue: 0,0:04:02.24,0:04:03.30,d,,0,0,0,,{\an2\fnCapSerif\fs156.0\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1023,960,997,0,220)\fad(160,110)}of sleep
+Dialogue: 0,0:04:03.26,0:04:04.16,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}and they {\fnCapSerif\fs114\1c&H4BB0E3&}didn't notice{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:04:04.16,0:04:06.97,d,,0,0,0,,{\an1\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(110,870)\fad(80,50)}The researchers said
+Dialogue: 0,0:04:04.82,0:04:06.97,d,,0,0,0,,{\an1\fnCapAnton\fs221.9\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(110,1027)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}AVOID CAFFEINE AFTER 5PM
+Dialogue: 0,0:04:06.97,0:04:07.79,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}So the coffee you have
+Dialogue: 0,0:04:07.79,0:04:10.28,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,862)\fad(80,50)}the moment you break your fast
+Dialogue: 0,0:04:08.90,0:04:10.28,d,,0,0,0,,{\an2\fnCapSerif\fs192.4\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1057,960,1031,0,220)\fad(160,110)}lands 4-5 hours before bed
+Dialogue: 0,0:04:10.28,0:04:11.26,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}We just spent {\fnCapSerif\fs114\1c&H4BB0E3&}2 minutes{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:04:11.26,0:04:11.93,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}protecting {\fnCapSerif\fs114\1c&H4BB0E3&}your sleep{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:04:11.93,0:04:13.02,d,,0,0,0,,{\an2\fnCapAnton\fs211.5\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1025)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}DON’T SPEND IT ON A CAPPUCCINO
+Dialogue: 0,0:04:13.02,0:04:14.06,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}and keep {\fnCapSerif\fs114\1c&H4BB0E3&}the ritual{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:04:14.06,0:04:15.32,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}A lot of the {\fnCapSerif\fs114\1c&H4BB0E3&}habit{\fnInterCapBold\fs85.8\1c&HE6F3FB&} is
+Dialogue: 0,0:04:14.80,0:04:17.75,d,,0,0,0,,{\an1\fnCapSerif\fs84.1\1c&H2A3514&\1a&H00&\bord0\shad0\move(58,239,104,239,0,200)\fad(110,110)}the walk to the kitchen
+Dialogue: 0,0:04:14.80,0:04:17.75,d,,0,0,0,,{\an7\pos(70,170)\bord0\shad0\1c&H105A82&\fad(200,110)\p1}m 0 0 l 5 0 5 354 0 354{\p0}
+Dialogue: 0,0:04:15.93,0:04:17.75,d,,0,0,0,,{\an1\fnCapSerif\fs84.1\1c&H2A3514&\1a&H00&\bord0\shad0\move(58,357,104,357,0,200)\fad(110,110)}the chat
+Dialogue: 0,0:04:16.61,0:04:17.75,d,,0,0,0,,{\an1\fnCapSerif\fs84.1\1c&H105A82&\1a&H00&\bord0\shad0\move(58,475,104,475,0,200)\fad(110,110)}the pause
+Dialogue: 0,0:04:17.25,0:04:19.02,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,874)\fad(80,50)}Keep all of that
+Dialogue: 0,0:04:18.04,0:04:19.02,d,,0,0,0,,{\an2\fnCapSerif\fs174.0\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1052,960,1026,0,220)\fad(160,110)}and put something else in the mug
+Dialogue: 0,0:04:19.02,0:04:19.97,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}And of course, I'm still talking about
+Dialogue: 0,0:04:19.97,0:04:20.95,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}{\fnCapSerif\fs114\1c&H4BB0E3&}preparing{\fnInterCapBold\fs85.8\1c&HE6F3FB&} for Ramadan
+Dialogue: 0,0:04:20.95,0:04:21.78,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}You're not going to be drinking
+Dialogue: 0,0:04:21.78,0:04:22.50,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}{\fnCapSerif\fs114\1c&H4BB0E3&}during Ramadan{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:04:22.50,0:04:24.79,d,,0,0,0,,{\an2\fnCapAnton\fs221.9\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1027)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}GREEN TEA STILL HAS CAFFEINE
+Dialogue: 0,0:04:24.79,0:04:25.89,d,,0,0,0,,{\an2\fnCapAnton\fs390.6\1c&HE6F3FB&\1a&H48&\bord0\shad0\move(960,784,960,714,0,260)\fad(140,120)\t(0,1099,\fscx103\fscy103)}IFTAR IS AT ABOUT 5
+Dialogue: 0,0:04:25.89,0:04:27.64,d,,0,0,0,,{\an1\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(110,876)\fad(80,50)}For a lot of you, that's
+Dialogue: 0,0:04:27.02,0:04:27.64,d,,0,0,0,,{\an1\fnCapAnton\fs211.5\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(110,1025)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}AT YOUR DESK
+Dialogue: 0,0:04:27.64,0:04:28.22,d,,0,0,0,,{\an2\fnCapAnton\fs390.3\1c&HE6F3FB&\1a&H00&\bord3\blur8\3a&H40&\move(960,784,960,714,0,260)\fad(140,120)\t(0,580,\fscx103\fscy103)}IN A MEETING ROOM
+Dialogue: 0,0:04:28.22,0:04:28.76,d,,0,0,0,,{\an2\fnCapAnton\fs398.7\1c&HE6F3FB&\1a&H00&\bord3\blur8\3a&H40&\move(960,786,960,716,0,260)\fad(140,120)\t(0,539,\fscx103\fscy103)}OR ON THE TRAIN
+Dialogue: 0,0:04:28.76,0:04:29.48,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}If you {\fnCapSerif\fs114\1c&HE6F3FB&}haven't prepared{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:04:29.48,0:04:30.51,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}you'll eat whatever is {\fnCapSerif\fs114\1c&HE6F3FB&}nearest{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:04:30.51,0:04:31.24,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}or you'll delay
+Dialogue: 0,0:04:31.24,0:04:31.93,d,,0,0,0,,{\an2\fnCapAnton\fs693.4\1c&HE6F3FB&\1a&H66&\bord0\shad0\move(960,902,960,832,0,260)\fad(140,120)\t(0,689,\fscx103\fscy103)}GO BADLY
+Dialogue: 0,0:04:31.24,0:04:31.93,d,,0,0,0,,{\an2\fnCapSerif\fs195.0\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,422,960,396,0,220)\fad(160,110)}both
+Dialogue: 0,0:05:06.53,0:05:07.53,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}because this one {\fnCapSerif\fs114\1c&H4BB0E3&}catches people{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:05:17.30,0:05:17.76,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}Don't drink a {\fnCapSerif\fs114\1c&H4BB0E3&}litre of water{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:05:17.76,0:05:18.45,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}just {\fnCapSerif\fs114\1c&H4BB0E3&}before Fajr{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:05:18.45,0:05:19.57,d,,0,0,0,,{\an2\fnCapAnton\fs211.5\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1025)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}YOUR BODY CAN’T HOLD ALL OF IT
+Dialogue: 0,0:05:19.57,0:05:21.01,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}Your kidneys send much of {\fnCapSerif\fs114\1c&H4BB0E3&}the extra{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:05:21.01,0:05:21.69,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}out as urine
+Dialogue: 0,0:05:21.69,0:05:23.03,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}and some of your {\fnCapSerif\fs114\1c&H4BB0E3&}salt{\fnInterCapBold\fs85.8\1c&HE6F3FB&} goes with it
+Dialogue: 0,0:05:23.03,0:05:24.19,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}So you're up to go to the {\fnCapSerif\fs114\1c&H4BB0E3&}toilet{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:05:24.19,0:05:26.51,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,862)\fad(80,50)}and you start your fast
+Dialogue: 0,0:05:25.19,0:05:26.51,d,,0,0,0,,{\an2\fnCapSerif\fs192.4\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1057,960,1031,0,220)\fad(160,110)}no better hydrated
+Dialogue: 0,0:05:26.51,0:05:27.31,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}than you would be
+Dialogue: 0,0:05:27.31,0:05:28.16,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}if you had just {\fnCapSerif\fs114\1c&H4BB0E3&}sipped{\fnInterCapBold\fs85.8\1c&HE6F3FB&} it
+Dialogue: 0,0:05:28.16,0:05:28.88,d,,0,0,0,,{\an2\fnCapAnton\fs221.9\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1027)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}KEEP THE SIPS GOING
+Dialogue: 0,0:05:28.88,0:05:29.60,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}through the evening
+Dialogue: 0,0:05:29.60,0:05:30.66,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}{\fnCapSerif\fs114\1c&H4BB0E3&}A glass{\fnInterCapBold\fs85.8\1c&HE6F3FB&} here and there
+Dialogue: 0,0:05:30.66,0:05:33.33,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,862)\fad(80,50)}and two glasses at suhoor
+Dialogue: 0,0:05:32.02,0:05:33.33,d,,0,0,0,,{\an2\fnCapSerif\fs192.4\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1057,960,1031,0,220)\fad(160,110)}steadily, not all at once
+Dialogue: 0,0:05:51.20,0:05:52.72,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,876)\fad(80,50)}Now, dealing with work
+Dialogue: 0,0:05:52.02,0:05:52.72,d,,0,0,0,,{\an2\fnCapAnton\fs211.5\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1025)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}AND YOUR MANAGER
+Dialogue: 0,0:05:52.72,0:05:54.79,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,862)\fad(80,50)}First, the 4 o'clock email
+Dialogue: 0,0:05:53.98,0:05:54.79,d,,0,0,0,,{\an2\fnCapSerif\fs192.4\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1057,960,1031,0,220)\fad(160,110)}that makes you angry
+Dialogue: 0,0:05:54.79,0:05:55.75,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}You're tired and {\fnCapSerif\fs114\1c&H4BB0E3&}hungry{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:05:55.75,0:05:56.46,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}and someone has {\fnCapSerif\fs114\1c&H4BB0E3&}poked{\fnInterCapBold\fs85.8\1c&HE6F3FB&} you
+Dialogue: 0,0:06:01.96,0:06:04.10,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,870)\fad(80,50)}Treat that as a technique
+Dialogue: 0,0:06:02.78,0:06:04.10,d,,0,0,0,,{\an2\fnCapAnton\fs221.9\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1027)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}IT’S A BUILT-IN PAUSE
+Dialogue: 0,0:06:03.74,0:06:05.53,d,,0,0,0,,{\an1\fnCapAnton\fs112.3\1c&H2A3514&\1a&H00&\bord0\shad0\move(1231,248,1277,248,0,200)\fad(110,110)}DON’T REPLY
+Dialogue: 0,0:06:03.74,0:06:05.53,d,,0,0,0,,{\an7\pos(1243,170)\bord0\shad0\1c&H105A82&\fad(200,110)\p1}m 0 0 l 5 0 5 354 0 354{\p0}
+Dialogue: 0,0:06:04.32,0:06:05.53,d,,0,0,0,,{\an1\fnCapSerif\fs97.9\1c&H105A82&\1a&H00&\bord0\shad0\move(1231,368,1277,368,0,200)\fad(110,110)}breathe
+Dialogue: 0,0:06:04.86,0:06:05.53,d,,0,0,0,,{\an1\fnCapSerif\fs97.9\1c&H105A82&\1a&H00&\bord0\shad0\move(1231,486,1277,486,0,200)\fad(110,110)}answer after Maghrib
+Dialogue: 0,0:06:18.45,0:06:19.21,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}That's a {\fnCapSerif\fs114\1c&H4BB0E3&}conversation{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:06:19.21,0:06:20.09,d,,0,0,0,,{\an2\fnCapSerif\fs192.4\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1057,960,1031,0,220)\fad(160,110)}a manager can say yes to
+Dialogue: 0,0:06:35.16,0:06:36.22,d,,0,0,0,,{\an2\fnCapAnton\fs211.5\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1025)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}A RIGHT TO ASK, NOT A RIGHT TO GET
+Dialogue: 0,0:06:36.22,0:06:37.18,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}So just {\fnCapSerif\fs114\1c&H4BB0E3&}be aware{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:06:37.18,0:06:38.65,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,862)\fad(80,50)}But for one month
+Dialogue: 0,0:06:37.90,0:06:38.65,d,,0,0,0,,{\an2\fnCapSerif\fs192.4\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1057,960,1031,0,220)\fad(160,110)}an informal chat
+Dialogue: 0,0:06:38.65,0:06:39.33,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}with {\fnCapSerif\fs114\1c&H4BB0E3&}your manager{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:06:39.33,0:06:40.26,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}is often {\fnCapSerif\fs114\1c&H4BB0E3&}faster{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:06:40.26,0:06:41.12,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}than a formal request
+Dialogue: 0,0:06:41.12,0:06:41.72,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}Now, I understand
+Dialogue: 0,0:06:41.72,0:06:42.31,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}not {\fnCapSerif\fs114\1c&H4BB0E3&}everyone's job{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:06:42.31,0:06:42.85,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}is going to allow them
+Dialogue: 0,0:06:42.85,0:06:43.67,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}{\fnCapSerif\fs114\1c&H4BB0E3&}these flexibilities{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:06:44.56,0:06:45.76,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}and then you might {\fnCapSerif\fs114\1c&H4BB0E3&}actually receive{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:06:45.76,0:06:46.66,d,,0,0,0,,{\an2\fnCapAnton\fs221.9\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1027)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}THE WORST THEY CAN SAY IS NO
+Dialogue: 0,0:06:46.66,0:06:47.55,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}The {\fnCapSerif\fs114\1c&H4BB0E3&}best case{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:06:47.55,0:06:48.97,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}you actually get to go {\fnCapSerif\fs114\1c&H4BB0E3&}home early{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:06:48.97,0:06:50.52,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}and focus on your {\fnCapSerif\fs114\1c&H4BB0E3&}ibadah{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:06:50.52,0:06:51.12,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}and {\fnCapSerif\fs114\1c&H4BB0E3&}your rest{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:06:51.12,0:06:52.75,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}Here's why we're {\fnCapSerif\fs114\1c&H4BB0E3&}planning{\fnInterCapBold\fs85.8\1c&HE6F3FB&} all of this
+Dialogue: 0,0:07:09.25,0:07:10.79,d,,0,0,0,,{\an2\fnCapSerif\fs111.8\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1002)\fad(260,180)}One night weighed against
+Dialogue: 0,0:07:10.79,0:07:12.07,d,,0,0,0,,{\an2\fnCapSerif\fs145.6\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1010)\fad(260,180)}a whole lifetime
+Dialogue: 0,0:07:12.07,0:07:12.85,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}Now, you probably can't take
+Dialogue: 0,0:07:12.85,0:07:13.55,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}all {\fnCapSerif\fs114\1c&H4BB0E3&}10 days off{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:07:13.55,0:07:14.43,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}And {\fnCapSerif\fs114\1c&H4BB0E3&}if all of us{\fnInterCapBold\fs85.8\1c&HE6F3FB&} ask
+Dialogue: 0,0:07:14.43,0:07:15.21,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}we won't all get it
+Dialogue: 0,0:07:16.21,0:07:17.31,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}to your {\fnCapSerif\fs114\1c&H4BB0E3&}colleagues{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:07:16.95,0:07:19.89,d,,0,0,0,,{\an1\fnCapSerif\fs117.1\1c&H2A3514&\1a&H00&\bord0\shad0\move(58,265,104,265,0,200)\fad(110,110)}maybe 5 days
+Dialogue: 0,0:07:16.95,0:07:19.89,d,,0,0,0,,{\an7\pos(70,170)\bord0\shad0\1c&H105A82&\fad(200,110)\p1}m 0 0 l 5 0 5 354 0 354{\p0}
+Dialogue: 0,0:07:17.79,0:07:19.89,d,,0,0,0,,{\an1\fnCapSerif\fs117.1\1c&H2A3514&\1a&H00&\bord0\shad0\move(58,383,104,383,0,200)\fad(110,110)}maybe 3
+Dialogue: 0,0:07:18.37,0:07:19.89,d,,0,0,0,,{\an1\fnCapSerif\fs117.1\1c&H105A82&\1a&H00&\bord0\shad0\move(58,501,104,501,0,200)\fad(110,110)}just the odd nights
+Dialogue: 0,0:07:19.45,0:07:21.28,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}Maybe it's your {\fnCapSerif\fs114\1c&H4BB0E3&}Eid leave{\fnInterCapBold\fs85.8\1c&HE6F3FB&} moved early
+Dialogue: 0,0:07:21.28,0:07:22.78,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}or just a few {\fnCapSerif\fs114\1c&H4BB0E3&}earlier afternoons{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:07:22.78,0:07:24.58,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,862)\fad(80,50)}One of my clients already booked
+Dialogue: 0,0:07:23.72,0:07:24.58,d,,0,0,0,,{\an2\fnCapSerif\fs192.4\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1057,960,1031,0,220)\fad(160,110)}the last 10 days off
+Dialogue: 0,0:07:24.58,0:07:25.30,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}as his annual leave
+Dialogue: 0,0:07:25.30,0:07:26.14,d,,0,0,0,,{\an2\fnCapAnton\fs211.5\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1025)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}DO WHAT WORKS FOR YOU
+Dialogue: 0,0:07:26.14,0:07:26.82,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}Look at {\fnCapSerif\fs114\1c&H4BB0E3&}your diary{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:07:26.82,0:07:27.90,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}and see what you can {\fnCapSerif\fs114\1c&H4BB0E3&}make work{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:07:27.90,0:07:28.44,d,,0,0,0,,{\an2\fnCapSerif\fs111.8\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1002)\fad(260,180)}Those are the most
+Dialogue: 0,0:07:28.44,0:07:29.76,d,,0,0,0,,{\an2\fnCapSerif\fs145.6\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1010)\fad(260,180)}blessed nights of the year
+Dialogue: 0,0:07:29.82,0:07:30.53,d,,0,0,0,,{\an2\fnCapSerif\fs111.8\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1002)\fad(260,180)}And none of us know
+Dialogue: 0,0:07:30.53,0:07:31.66,d,,0,0,0,,{\an2\fnCapSerif\fs111.8\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1002)\fad(260,180)}if we'll be there for the next
+Dialogue: 0,0:07:31.66,0:07:32.79,d,,0,0,0,,{\an2\fnCapSerif\fs111.8\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1002)\fad(260,180)}And if you do catch that night
+Dialogue: 0,0:07:32.79,0:07:34.92,d,,0,0,0,,{\an2\fnCapSerif\fs111.8\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1002)\fad(260,180)}Aisha (RA) asked the Prophet {\fnAmiri\fs190}ﷺ
+Dialogue: 0,0:07:34.92,0:07:35.80,d,,0,0,0,,{\an2\fnCapSerif\fs111.8\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1002)\fad(260,180)}what she should say
+Dialogue: 0,0:07:35.80,0:07:36.44,d,,0,0,0,,{\an2\fnCapSerif\fs111.8\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1002)\fad(260,180)}He told her to say
+Dialogue: 0,0:07:36.44,0:07:37.71,d,,0,0,0,,{\an2\fnAmiri\fs414.0\1c&H105A82&\1a&H00&\bord0\shad0\pos(1522,436)\fad(260,180)}اللَّهُمَّ إِنَّكَ
+Dialogue: 0,0:07:36.44,0:07:37.71,d,,0,0,0,,{\an2\fnAmiri\fs414.0\1c&H105A82&\1a&H00&\bord0\shad0\pos(1522,666)\fad(260,180)}عَفُوٌّ
+Dialogue: 0,0:07:36.44,0:07:37.71,d,,0,0,0,,{\an2\fnCapSerif\fs145.6\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1010)\fad(260,180)}Allahumma innaka ‘afuwwun
+Dialogue: 0,0:07:37.71,0:07:39.12,d,,0,0,0,,{\an2\fnAmiri\fs353.3\1c&H105A82&\1a&H00&\bord0\shad0\pos(404,416)\fad(260,180)}تُحِبُّ الْعَفْوَ
+Dialogue: 0,0:07:37.71,0:07:39.12,d,,0,0,0,,{\an2\fnAmiri\fs353.3\1c&H105A82&\1a&H00&\bord0\shad0\pos(404,646)\fad(260,180)}فَاعْفُ عَنِّي
+Dialogue: 0,0:07:37.71,0:07:39.12,d,,0,0,0,,{\an2\fnCapSerif\fs145.6\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1010)\fad(260,180)}tuhibbul ‘afwa fa‘fu ‘anni
+Dialogue: 0,0:07:39.12,0:07:41.09,d,,0,0,0,,{\an2\fnCapSerif\fs111.8\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1002)\fad(260,180)}O Allah, You are the most forgiving
+Dialogue: 0,0:07:41.09,0:07:42.08,d,,0,0,0,,{\an2\fnCapSerif\fs111.8\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1002)\fad(260,180)}You love forgiveness
+Dialogue: 0,0:07:42.08,0:07:43.18,d,,0,0,0,,{\an2\fnCapSerif\fs145.6\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1010)\fad(260,180)}so forgive me
+Dialogue: 0,0:07:59.76,0:08:00.22,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}{\fnCapSerif\fs114\1c&H4BB0E3&}One more thing{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:08:00.22,0:08:01.06,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}If you have
+Dialogue: 0,0:08:00.56,0:08:05.50,d,,0,0,0,,{\an1\fnCapSerif\fs97.1\1c&H2A3514&\1a&H00&\bord0\shad0\move(58,249,104,249,0,200)\fad(110,110)}diabetes
+Dialogue: 0,0:08:00.56,0:08:05.50,d,,0,0,0,,{\an7\pos(70,170)\bord0\shad0\1c&H105A82&\fad(200,110)\p1}m 0 0 l 5 0 5 560 0 560{\p0}
+Dialogue: 0,0:08:01.21,0:08:05.50,d,,0,0,0,,{\an1\fnCapSerif\fs97.1\1c&H2A3514&\1a&H00&\bord0\shad0\move(58,342,104,342,0,200)\fad(110,110)}kidney issues
+Dialogue: 0,0:08:01.99,0:08:05.50,d,,0,0,0,,{\an1\fnCapSerif\fs97.1\1c&H2A3514&\1a&H00&\bord0\shad0\move(58,436,104,436,0,200)\fad(110,110)}liver issues
+Dialogue: 0,0:08:02.67,0:08:05.50,d,,0,0,0,,{\an1\fnCapSerif\fs97.1\1c&H2A3514&\1a&H00&\bord0\shad0\move(58,529,104,529,0,200)\fad(110,110)}high blood pressure
+Dialogue: 0,0:08:03.66,0:08:05.50,d,,0,0,0,,{\an1\fnCapSerif\fs97.1\1c&H2A3514&\1a&H00&\bord0\shad0\move(58,622,104,622,0,200)\fad(110,110)}breastfeeding
+Dialogue: 0,0:08:04.50,0:08:05.50,d,,0,0,0,,{\an1\fnCapSerif\fs97.1\1c&H105A82&\1a&H00&\bord0\shad0\move(58,716,104,716,0,200)\fad(110,110)}pregnant
+Dialogue: 0,0:08:05.36,0:08:06.91,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}If you have some pain
+Dialogue: 0,0:08:06.91,0:08:08.03,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}that you {\fnCapSerif\fs114\1c&H4BB0E3&}just ignore{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:08:11.92,0:08:13.98,d,,0,0,0,,{\an2\fnCapSerif\fs137.9\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1044,960,1018,0,220)\fad(160,110)}Your health is not a test you're meant to fail
+Dialogue: 0,0:08:13.98,0:08:15.41,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}And why I've been pushing this {\fnCapSerif\fs114\1c&H4BB0E3&}so hard{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:08:15.41,0:08:16.63,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}and mentioning a {\fnCapSerif\fs114\1c&H4BB0E3&}doctor and GP{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:08:16.63,0:08:17.37,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}here and there
+Dialogue: 0,0:08:17.37,0:08:21.35,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,889)\fad(80,50)}is because most of us
+Dialogue: 0,0:08:18.92,0:08:21.35,d,,0,0,0,,{\an2\fnCapAnton\fs186.3\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1020)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}ESPECIALLY YOU HARDWORKING 9 TO 5ERS
+Dialogue: 0,0:08:21.35,0:08:23.54,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}people who are getting {\fnCapSerif\fs114\1c&H4BB0E3&}food on the table{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:08:23.54,0:08:25.10,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}for {\fnCapSerif\fs114\1c&H4BB0E3&}their families{\fnInterCapBold\fs85.8\1c&HE6F3FB&}, for themselves
+Dialogue: 0,0:08:25.10,0:08:27.35,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,862)\fad(80,50)}consistently working hard
+Dialogue: 0,0:08:26.54,0:08:27.35,d,,0,0,0,,{\an2\fnCapSerif\fs192.4\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1057,960,1031,0,220)\fad(160,110)}tend to ignore
+Dialogue: 0,0:08:27.35,0:08:28.65,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}especially in the {\fnCapSerif\fs114\1c&H4BB0E3&}South Asian{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:08:28.65,0:08:29.45,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}{\fnCapSerif\fs114\1c&H4BB0E3&}immigrant families{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:08:29.45,0:08:30.86,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}any sort of {\fnCapSerif\fs114\1c&H4BB0E3&}pain and discomfort{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:08:30.86,0:08:31.38,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}in their body
+Dialogue: 0,0:08:31.38,0:08:32.60,d,,0,0,0,,{\an2\fnCapSerif\fs111.8\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1002)\fad(260,180)}“As long as my family is fed
+Dialogue: 0,0:08:32.60,0:08:33.95,d,,0,0,0,,{\an2\fnCapSerif\fs111.8\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1002)\fad(260,180)}as long as I can walk to work
+Dialogue: 0,0:08:33.95,0:08:34.97,d,,0,0,0,,{\an2\fnCapSerif\fs111.8\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1002)\fad(260,180)}and my body is moving
+Dialogue: 0,0:08:34.97,0:08:36.30,d,,0,0,0,,{\an2\fnCapSerif\fs111.8\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1002)\fad(260,180)}Alhamdulillah, it's fine”
+Dialogue: 0,0:08:36.94,0:08:38.89,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,876)\fad(80,50)}And deep down
+Dialogue: 0,0:08:37.64,0:08:38.89,d,,0,0,0,,{\an2\fnCapAnton\fs211.5\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1025)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}YOU KNOW SOMETHING’S OFF
+Dialogue: 0,0:08:38.89,0:08:40.39,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}I've had {\fnCapSerif\fs114\1c&H4BB0E3&}clients{\fnInterCapBold\fs85.8\1c&HE6F3FB&} where we've actually
+Dialogue: 0,0:08:40.39,0:08:41.06,d,,0,0,0,,{\an2\fnCapSerif\fs192.4\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1057,960,1031,0,220)\fad(160,110)}stopped the coaching
+Dialogue: 0,0:08:41.06,0:08:42.30,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}and {\fnCapSerif\fs114\1c&H4BB0E3&}forced{\fnInterCapBold\fs85.8\1c&HE6F3FB&} them and said
+Dialogue: 0,0:08:42.30,0:08:43.08,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}we're not going to {\fnCapSerif\fs114\1c&H4BB0E3&}keep doing this{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:08:43.08,0:08:43.75,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}together anymore
+Dialogue: 0,0:08:43.75,0:08:44.95,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}until you go {\fnCapSerif\fs114\1c&H4BB0E3&}check with the doctor{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:08:44.95,0:08:45.53,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}what's {\fnCapSerif\fs114\1c&H4BB0E3&}going on{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:08:45.53,0:08:46.50,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}because your {\fnCapSerif\fs114\1c&H4BB0E3&}transformation{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:08:46.50,0:08:47.32,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}doesn't {\fnCapSerif\fs114\1c&H4BB0E3&}make sense{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:08:47.32,0:08:48.85,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}There's a lot of things {\fnCapSerif\fs114\1c&H4BB0E3&}going wrong{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:08:48.91,0:08:49.90,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}and there's something up with {\fnCapSerif\fs114\1c&H4BB0E3&}the body{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:08:49.90,0:08:51.19,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}Why are they feeling {\fnCapSerif\fs114\1c&H4BB0E3&}foggy and tired{\fnInterCapBold\fs85.8\1c&HE6F3FB&}?
+Dialogue: 0,0:08:51.19,0:08:52.67,d,,0,0,0,,{\an2\fnCapAnton\fs221.9\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1027)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}GUESS WHAT? THEY HAVE DIABETES
+Dialogue: 0,0:08:52.67,0:08:54.62,d,,0,0,0,,{\an2\fnCapSerif\fs185.0\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1055,960,1029,0,220)\fad(160,110)}Guess what? A high thyroid issue
+Dialogue: 0,0:08:54.62,0:08:55.28,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}We just {\fnCapSerif\fs114\1c&H4BB0E3&}don't know{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:08:55.28,0:08:56.64,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}because they never got it {\fnCapSerif\fs114\1c&H4BB0E3&}checked out{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:08:56.64,0:08:57.60,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}And some of them
+Dialogue: 0,0:08:57.60,0:08:59.02,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}just because they start a {\fnCapSerif\fs114\1c&H4BB0E3&}fitness journey{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:08:59.02,0:09:00.22,d,,0,0,0,,{\an2\fnCapAnton\fs211.5\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1025)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}DROP THEIR MEDICATION
+Dialogue: 0,0:09:01.49,0:09:03.63,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}You work with {\fnCapSerif\fs114\1c&H4BB0E3&}your doctor and your PT{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:09:03.63,0:09:05.43,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}to get you to a {\fnCapSerif\fs114\1c&H4BB0E3&}healthier position{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:09:05.43,0:09:07.75,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}where {\fnCapSerif\fs114\1c&H4BB0E3&}eventually{\fnInterCapBold\fs85.8\1c&HE6F3FB&}, maybe, inshaAllah
+Dialogue: 0,0:09:07.75,0:09:08.47,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}you can get off of it
+Dialogue: 0,0:09:08.47,0:09:09.93,d,,0,0,0,,{\an2\fnCapSerif\fs192.4\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1057,960,1031,0,220)\fad(160,110)}But that takes time and effort
+Dialogue: 0,0:09:09.93,0:09:11.17,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}And people end up in a {\fnCapSerif\fs114\1c&H4BB0E3&}worse place{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:09:11.17,0:09:12.25,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}that they never {\fnCapSerif\fs114\1c&H4BB0E3&}dreamed{\fnInterCapBold\fs85.8\1c&HE6F3FB&} of
+Dialogue: 0,0:09:12.25,0:09:13.06,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}The {\fnCapSerif\fs114\1c&H4BB0E3&}next Ramadan{\fnInterCapBold\fs85.8\1c&HE6F3FB&} comes
+Dialogue: 0,0:09:13.06,0:09:14.04,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}and they can't do the {\fnCapSerif\fs114\1c&H4BB0E3&}ibadah{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:09:14.04,0:09:16.22,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,884)\fad(80,50)}they could have done
+Dialogue: 0,0:09:14.70,0:09:16.22,d,,0,0,0,,{\an2\fnCapAnton\fs195.6\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1022)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}BECAUSE THEY NEGLECTED THEIR HEALTH
+Dialogue: 0,0:09:16.22,0:09:17.16,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}this Ramadan
+Dialogue: 0,0:09:18.28,0:09:19.49,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}and then do {\fnCapSerif\fs114\1c&H4BB0E3&}everything else{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:09:40.54,0:09:43.06,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,862)\fad(80,50)}Click the first link in the description
+Dialogue: 0,0:09:41.71,0:09:43.06,d,,0,0,0,,{\an2\fnCapSerif\fs192.4\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1057,960,1031,0,220)\fad(160,110)}to book a free diagnostic call
+Dialogue: 0,0:09:43.06,0:09:44.76,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}Now, go back to {\fnCapSerif\fs114\1c&H4BB0E3&}that Tuesday{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:09:44.76,0:09:47.14,d,,0,0,0,,{\an1\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(110,876)\fad(80,50)}the 9th of February
+Dialogue: 0,0:09:46.48,0:09:47.14,d,,0,0,0,,{\an1\fnCapAnton\fs211.5\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(110,1025)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}3:15 PM
+Dialogue: 0,0:09:47.14,0:09:48.12,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}Asr has just come in
+Dialogue: 0,0:09:48.12,0:09:49.86,d,,0,0,0,,{\an1\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(110,862)\fad(80,50)}But this time
+Dialogue: 0,0:09:48.78,0:09:49.86,d,,0,0,0,,{\an1\fnCapSerif\fs192.4\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(110,1057,110,1031,0,220)\fad(160,110)}you slept 7 hours
+Dialogue: 0,0:09:49.86,0:09:51.03,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}You broke your fast {\fnCapSerif\fs114\1c&HE6F3FB&}on dates{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:09:51.03,0:09:52.19,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}at {\fnCapSerif\fs114\1c&HE6F3FB&}5:02{\fnInterCapBold\fs85.8\1c&HE6F3FB&} yesterday
+Dialogue: 0,0:09:52.19,0:09:53.87,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}You finished with coffee {\fnCapSerif\fs114\1c&HE6F3FB&}in January{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:09:53.87,0:09:54.67,d,,0,0,0,,{\an2\fnCapAnton\fs221.9\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1027)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}SO THERE’S NO HEADACHE
+Dialogue: 0,0:09:54.67,0:09:56.19,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}You told {\fnCapSerif\fs114\1c&HE6F3FB&}your manager{\fnInterCapBold\fs85.8\1c&HE6F3FB&} in January
+Dialogue: 0,0:09:56.19,0:09:58.21,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}and your {\fnCapSerif\fs114\1c&HE6F3FB&}big meeting{\fnInterCapBold\fs85.8\1c&HE6F3FB&} was this morning
+Dialogue: 0,0:09:58.21,0:09:59.69,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}You're tired the way a person is tired
+Dialogue: 0,0:09:59.69,0:10:01.79,d,,0,0,0,,{\an1\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(110,862)\fad(80,50)}in the middle of Ramadan
+Dialogue: 0,0:10:00.85,0:10:01.79,d,,0,0,0,,{\an1\fnCapSerif\fs192.4\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(110,1057,110,1031,0,220)\fad(160,110)}but you're not wrecked
+Dialogue: 0,0:10:01.79,0:10:04.28,d,,0,0,0,,{\an1\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(110,847)\fad(80,50)}That isn't magic
+Dialogue: 0,0:10:02.79,0:10:04.28,d,,0,0,0,,{\an1\fnCapAnton\fs264.3\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(110,1035)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}THAT’S PLANNING
+Dialogue: 0,0:10:04.36,0:10:06.08,d,,0,0,0,,{\an2\fnCapSerif\fs178.7\1c&H4BB0E3&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\move(960,1054,960,1028,0,220)\fad(160,110)}Ramadan doesn't make you tired
+Dialogue: 0,0:10:08.06,0:10:09.88,d,,0,0,0,,{\an2\fnInterCapBold\fs71.5\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,870)\fad(80,50)}And your routine
+Dialogue: 0,0:10:08.64,0:10:09.88,d,,0,0,0,,{\an2\fnCapAnton\fs221.9\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1027)\fad(40,70)\fscx82\fscy82\t(0,120,\fscx104\fscy104)\t(120,200,\fscx100\fscy100)}IS SOMETHING YOU CAN CHANGE
+Dialogue: 0,0:10:09.88,0:10:10.88,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}starting {\fnCapSerif\fs114\1c&H4BB0E3&}this week{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:10:10.88,0:10:12.09,d,,0,0,0,,{\an2\fnCapSerif\fs111.8\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1002)\fad(260,180)}May Allah allow us to reach Ramadan
+Dialogue: 0,0:10:12.09,0:10:12.61,d,,0,0,0,,{\an2\fnCapSerif\fs111.8\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1002)\fad(260,180)}in good health
+Dialogue: 0,0:10:12.61,0:10:13.58,d,,0,0,0,,{\an2\fnCapSerif\fs111.8\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1002)\fad(260,180)}and make it easy for us
+Dialogue: 0,0:10:13.58,0:10:14.38,d,,0,0,0,,{\an2\fnCapSerif\fs111.8\1c&HE6F3FB&\1a&H00&\bord2.2\blur3\shad0\3a&H50&\pos(960,1002)\fad(260,180)}Ameen
+Dialogue: 0,0:10:14.46,0:10:15.06,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}See you {\fnCapSerif\fs114\1c&H4BB0E3&}next time{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
+Dialogue: 0,0:10:15.06,0:10:15.80,d,,0,0,0,,{\an2\fnInterCapBold\fs85.8\1c&HE6F3FB&\1a&H00&\bord2.5\blur2\shad0\3a&H30&\pos(960,999)\fad(80,50)}{\fnCapSerif\fs114\1c&H4BB0E3&}JazakAllahu khair{\fnInterCapBold\fs85.8\1c&HE6F3FB&}
