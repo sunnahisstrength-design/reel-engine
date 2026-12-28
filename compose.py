@@ -77,7 +77,7 @@ class Reader:
         if crop:
             vf += f',scale={w}:{h}:force_original_aspect_ratio=increase:flags=bicubic,crop={w}:{h}:(iw-{w})*{pos[0]}:(ih-{h})*{pos[1]}'
         self.p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{max(0, start):.4f}', '-i', path, '-an', '-vf', vf, '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'],
-                                  stdout=subprocess.PIPE, bufsize=w * h * 3)
+                                  stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, bufsize=w * h * 3)
         self.w, self.h, self.last = w, h, None
 
     def next(self):
@@ -155,7 +155,8 @@ def put(frame, im, x, y, alpha, scale=1.):
     frame[y0:y1, x0:x1] = np.clip(r * (1 - a) + col[s] * alpha, 0, 255).astype(np.uint8)
 
 
-def render(plan, files, out, W, H, model=None, crf=18, preset='fast', span=None, maxrate=None):
+def render(plan, files, out, W, H, model=None, crf=18, preset='fast', span=None, maxrate=None, msize=(960, 540), mdir=None):
+    """msize: size the matting runs at; mdir: folder that keeps finished mattes, so a re-render with new text skips the matting."""
     fps, k = plan['fps'], H / 1080
     shots = sorted(plan['shots'], key=lambda s: s['s'])
     f0, f1 = span or (0, plan['frames'])
@@ -166,7 +167,7 @@ def render(plan, files, out, W, H, model=None, crf=18, preset='fast', span=None,
                             *(['-maxrate', maxrate, '-bufsize', '90M'] if maxrate else []),
                             '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv',
                             '-movflags', '+faststart', out], stdin=subprocess.PIPE)
-    matte = Matte(model) if model else None
+    matte = Matte(model, *msize) if model else None
     cache = {}
     try:
         for sh in shots:
@@ -196,7 +197,13 @@ def render(plan, files, out, W, H, model=None, crf=18, preset='fast', span=None,
                 live = [bl for bl in plan['blocks'] if bl['s'] <= f < bl['e']]
                 pha = None
                 if talk and matte and (sh.get('dim', 0) or any(bl.get('behind') for bl in live)):
-                    p = matte(src).astype(np.float32)
+                    mp = mdir and os.path.join(mdir, f'{f}.png')
+                    if mp and os.path.exists(mp):
+                        p = cv2.imread(mp, 0).astype(np.float32) / 255
+                    else:
+                        p = matte(src).astype(np.float32)
+                        if mp:
+                            cv2.imwrite(mp, (np.clip(p, 0, 1) * 255).astype(np.uint8))
                     sx, sy = matte.w / W, matte.h / H
                     M2 = np.array([[z / sx, 0, (1 - z) * cx * W], [0, z / sy, (1 - z) * cy * H]], np.float32)
                     pha = np.clip(cv2.warpAffine(p, M2, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), 0, 1)
