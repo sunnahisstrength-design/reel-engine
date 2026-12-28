@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Captions on an already edited long-form video: no cuts, source resolution, frame rate and sound kept.
+
+longcap/<name>.json:
+  {"stage": "analyze", "drive_id": "..."}
+      -> probe.json, words.json, proxy.mp4 (480p) for planning
+  {"stage": "render", "drive_id": "...", "ass": "longcap/<name>.ass", "folder": "...", "drive_name": "....mp4", "crf": 17, "preset": "medium",
+   "sfx": [{"t": seconds, "file": "sfx/pop/....wav", "gain": 0.2}]}
+      -> captioned video in Drive, check.json, proxy.mp4 (480p of the result)
+
+This repo is public, so everything but status.json leaves the runner encrypted to longcap/results.pub.pem.
+"""
+import json, os, subprocess, sys, traceback
+import render as R
+
+
+def video_stream(info):
+    return next(s for s in info['streams'] if s['codec_type'] == 'video' and not s.get('disposition', {}).get('attached_pic'))
+
+
+def proxy(src, out):
+    R.sh(['ffmpeg', '-y', '-v', 'error', '-i', src, '-map', '0:v:0', '-map', '0:a:0?', '-vf', 'scale=-2:480', '-c:v', 'libx264',
+          '-preset', 'veryfast', '-crf', '28', '-maxrate', '700k', '-bufsize', '1400k', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', out])
+
+
+def packets(path):
+    r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-count_packets', '-show_entries', 'stream=nb_read_packets',
+                        '-of', 'csv=p=0', path], capture_output=True, text=True, check=True)
+    return int(r.stdout.strip().strip(','))
+
+
+def audio_md5(path):
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-map', '0:a:0', '-c', 'copy', '-f', 'md5', '-'], capture_output=True, text=True, check=True)
+    return r.stdout.strip()
+
+
+def mix_sfx(src, events, out):
+    """Lay effects under the original sound. The voice keeps its own level: no loudness change, only a peak limiter."""
+    a = next(s for s in R.probe(src)['streams'] if s['codec_type'] == 'audio')
+    rate = a['sample_rate']
+    cmd, fc = ['ffmpeg', '-y', '-v', 'error', '-i', src], [f'[0:a:0]aresample={rate},aformat=channel_layouts=stereo[v]']
+    for k, e in enumerate(events):
+        cmd += ['-i', os.path.join(R.ROOT, e['file'])]
+        fc.append(f"[{k + 1}:a]aresample={rate},aformat=channel_layouts=stereo,volume={float(e.get('gain', 0.2)):.3f},adelay={round(e['t'] * 1000)}:all=1[s{k}]")
+    fc.append('[v]' + ''.join(f'[s{k}]' for k in range(len(events))) +
+              f'amix=inputs={len(events) + 1}:duration=first:normalize=0:dropout_transition=0,alimiter=limit=0.97:level=0:latency=1[m]')
+    R.sh(cmd + ['-filter_complex', ';'.join(fc), '-map', '[m]', '-c:a', 'aac', '-b:a', '320k', out])
+
+
+def analyze(cfg, src, priv):
+    json.dump(R.probe(src), open(os.path.join(priv, 'probe.json'), 'w'))
+    proxy(src, os.path.join(priv, 'proxy.mp4'))
+    os.environ['WHISPER'] = cfg.get('whisper', 'medium.en')
+    json.dump(R.words_from_audio(R.load_wav16(src, 'long16.wav')), open(os.path.join(priv, 'words.json'), 'w'))
+    return {}
+
+
+def render(cfg, src, priv):
+    v = video_stream(R.probe(src))
+    ten = '10' in v.get('pix_fmt', '')
+    out = os.path.join(R.WORK, 'captioned.mp4')
+    cmd, amap = ['ffmpeg', '-y', '-v', 'error', '-stats', '-i', src], '0:a:0'
+    if cfg.get('sfx'):
+        mixed = os.path.join(R.WORK, 'mixed.m4a')
+        mix_sfx(src, cfg['sfx'], mixed)
+        cmd, amap = cmd + ['-i', mixed], '1:a:0'
+    cmd += ['-map', '0:v:0', '-map', amap, '-vf',
+           f"ass={os.path.join(R.ROOT, cfg['ass'])}:fontsdir={R.FONT_DIR}", '-fps_mode', 'passthrough']
+    if ten:
+        cmd += ['-c:v', 'libx265', '-tag:v', 'hvc1', '-pix_fmt', 'yuv420p10le']
+    else:
+        cmd += ['-c:v', 'libx264', '-pix_fmt', 'yuv420p']
+    cmd += ['-preset', cfg.get('preset', 'medium'), '-crf', str(cfg.get('crf', 17))]
+    for flag, key in (('-color_primaries', 'color_primaries'), ('-color_trc', 'color_transfer'), ('-colorspace', 'color_space'), ('-color_range', 'color_range')):
+        if v.get(key) and v[key] != 'unknown':
+            cmd += [flag, v[key]]
+    R.sh(cmd + ['-c:a', 'copy', '-movflags', '+faststart', out])
+    v2 = video_stream(R.probe(out))
+    chk = {'size': [[v['width'], v['height']], [v2['width'], v2['height']]], 'fps': [v['r_frame_rate'], v2['r_frame_rate']],
+           'frames': [packets(src), packets(out)], 'sfx': len(cfg.get('sfx') or []), 'audio_same': audio_md5(src) == audio_md5(out), 'mb': round(os.path.getsize(out) / 1048576)}
+    json.dump(chk, open(os.path.join(priv, 'check.json'), 'w'))
+    proxy(out, os.path.join(priv, 'proxy.mp4'))
+    from course import drive_put
+    chk['drive_file'] = drive_put(out, cfg['drive_name'], cfg['folder'])
+    return chk
+
+
+def seal(priv, outdir):
+    """tar the results, encrypt with a one-off AES key, and wrap that key with the public key."""
+    key = os.path.join(R.WORK, 'aes.key')
+    open(key, 'w').write(os.urandom(32).hex())
+    tar = os.path.join(R.WORK, 'results.tar')
+    R.sh(['tar', '-cf', tar, '-C', priv, '.'])
+    R.sh(['openssl', 'enc', '-aes-256-cbc', '-pbkdf2', '-in', tar, '-out', os.path.join(outdir, 'results.enc'), '-pass', f'file:{key}'])
+    R.sh(['openssl', 'pkeyutl', '-encrypt', '-pubin', '-inkey', os.path.join(R.ROOT, 'longcap', 'results.pub.pem'), '-in', key,
+          '-out', os.path.join(outdir, 'results.key')])
+
+
+def main(path):
+    cfg = json.load(open(path))
+    outdir = os.path.join(R.OUT, 'longcap-' + os.path.basename(path)[:-5])
+    priv = os.path.join(R.WORK, 'priv')
+    os.makedirs(outdir, exist_ok=True); os.makedirs(priv, exist_ok=True)
+    st = {'stage': cfg['stage'], 'ok': False}
+    try:
+        src = R.get_video(cfg['drive_id'])
+        st.update({'analyze': analyze, 'render': render}[cfg['stage']](cfg, src, priv))
+        seal(priv, outdir)
+        st['ok'] = True
+    except Exception as e:
+        traceback.print_exc()
+        st['error'] = f'{type(e).__name__}: {e}'[:400]
+    json.dump(st, open(os.path.join(outdir, 'status.json'), 'w'), indent=1)
+    sys.exit(0 if st['ok'] else 1)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1])
