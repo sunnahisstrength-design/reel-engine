@@ -5,7 +5,8 @@ longcap/<name>.json:
   {"stage": "analyze", "drive_id": "..."}
       -> probe.json, words.json, proxy.mp4 (480p) for planning
   {"stage": "render", "drive_id": "...", "ass": "longcap/<name>.ass", "folder": "...", "drive_name": "....mp4", "crf": 17, "preset": "medium",
-   "sfx": [{"t": seconds, "file": "sfx/pop/....wav", "gain": 0.2}]}
+   "sfx": [{"t": seconds, "file": "sfx/pop/....wav", "gain": 0.2}],
+   "gain_points": [[seconds, dB], ...]}   (optional: slow level ride on the original sound, straight lines between points)
       -> captioned video in Drive, check.json, proxy.mp4 (480p of the result)
 
 This repo is public, so everything but status.json leaves the runner encrypted to longcap/results.pub.pem.
@@ -34,11 +35,19 @@ def audio_md5(path):
     return r.stdout.strip()
 
 
-def mix_sfx(src, events, out):
-    """Lay effects under the original sound. The voice keeps its own level: no loudness change, only a peak limiter."""
+def ride(points):
+    """ffmpeg volume expression in dB for the gain points."""
+    expr = f'{points[-1][1]}'
+    for (t0, g0), (t1, g1) in reversed(list(zip(points, points[1:]))):
+        expr = f'if(lt(t,{t1}),{g0}+({g1 - g0})*(t-{t0})/{t1 - t0},{expr})'
+    return f"volume='pow(10,({expr})/20)':eval=frame,"
+
+
+def mix_sfx(src, events, out, points=None):
+    """Lay effects under the original sound. Its level only changes by gain_points, plus a peak limiter."""
     a = next(s for s in R.probe(src)['streams'] if s['codec_type'] == 'audio')
     rate = a['sample_rate']
-    cmd, fc = ['ffmpeg', '-y', '-v', 'error', '-i', src], [f'[0:a:0]aresample={rate},aformat=channel_layouts=stereo[v]']
+    cmd, fc = ['ffmpeg', '-y', '-v', 'error', '-i', src], [f"[0:a:0]aresample={rate},{ride(points) if points else ''}aformat=channel_layouts=stereo[v]"]
     for k, e in enumerate(events):
         cmd += ['-i', os.path.join(R.ROOT, e['file'])]
         fc.append(f"[{k + 1}:a]aresample={rate},aformat=channel_layouts=stereo,volume={float(e.get('gain', 0.2)):.3f},adelay={round(e['t'] * 1000)}:all=1[s{k}]")
@@ -79,9 +88,9 @@ def render(cfg, src, priv):
     ten = '10' in v.get('pix_fmt', '')
     out = os.path.join(R.WORK, 'captioned.mp4')
     cmd, amap = ['ffmpeg', '-y', '-v', 'error', '-stats', '-i', src], '0:a:0'
-    if cfg.get('sfx'):
+    if cfg.get('sfx') or cfg.get('gain_points'):
         mixed = os.path.join(R.WORK, 'mixed.m4a')
-        mix_sfx(src, cfg['sfx'], mixed)
+        mix_sfx(src, cfg.get('sfx') or [], mixed, cfg.get('gain_points'))
         cmd, amap = cmd + ['-i', mixed], '1:a:0'
     cmd += ['-map', '0:v:0', '-map', amap, '-vf',
            f"ass={os.path.join(R.ROOT, cfg['ass'])}:fontsdir={R.FONT_DIR}", '-fps_mode', 'passthrough']
@@ -89,7 +98,7 @@ def render(cfg, src, priv):
         cmd += ['-c:v', 'libx265', '-tag:v', 'hvc1', '-pix_fmt', 'yuv420p10le']
     else:
         cmd += ['-c:v', 'libx264', '-pix_fmt', 'yuv420p']
-    cmd += ['-preset', cfg.get('preset', 'medium'), '-crf', str(cfg.get('crf', 17))]
+    cmd += ['-preset', cfg.get('preset', 'medium'), '-crf', str(cfg.get('crf', 17)), '-maxrate', '45M', '-bufsize', '90M']
     for flag, key in (('-color_primaries', 'color_primaries'), ('-color_trc', 'color_transfer'), ('-colorspace', 'color_space'), ('-color_range', 'color_range')):
         if v.get(key) and v[key] != 'unknown':
             cmd += [flag, v[key]]

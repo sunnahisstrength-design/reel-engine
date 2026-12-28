@@ -1,0 +1,310 @@
+{
+"stage": "render",
+"drive_id": "1tIjdHsbsfhBh9jYiOkWMOGytlCWKZjcq",
+"ass": "longcap/ramadan-ready.ass",
+"folder": "Ramadan Ready",
+"drive_name": "V1 - Ramadan Ready (captions).mp4",
+"crf": 18,
+"preset": "fast",
+"gain_points": [
+[
+0,
+0
+],
+[
+215,
+0
+],
+[
+235,
+2
+],
+[
+250,
+3
+],
+[
+300,
+3
+],
+[
+355,
+3.5
+],
+[
+385,
+2.5
+],
+[
+430,
+2
+],
+[
+455,
+1
+],
+[
+465,
+0
+],
+[
+480,
+-1
+],
+[
+560,
+-1
+],
+[
+572,
+-2
+],
+[
+580,
+-1.5
+],
+[
+584,
+0
+],
+[
+601,
+0
+],
+[
+604,
+1.5
+],
+[
+616,
+1.5
+]
+],
+"sfx": [
+{
+"t": 13.49,
+"file": "sfx/thud/ov-c73fcf52.wav",
+"gain": 0.3
+},
+{
+"t": 20.14,
+"file": "sfx/thud/ov-c73fcf52.wav",
+"gain": 0.3
+},
+{
+"t": 29.94,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 30.9,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 32.0,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 42.27,
+"file": "sfx/thud/ov-c73fcf52.wav",
+"gain": 0.3
+},
+{
+"t": 43.43,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 43.85,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 44.39,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 45.49,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 46.65,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 91.78,
+"file": "sfx/thud/ov-c73fcf52.wav",
+"gain": 0.3
+},
+{
+"t": 95.77,
+"file": "sfx/thud/ov-c73fcf52.wav",
+"gain": 0.3
+},
+{
+"t": 107.15,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 108.63,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 110.72,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 112.78,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 114.84,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 185.69,
+"file": "sfx/thud/ov-c73fcf52.wav",
+"gain": 0.3
+},
+{
+"t": 204.0,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 205.16,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 213.94,
+"file": "sfx/thud/ov-c73fcf52.wav",
+"gain": 0.3
+},
+{
+"t": 242.24,
+"file": "sfx/thud/ov-c73fcf52.wav",
+"gain": 0.3
+},
+{
+"t": 254.8,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 255.93,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 256.61,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 271.24,
+"file": "sfx/thud/ov-c73fcf52.wav",
+"gain": 0.3
+},
+{
+"t": 363.74,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 364.32,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 364.86,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 403.67,
+"file": "sfx/thud/ov-c73fcf52.wav",
+"gain": 0.3
+},
+{
+"t": 436.95,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 437.79,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 438.37,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 480.56,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 481.21,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 481.99,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 482.67,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 483.65,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 484.5,
+"file": "sfx/pop/ov-0f2793da.wav",
+"gain": 0.22
+},
+{
+"t": 516.42,
+"file": "sfx/thud/ov-c73fcf52.wav",
+"gain": 0.3
+},
+{
+"t": 540.23,
+"file": "sfx/thud/ov-c73fcf52.wav",
+"gain": 0.3
+},
+{
+"t": 557.16,
+"file": "sfx/thud/ov-c73fcf52.wav",
+"gain": 0.3
+},
+{
+"t": 602.79,
+"file": "sfx/thud/ov-c73fcf52.wav",
+"gain": 0.3
+},
+{
+"t": 606.1,
+"file": "sfx/thud/ov-c73fcf52.wav",
+"gain": 0.3
+}
+]
+}

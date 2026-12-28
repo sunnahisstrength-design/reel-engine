@@ -1,0 +1,357 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: None
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: b,InterCapBold,60,&H00FFFFFF,&H00FFFFFF,&H18000000,&H70000000,0,0,0,0,100,100,0,0,1,3.5,2,2,60,60,84,1
+Style: s,InterCapBold,60,&H00FFFFFF,&H00FFFFFF,&H18000000,&H70000000,0,0,0,0,100,100,0,0,1,3,2,2,60,60,84,1
+Style: P,InterCapBold,60,&H00FFFFFF,&H00FFFFFF,&H18000000,&H70000000,0,0,0,0,100,100,0,0,1,4,3,2,60,60,84,1
+Style: p,InterCapExtraBold,60,&H00FFFFFF,&H00FFFFFF,&H18000000,&H70000000,0,0,0,0,100,100,0,0,1,5,3,2,60,60,80,1
+Style: h,InterCapExtraBold,60,&H00FFFFFF,&H00FFFFFF,&H18000000,&H70000000,0,0,0,0,100,100,0,0,1,7,5,2,60,60,74,1
+Style: L,InterCapExtraBold,60,&H00FFFFFF,&H00FFFFFF,&H18000000,&H70000000,0,0,0,0,100,100,0,0,1,4,3,4,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.02,0:00:02.16,b,,0,0,0,,{\fs82\fad(70,40)}It's Tuesday, the 9th of February
+Dialogue: 0,0:00:02.16,0:00:03.14,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}Day 2 of Ramadan
+Dialogue: 0,0:00:03.14,0:00:04.86,b,,0,0,0,,{\fs82\fad(70,40)}You woke up before 5 for suhoor
+Dialogue: 0,0:00:04.86,0:00:06.96,b,,0,0,0,,{\fs82\fad(70,40)}prayed Fajr and got to your desk
+Dialogue: 0,0:00:07.13,0:00:08.26,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}3:15 PM
+Dialogue: 0,0:00:08.27,0:00:09.31,b,,0,0,0,,{\fs82\fad(70,40)}Asr has just come in
+Dialogue: 0,0:00:09.31,0:00:10.57,b,,0,0,0,,{\fs82\fad(70,40)}There's a spreadsheet open
+Dialogue: 0,0:00:10.57,0:00:11.59,b,,0,0,0,,{\fs82\fad(70,40)}and the numbers are swimming
+Dialogue: 0,0:00:11.59,0:00:12.75,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}Your head feels heavy
+Dialogue: 0,0:00:12.75,0:00:13.49,b,,0,0,0,,{\fs82\fad(70,40)}and you think
+Dialogue: 0,0:00:13.49,0:00:14.29,h,,0,0,0,,{\fs182\fad(30,60)\fscx50\fscy50\t(0,120,\fscx109\fscy109)\t(120,210,\fscx100\fscy100)}IT'S THE FAST
+Dialogue: 0,0:00:14.29,0:00:15.47,b,,0,0,0,,{\fs82\fad(70,40)}By Friday, you've decided
+Dialogue: 0,0:00:15.47,0:00:16.92,b,,0,0,0,,{\fs82\fad(70,40)}that Ramadan and a working week
+Dialogue: 0,0:00:16.92,0:00:17.80,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}don't mix
+Dialogue: 0,0:00:17.80,0:00:18.72,b,,0,0,0,,{\fs82\fad(70,40)}I want to challenge that
+Dialogue: 0,0:00:18.72,0:00:20.14,b,,0,0,0,,{\fs82\fad(70,40)}because I don't think it's the fast
+Dialogue: 0,0:00:20.14,0:00:20.92,h,,0,0,0,,{\fs182\fad(30,60)\fscx50\fscy50\t(0,120,\fscx109\fscy109)\t(120,210,\fscx100\fscy100)}IT'S THE ROUTINE
+Dialogue: 0,0:00:20.92,0:00:21.70,b,,0,0,0,,{\fs82\fad(70,40)}we build around it
+Dialogue: 0,0:00:21.70,0:00:23.53,b,,0,0,0,,{\fs82\fad(70,40)}Assalamu alaikum, I'm Abu Numaan
+Dialogue: 0,0:00:28.90,0:00:30.33,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}so they can be their best
+Dialogue: 0,0:00:29.94,0:00:33.21,L,,0,0,0,,{\fs80\move(50,326,100,326,0,140)\fad(80,80)}For their work
+Dialogue: 0,0:00:30.90,0:00:33.21,L,,0,0,0,,{\fs80\move(50,422,100,422,0,140)\fad(80,80)}Their ibadah
+Dialogue: 0,0:00:32.00,0:00:33.21,L,,0,0,0,,{\fs80\move(50,518,100,518,0,140)\fad(80,80)}And their family
+Dialogue: 0,0:00:32.86,0:00:34.58,b,,0,0,0,,{\fs82\fad(70,40)}This is exactly how we did it
+Dialogue: 0,0:00:34.58,0:00:35.22,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}Over 6 years
+Dialogue: 0,0:00:35.22,0:00:36.76,b,,0,0,0,,{\fs82\fad(70,40)}I've coached Muslim men
+Dialogue: 0,0:00:36.76,0:00:37.95,b,,0,0,0,,{\fs82\fad(70,40)}in jobs just like yours
+Dialogue: 0,0:00:37.95,0:00:38.63,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}Accountants
+Dialogue: 0,0:00:38.63,0:00:39.13,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}Managers
+Dialogue: 0,0:00:39.13,0:00:41.51,b,,0,0,0,,{\fs82\fad(70,40)}people who live in meetings and spreadsheets
+Dialogue: 0,0:00:41.51,0:00:42.27,b,,0,0,0,,{\fs82\fad(70,40)}I'll take you through
+Dialogue: 0,0:00:42.27,0:00:42.79,h,,0,0,0,,{\fs182\fad(30,60)\fscx50\fscy50\t(0,120,\fscx109\fscy109)\t(120,210,\fscx100\fscy100)}8 WEEKS
+Dialogue: 0,0:00:42.79,0:00:43.78,b,,0,0,0,,{\fs82\fad(70,40)}we have left
+Dialogue: 0,0:00:43.43,0:00:47.93,L,,0,0,0,,{\fs68\move(50,230,100,230,0,140)\fad(80,80)}Your sleep
+Dialogue: 0,0:00:43.85,0:00:47.93,L,,0,0,0,,{\fs68\move(50,326,100,326,0,140)\fad(80,80)}Your caffeine
+Dialogue: 0,0:00:44.39,0:00:47.93,L,,0,0,0,,{\fs68\move(50,422,100,422,0,140)\fad(80,80)}Your food and water
+Dialogue: 0,0:00:45.49,0:00:47.93,L,,0,0,0,,{\fs68\move(50,518,100,518,0,140)\fad(80,80)}Your manager
+Dialogue: 0,0:00:46.65,0:00:47.93,L,,0,0,0,,{\fs68\move(50,614,100,614,0,140)\fad(80,80)}The last 10 nights
+Dialogue: 0,0:00:52.32,0:00:53.36,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}I'm a coach, not a doctor
+Dialogue: 0,0:00:53.36,0:00:54.56,b,,0,0,0,,{\fs82\fad(70,40)}So if you have a medical condition
+Dialogue: 0,0:00:54.56,0:00:56.00,b,,0,0,0,,{\fs82\fad(70,40)}or take regular medication
+Dialogue: 0,0:00:56.00,0:00:57.32,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}speak to your GP first
+Dialogue: 0,0:00:57.32,0:00:58.66,b,,0,0,0,,{\fs82\fad(70,40)}about adjusting it for Ramadan
+Dialogue: 0,0:00:58.66,0:00:59.56,b,,0,0,0,,{\fs82\fad(70,40)}Here's the one sentence
+Dialogue: 0,0:00:59.56,0:01:00.69,b,,0,0,0,,{\fs82\fad(70,40)}I want you to remember
+Dialogue: 0,0:01:04.12,0:01:05.65,b,,0,0,0,,{\fs82\fad(70,40)}And that isn't only my opinion
+Dialogue: 0,0:01:17.78,0:01:18.84,b,,0,0,0,,{\fs82\fad(70,40)}The sleepiness shows up
+Dialogue: 0,0:01:18.84,0:01:19.85,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}when the routine changes
+Dialogue: 0,0:01:19.85,0:01:20.63,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}Later nights
+Dialogue: 0,0:01:20.63,0:01:21.51,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}Earlier mornings
+Dialogue: 0,0:01:21.51,0:01:22.32,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}Eating different
+Dialogue: 0,0:01:22.32,0:01:23.24,b,,0,0,0,,{\fs82\fad(70,40)}and it shows up early
+Dialogue: 0,0:01:23.24,0:01:24.81,b,,0,0,0,,{\fs82\fad(70,40)}Now, I'm not saying fasting is effortless
+Dialogue: 0,0:01:24.81,0:01:25.65,b,,0,0,0,,{\fs82\fad(70,40)}The same review says
+Dialogue: 0,0:01:25.65,0:01:27.40,b,,0,0,0,,{\fs82\fad(70,40)}the share of REM sleep tends to drop
+Dialogue: 0,0:01:27.40,0:01:28.30,b,,0,0,0,,{\fs82\fad(70,40)}The evidence is mixed
+Dialogue: 0,0:01:28.30,0:01:29.16,b,,0,0,0,,{\fs82\fad(70,40)}partly because Ramadan
+Dialogue: 0,0:01:29.16,0:01:30.40,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}changes everything at once
+Dialogue: 0,0:01:30.40,0:01:31.78,b,,0,0,0,,{\fs82\fad(70,40)}But almost everything that changes
+Dialogue: 0,0:01:31.78,0:01:32.94,h,,0,0,0,,{\fs182\fad(30,60)\fscx50\fscy50\t(0,120,\fscx109\fscy109)\t(120,210,\fscx100\fscy100)}YOU CAN PLAN
+Dialogue: 0,0:01:32.94,0:01:33.94,b,,0,0,0,,{\fs82\fad(70,40)}So let's start with the one
+Dialogue: 0,0:01:33.94,0:01:35.64,b,,0,0,0,,{\fs82\fad(70,40)}that decides everything else
+Dialogue: 0,0:01:35.77,0:01:36.21,h,,0,0,0,,{\fs182\fad(30,60)\fscx50\fscy50\t(0,120,\fscx109\fscy109)\t(120,210,\fscx100\fscy100)}SLEEP
+Dialogue: 0,0:01:36.21,0:01:37.92,b,,0,0,0,,{\fs82\fad(70,40)}On the 8th of February in London
+Dialogue: 0,0:01:46.09,0:01:47.60,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}The sum nobody does
+Dialogue: 0,0:01:47.15,0:01:55.93,L,,0,0,0,,{\fs68\move(50,230,100,230,0,140)\fad(80,80)}Finish work: 6pm
+Dialogue: 0,0:01:48.63,0:01:55.93,L,,0,0,0,,{\fs68\move(50,326,100,326,0,140)\fad(80,80)}Home: 7:30
+Dialogue: 0,0:01:49.64,0:01:50.88,b,,0,0,0,,{\fs82\fad(70,40)}if the train behaves
+Dialogue: 0,0:01:50.72,0:01:55.93,L,,0,0,0,,{\fs68\move(50,422,100,422,0,140)\fad(80,80)}Break fast, pray, eat
+Dialogue: 0,0:01:52.78,0:01:55.93,L,,0,0,0,,{\fs68\move(50,518,100,518,0,140)\fad(80,80)}Bed: 10 at best
+Dialogue: 0,0:01:54.84,0:01:55.93,L,,0,0,0,,{\fs68\move(50,614,100,614,0,140)\fad(80,80)}Up before 5
+Dialogue: 0,0:02:06.43,0:02:06.95,b,,0,0,0,,{\fs82\fad(70,40)}And that's the night
+Dialogue: 0,0:02:06.95,0:02:07.81,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}you'll blame on Ramadan
+Dialogue: 0,0:02:07.81,0:02:08.65,b,,0,0,0,,{\fs82\fad(70,40)}But you don't even realise
+Dialogue: 0,0:02:08.65,0:02:10.13,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}that's just how you usually live
+Dialogue: 0,0:02:10.13,0:02:10.89,b,,0,0,0,,{\fs82\fad(70,40)}Here's what helps
+Dialogue: 0,0:02:10.89,0:02:12.06,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}Take suhoor late
+Dialogue: 0,0:02:20.36,0:02:21.14,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}You don't need to be up at 4
+Dialogue: 0,0:02:21.14,0:02:22.18,b,,0,0,0,,{\fs82\fad(70,40)}You need to be up in time
+Dialogue: 0,0:02:22.18,0:02:23.44,b,,0,0,0,,{\fs82\fad(70,40)}to eat and make wudu
+Dialogue: 0,0:02:23.44,0:02:24.56,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}That's sleep you can keep
+Dialogue: 0,0:02:24.56,0:02:25.54,b,,0,0,0,,{\fs82\fad(70,40)}Then build the evening
+Dialogue: 0,0:02:25.54,0:02:26.30,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}on purpose
+Dialogue: 0,0:02:26.30,0:02:27.16,b,,0,0,0,,{\fs82\fad(70,40)}Break your fast, pray
+Dialogue: 0,0:02:27.16,0:02:28.55,b,,0,0,0,,{\fs82\fad(70,40)}eat something light enough
+Dialogue: 0,0:02:39.65,0:02:40.43,b,,0,0,0,,{\fs82\fad(70,40)}And tahajjud?
+Dialogue: 0,0:02:40.43,0:02:42.97,b,,0,0,0,,{\fs82\fad(70,40)}Salman (RA) told Abu Darda (RA)
+Dialogue: 0,0:02:42.97,0:02:43.43,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}to sleep
+Dialogue: 0,0:02:43.43,0:02:44.49,b,,0,0,0,,{\fs82\fad(70,40)}and only in the last part
+Dialogue: 0,0:02:44.49,0:02:45.16,b,,0,0,0,,{\fs82\fad(70,40)}of the night to get up
+Dialogue: 0,0:02:54.24,0:02:55.14,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}Sleep is not the enemy
+Dialogue: 0,0:02:55.14,0:02:55.74,b,,0,0,0,,{\fs82\fad(70,40)}of worship
+Dialogue: 0,0:02:55.74,0:02:56.42,b,,0,0,0,,{\fs82\fad(70,40)}You structure it
+Dialogue: 0,0:02:56.42,0:02:57.17,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}around your worship
+Dialogue: 0,0:02:57.42,0:02:59.16,b,,0,0,0,,{\fs82\fad(70,40)}Now the one that surprises people
+Dialogue: 0,0:02:59.16,0:03:00.88,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}If coffee gets you from 9 to 5
+Dialogue: 0,0:03:00.88,0:03:01.64,b,,0,0,0,,{\fs82\fad(70,40)}then think about a day
+Dialogue: 0,0:03:01.64,0:03:02.66,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}without it in Ramadan
+Dialogue: 0,0:03:02.66,0:03:04.26,b,,0,0,0,,{\fs82\fad(70,40)}No coffee from Fajr till Maghrib
+Dialogue: 0,0:03:04.26,0:03:05.69,b,,0,0,0,,{\fs82\fad(70,40)}You haven't reduced your caffeine
+Dialogue: 0,0:03:05.69,0:03:07.13,h,,0,0,0,,{\fs182\fad(30,60)\fscx50\fscy50\t(0,120,\fscx109\fscy109)\t(120,210,\fscx100\fscy100)}STOPPED OVERNIGHT
+Dialogue: 0,0:03:20.02,0:03:20.64,b,,0,0,0,,{\fs82\fad(70,40)}So when someone says
+Dialogue: 0,0:03:20.64,0:03:21.30,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}"It's only a day"
+Dialogue: 0,0:03:21.30,0:03:21.88,b,,0,0,0,,{\fs82\fad(70,40)}they're describing
+Dialogue: 0,0:03:21.88,0:03:22.54,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}the peak
+Dialogue: 0,0:03:22.54,0:03:23.22,b,,0,0,0,,{\fs82\fad(70,40)}not the whole thing
+Dialogue: 0,0:03:23.22,0:03:24.43,b,,0,0,0,,{\fs82\fad(70,40)}And look at the timing
+Dialogue: 0,0:03:24.00,0:03:26.57,L,,0,0,0,,{\fs65\move(50,374,100,374,0,140)\fad(80,80)}Day 1: no coffee
+Dialogue: 0,0:03:25.16,0:03:26.57,L,,0,0,0,,{\fs65\move(50,470,100,470,0,140)\fad(80,80)}Day 2 or 3: headache
+Dialogue: 0,0:03:26.30,0:03:27.04,b,,0,0,0,,{\fs82\fad(70,40)}Now, I can't prove this
+Dialogue: 0,0:03:27.04,0:03:27.83,b,,0,0,0,,{\fs82\fad(70,40)}is behind the sleepiness
+Dialogue: 0,0:03:27.83,0:03:28.33,b,,0,0,0,,{\fs82\fad(70,40)}in the first week
+Dialogue: 0,0:03:28.33,0:03:29.04,b,,0,0,0,,{\fs82\fad(70,40)}we just talked about
+Dialogue: 0,0:03:29.04,0:03:30.02,b,,0,0,0,,{\fs82\fad(70,40)}but the pattern fits
+Dialogue: 0,0:03:30.02,0:03:31.01,b,,0,0,0,,{\fs82\fad(70,40)}What you blame on the fast
+Dialogue: 0,0:03:31.01,0:03:31.76,b,,0,0,0,,{\fs82\fad(70,40)}may be what you did
+Dialogue: 0,0:03:31.76,0:03:32.48,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}to your coffee habit
+Dialogue: 0,0:03:32.48,0:03:33.25,b,,0,0,0,,{\fs82\fad(70,40)}The fix is boring
+Dialogue: 0,0:03:33.25,0:03:33.94,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}but it works
+Dialogue: 0,0:03:33.94,0:03:34.83,h,,0,0,0,,{\fs182\fad(30,60)\fscx50\fscy50\t(0,120,\fscx109\fscy109)\t(120,210,\fscx100\fscy100)}SWAP, DON'T CUT
+Dialogue: 0,0:03:34.83,0:03:35.91,b,,0,0,0,,{\fs82\fad(70,40)}Don't meet withdrawal
+Dialogue: 0,0:03:35.91,0:03:36.50,b,,0,0,0,,{\fs82\fad(70,40)}for the first time
+Dialogue: 0,0:03:36.50,0:03:37.67,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}on day one of Ramadan
+Dialogue: 0,0:03:54.70,0:03:55.72,b,,0,0,0,,{\fs82\fad(70,40)}One more thing, it's about iftar
+Dialogue: 0,0:03:55.72,0:03:57.75,b,,0,0,0,,{\fs82\fad(70,40)}In a study of 12 healthy sleepers
+Dialogue: 0,0:03:57.75,0:03:58.87,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}400mg of caffeine
+Dialogue: 0,0:03:58.87,0:04:00.83,b,,0,0,0,,{\fs82\fad(70,40)}about 2-3 cups of coffee
+Dialogue: 0,0:04:00.83,0:04:01.74,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}6 hours before bed
+Dialogue: 0,0:04:01.74,0:04:02.24,b,,0,0,0,,{\fs82\fad(70,40)}cost them
+Dialogue: 0,0:04:02.24,0:04:03.26,h,,0,0,0,,{\fs182\fad(30,60)\fscx50\fscy50\t(0,120,\fscx109\fscy109)\t(120,210,\fscx100\fscy100)}1 HOUR OF SLEEP
+Dialogue: 0,0:04:03.26,0:04:04.16,b,,0,0,0,,{\fs82\fad(70,40)}and they didn't notice
+Dialogue: 0,0:04:04.16,0:04:04.82,b,,0,0,0,,{\fs82\fad(70,40)}The researchers said
+Dialogue: 0,0:04:04.82,0:04:06.97,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}avoid caffeine after 5pm
+Dialogue: 0,0:04:06.97,0:04:07.79,b,,0,0,0,,{\fs82\fad(70,40)}So the coffee you have
+Dialogue: 0,0:04:07.79,0:04:08.90,b,,0,0,0,,{\fs82\fad(70,40)}the moment you break your fast
+Dialogue: 0,0:04:08.90,0:04:10.28,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}lands 4-5 hours before bed
+Dialogue: 0,0:04:10.28,0:04:11.26,b,,0,0,0,,{\fs82\fad(70,40)}We just spent 2 minutes
+Dialogue: 0,0:04:11.26,0:04:11.93,b,,0,0,0,,{\fs82\fad(70,40)}protecting your sleep
+Dialogue: 0,0:04:11.93,0:04:13.02,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}Don't spend it on a cappuccino
+Dialogue: 0,0:04:13.02,0:04:14.06,b,,0,0,0,,{\fs82\fad(70,40)}and keep the ritual
+Dialogue: 0,0:04:14.06,0:04:15.27,b,,0,0,0,,{\fs82\fad(70,40)}A lot of the habit is
+Dialogue: 0,0:04:14.80,0:04:17.70,L,,0,0,0,,{\fs58\move(50,326,100,326,0,140)\fad(80,80)}The walk to the kitchen
+Dialogue: 0,0:04:15.93,0:04:17.70,L,,0,0,0,,{\fs58\move(50,422,100,422,0,140)\fad(80,80)}The chat
+Dialogue: 0,0:04:16.61,0:04:17.70,L,,0,0,0,,{\fs58\move(50,518,100,518,0,140)\fad(80,80)}The pause
+Dialogue: 0,0:04:17.25,0:04:18.04,b,,0,0,0,,{\fs82\fad(70,40)}Keep all of that
+Dialogue: 0,0:04:18.04,0:04:19.02,p,,0,0,0,,{\fs116\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}and put something else in the mug
+Dialogue: 0,0:04:19.02,0:04:19.97,b,,0,0,0,,{\fs82\fad(70,40)}And of course, I'm still talking about
+Dialogue: 0,0:04:19.97,0:04:20.95,b,,0,0,0,,{\fs82\fad(70,40)}preparing for Ramadan
+Dialogue: 0,0:04:20.95,0:04:21.78,b,,0,0,0,,{\fs82\fad(70,40)}You're not going to be drinking
+Dialogue: 0,0:04:21.78,0:04:22.50,b,,0,0,0,,{\fs82\fad(70,40)}during Ramadan
+Dialogue: 0,0:04:22.50,0:04:24.79,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}Green tea still has caffeine
+Dialogue: 0,0:04:24.79,0:04:25.89,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}Iftar is at about 5
+Dialogue: 0,0:04:25.89,0:04:27.02,b,,0,0,0,,{\fs82\fad(70,40)}For a lot of you, that's
+Dialogue: 0,0:04:27.02,0:04:27.64,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}at your desk
+Dialogue: 0,0:04:27.64,0:04:28.22,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}in a meeting room
+Dialogue: 0,0:04:28.22,0:04:28.76,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}or on the train
+Dialogue: 0,0:04:28.76,0:04:29.48,b,,0,0,0,,{\fs82\fad(70,40)}If you haven't prepared
+Dialogue: 0,0:04:29.48,0:04:30.51,b,,0,0,0,,{\fs82\fad(70,40)}you'll eat whatever is nearest
+Dialogue: 0,0:04:30.51,0:04:31.24,b,,0,0,0,,{\fs82\fad(70,40)}or you'll delay
+Dialogue: 0,0:04:31.24,0:04:31.93,h,,0,0,0,,{\fs182\fad(30,60)\fscx50\fscy50\t(0,120,\fscx109\fscy109)\t(120,210,\fscx100\fscy100)}BOTH GO BADLY
+Dialogue: 0,0:05:05.98,0:05:06.53,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}Now, water
+Dialogue: 0,0:05:06.53,0:05:07.53,b,,0,0,0,,{\fs82\fad(70,40)}because this one catches people
+Dialogue: 0,0:05:17.30,0:05:17.76,b,,0,0,0,,{\fs82\fad(70,40)}Don't drink a litre of water
+Dialogue: 0,0:05:17.76,0:05:18.45,b,,0,0,0,,{\fs82\fad(70,40)}just before Fajr
+Dialogue: 0,0:05:18.45,0:05:19.57,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}Your body can't hold all of it
+Dialogue: 0,0:05:19.57,0:05:21.01,b,,0,0,0,,{\fs82\fad(70,40)}Your kidneys send much of the extra
+Dialogue: 0,0:05:21.01,0:05:21.69,b,,0,0,0,,{\fs82\fad(70,40)}out as urine
+Dialogue: 0,0:05:21.69,0:05:23.03,b,,0,0,0,,{\fs82\fad(70,40)}and some of your salt goes with it
+Dialogue: 0,0:05:23.03,0:05:24.19,b,,0,0,0,,{\fs82\fad(70,40)}So you're up to go to the toilet
+Dialogue: 0,0:05:24.19,0:05:25.19,b,,0,0,0,,{\fs82\fad(70,40)}and you start your fast
+Dialogue: 0,0:05:25.19,0:05:26.51,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}no better hydrated
+Dialogue: 0,0:05:26.51,0:05:27.31,b,,0,0,0,,{\fs82\fad(70,40)}than you would be
+Dialogue: 0,0:05:27.31,0:05:28.16,b,,0,0,0,,{\fs82\fad(70,40)}if you had just sipped it
+Dialogue: 0,0:05:28.16,0:05:28.88,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}Keep the sips going
+Dialogue: 0,0:05:28.88,0:05:29.60,b,,0,0,0,,{\fs82\fad(70,40)}through the evening
+Dialogue: 0,0:05:29.60,0:05:30.66,b,,0,0,0,,{\fs82\fad(70,40)}A glass here and there
+Dialogue: 0,0:05:30.66,0:05:32.02,b,,0,0,0,,{\fs82\fad(70,40)}and two glasses at suhoor
+Dialogue: 0,0:05:32.02,0:05:33.33,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}steadily, not all at once
+Dialogue: 0,0:05:51.20,0:05:52.02,b,,0,0,0,,{\fs82\fad(70,40)}Now, dealing with work
+Dialogue: 0,0:05:52.02,0:05:52.72,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}and your manager
+Dialogue: 0,0:05:52.72,0:05:53.98,b,,0,0,0,,{\fs82\fad(70,40)}First, the 4 o'clock email
+Dialogue: 0,0:05:53.98,0:05:54.79,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}that makes you angry
+Dialogue: 0,0:05:54.79,0:05:55.75,b,,0,0,0,,{\fs82\fad(70,40)}You're tired and hungry
+Dialogue: 0,0:05:55.75,0:05:56.46,b,,0,0,0,,{\fs82\fad(70,40)}and someone has poked you
+Dialogue: 0,0:06:01.96,0:06:02.78,b,,0,0,0,,{\fs82\fad(70,40)}Treat that as a technique
+Dialogue: 0,0:06:02.78,0:06:04.05,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}It's a built-in pause
+Dialogue: 0,0:06:03.74,0:06:05.53,L,,0,0,0,,{\fs60\move(50,326,100,326,0,140)\fad(80,80)}Don't reply
+Dialogue: 0,0:06:04.32,0:06:05.53,L,,0,0,0,,{\fs60\move(50,422,100,422,0,140)\fad(80,80)}Breathe
+Dialogue: 0,0:06:04.86,0:06:05.53,L,,0,0,0,,{\fs60\move(50,518,100,518,0,140)\fad(80,80)}Answer after Maghrib
+Dialogue: 0,0:06:18.45,0:06:19.21,b,,0,0,0,,{\fs82\fad(70,40)}That's a conversation
+Dialogue: 0,0:06:19.21,0:06:20.09,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}a manager can say yes to
+Dialogue: 0,0:06:35.16,0:06:36.22,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}A right to ask, not a right to get
+Dialogue: 0,0:06:36.22,0:06:37.18,b,,0,0,0,,{\fs82\fad(70,40)}So just be aware
+Dialogue: 0,0:06:37.18,0:06:37.90,b,,0,0,0,,{\fs82\fad(70,40)}But for one month
+Dialogue: 0,0:06:37.90,0:06:38.65,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}an informal chat
+Dialogue: 0,0:06:38.65,0:06:39.33,b,,0,0,0,,{\fs82\fad(70,40)}with your manager
+Dialogue: 0,0:06:39.33,0:06:40.26,b,,0,0,0,,{\fs82\fad(70,40)}is often faster
+Dialogue: 0,0:06:40.26,0:06:41.12,b,,0,0,0,,{\fs82\fad(70,40)}than a formal request
+Dialogue: 0,0:06:41.12,0:06:41.72,b,,0,0,0,,{\fs82\fad(70,40)}Now, I understand
+Dialogue: 0,0:06:41.72,0:06:42.31,b,,0,0,0,,{\fs82\fad(70,40)}not everyone's job
+Dialogue: 0,0:06:42.31,0:06:42.85,b,,0,0,0,,{\fs82\fad(70,40)}is going to allow them
+Dialogue: 0,0:06:42.85,0:06:43.67,b,,0,0,0,,{\fs82\fad(70,40)}these flexibilities
+Dialogue: 0,0:06:43.67,0:06:44.56,h,,0,0,0,,{\fs182\fad(30,60)\fscx50\fscy50\t(0,120,\fscx109\fscy109)\t(120,210,\fscx100\fscy100)}BUT ASK
+Dialogue: 0,0:06:44.56,0:06:45.76,b,,0,0,0,,{\fs82\fad(70,40)}and then you might actually receive
+Dialogue: 0,0:06:45.76,0:06:46.66,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}The worst they can say is no
+Dialogue: 0,0:06:46.66,0:06:47.55,b,,0,0,0,,{\fs82\fad(70,40)}The best case
+Dialogue: 0,0:06:47.55,0:06:48.97,b,,0,0,0,,{\fs82\fad(70,40)}you actually get to go home early
+Dialogue: 0,0:06:48.97,0:06:50.52,b,,0,0,0,,{\fs82\fad(70,40)}and focus on your ibadah
+Dialogue: 0,0:06:50.52,0:06:51.12,b,,0,0,0,,{\fs82\fad(70,40)}and your rest
+Dialogue: 0,0:06:51.12,0:06:52.70,b,,0,0,0,,{\fs82\fad(70,40)}Here's why we're planning all of this
+Dialogue: 0,0:06:52.71,0:06:53.93,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}The last 10 nights
+Dialogue: 0,0:07:09.25,0:07:10.79,s,,0,0,0,,{\fs75\fad(180,140)}One night weighed against
+Dialogue: 0,0:07:10.79,0:07:12.07,P,,0,0,0,,{\fs102\fad(220,160)}a whole lifetime
+Dialogue: 0,0:07:12.07,0:07:12.85,b,,0,0,0,,{\fs82\fad(70,40)}Now, you probably can't take
+Dialogue: 0,0:07:12.85,0:07:13.55,b,,0,0,0,,{\fs82\fad(70,40)}all 10 days off
+Dialogue: 0,0:07:13.55,0:07:14.43,b,,0,0,0,,{\fs82\fad(70,40)}And if all of us ask
+Dialogue: 0,0:07:14.43,0:07:15.21,b,,0,0,0,,{\fs82\fad(70,40)}we won't all get it
+Dialogue: 0,0:07:15.21,0:07:16.21,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}So be realistic and fair
+Dialogue: 0,0:07:16.21,0:07:17.26,b,,0,0,0,,{\fs82\fad(70,40)}to your colleagues
+Dialogue: 0,0:07:16.95,0:07:19.84,L,,0,0,0,,{\fs70\move(50,326,100,326,0,140)\fad(80,80)}Maybe 5 days
+Dialogue: 0,0:07:17.79,0:07:19.84,L,,0,0,0,,{\fs70\move(50,422,100,422,0,140)\fad(80,80)}Maybe 3
+Dialogue: 0,0:07:18.37,0:07:19.84,L,,0,0,0,,{\fs70\move(50,518,100,518,0,140)\fad(80,80)}Just the odd nights
+Dialogue: 0,0:07:19.45,0:07:21.28,b,,0,0,0,,{\fs82\fad(70,40)}Maybe it's your Eid leave moved early
+Dialogue: 0,0:07:21.28,0:07:22.78,b,,0,0,0,,{\fs82\fad(70,40)}or just a few earlier afternoons
+Dialogue: 0,0:07:22.78,0:07:23.72,b,,0,0,0,,{\fs82\fad(70,40)}One of my clients already booked
+Dialogue: 0,0:07:23.72,0:07:24.58,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}the last 10 days off
+Dialogue: 0,0:07:24.58,0:07:25.30,b,,0,0,0,,{\fs82\fad(70,40)}as his annual leave
+Dialogue: 0,0:07:25.30,0:07:26.14,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}Do what works for you
+Dialogue: 0,0:07:26.14,0:07:26.82,b,,0,0,0,,{\fs82\fad(70,40)}Look at your diary
+Dialogue: 0,0:07:26.82,0:07:27.90,b,,0,0,0,,{\fs82\fad(70,40)}and see what you can make work
+Dialogue: 0,0:07:27.90,0:07:28.44,s,,0,0,0,,{\fs75\fad(180,140)}Those are the most
+Dialogue: 0,0:07:28.44,0:07:29.71,P,,0,0,0,,{\fs102\fad(220,160)}blessed nights of the year
+Dialogue: 0,0:07:29.82,0:07:30.53,s,,0,0,0,,{\fs75\fad(180,140)}And none of us know
+Dialogue: 0,0:07:30.53,0:07:31.66,s,,0,0,0,,{\fs75\fad(180,140)}if we'll be there for the next
+Dialogue: 0,0:07:31.66,0:07:32.79,s,,0,0,0,,{\fs75\fad(180,140)}And if you do catch that night
+Dialogue: 0,0:07:32.79,0:07:34.92,s,,0,0,0,,{\fs75\fad(180,140)}Aisha (RA) asked the Prophet {\fnAmiri\fs150}ﷺ
+Dialogue: 0,0:07:34.92,0:07:35.80,s,,0,0,0,,{\fs75\fad(180,140)}what she should say
+Dialogue: 0,0:07:35.80,0:07:36.44,s,,0,0,0,,{\fs75\fad(180,140)}He told her to say
+Dialogue: 0,0:07:36.44,0:07:37.71,P,,0,0,0,,{\fs102\fad(220,160)}Allahumma innaka ‘afuwwun
+Dialogue: 0,0:07:37.71,0:07:39.12,P,,0,0,0,,{\fs102\fad(220,160)}tuhibbul ‘afwa fa‘fu ‘anni
+Dialogue: 0,0:07:39.12,0:07:41.09,s,,0,0,0,,{\fs75\fad(180,140)}O Allah, You are the most forgiving
+Dialogue: 0,0:07:41.09,0:07:42.08,s,,0,0,0,,{\fs75\fad(180,140)}You love forgiveness
+Dialogue: 0,0:07:42.08,0:07:43.13,P,,0,0,0,,{\fs102\fad(220,160)}so forgive me
+Dialogue: 0,0:07:59.76,0:08:00.22,b,,0,0,0,,{\fs82\fad(70,40)}One more thing
+Dialogue: 0,0:08:00.22,0:08:01.01,b,,0,0,0,,{\fs82\fad(70,40)}If you have
+Dialogue: 0,0:08:00.56,0:08:05.45,L,,0,0,0,,{\fs68\move(50,182,100,182,0,140)\fad(80,80)}Diabetes
+Dialogue: 0,0:08:01.21,0:08:05.45,L,,0,0,0,,{\fs68\move(50,278,100,278,0,140)\fad(80,80)}Kidney issues
+Dialogue: 0,0:08:01.99,0:08:05.45,L,,0,0,0,,{\fs68\move(50,374,100,374,0,140)\fad(80,80)}Liver issues
+Dialogue: 0,0:08:02.67,0:08:05.45,L,,0,0,0,,{\fs68\move(50,470,100,470,0,140)\fad(80,80)}High blood pressure
+Dialogue: 0,0:08:03.66,0:08:05.45,L,,0,0,0,,{\fs68\move(50,566,100,566,0,140)\fad(80,80)}Breastfeeding
+Dialogue: 0,0:08:04.50,0:08:05.45,L,,0,0,0,,{\fs68\move(50,662,100,662,0,140)\fad(80,80)}Pregnant
+Dialogue: 0,0:08:05.36,0:08:06.91,b,,0,0,0,,{\fs82\fad(70,40)}If you have some pain
+Dialogue: 0,0:08:06.91,0:08:08.03,b,,0,0,0,,{\fs82\fad(70,40)}that you just ignore
+Dialogue: 0,0:08:11.92,0:08:13.98,p,,0,0,0,,{\fs92\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}Your health is not a test you're meant to fail
+Dialogue: 0,0:08:13.98,0:08:15.41,b,,0,0,0,,{\fs82\fad(70,40)}And why I've been pushing this so hard
+Dialogue: 0,0:08:15.41,0:08:16.63,b,,0,0,0,,{\fs82\fad(70,40)}and mentioning a doctor and GP
+Dialogue: 0,0:08:16.63,0:08:17.37,b,,0,0,0,,{\fs82\fad(70,40)}here and there
+Dialogue: 0,0:08:17.37,0:08:18.92,b,,0,0,0,,{\fs82\fad(70,40)}is because most of us
+Dialogue: 0,0:08:18.92,0:08:21.30,p,,0,0,0,,{\fs109\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}especially you hardworking 9 to 5ers
+Dialogue: 0,0:08:21.35,0:08:23.54,b,,0,0,0,,{\fs82\fad(70,40)}people who are getting food on the table
+Dialogue: 0,0:08:23.54,0:08:25.10,b,,0,0,0,,{\fs82\fad(70,40)}for their families, for themselves
+Dialogue: 0,0:08:25.10,0:08:26.54,b,,0,0,0,,{\fs82\fad(70,40)}consistently working hard
+Dialogue: 0,0:08:26.54,0:08:27.35,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}tend to ignore
+Dialogue: 0,0:08:27.35,0:08:28.65,b,,0,0,0,,{\fs82\fad(70,40)}especially in the South Asian
+Dialogue: 0,0:08:28.65,0:08:29.45,b,,0,0,0,,{\fs82\fad(70,40)}immigrant families
+Dialogue: 0,0:08:29.45,0:08:30.86,b,,0,0,0,,{\fs82\fad(70,40)}any sort of pain and discomfort
+Dialogue: 0,0:08:30.86,0:08:31.38,b,,0,0,0,,{\fs82\fad(70,40)}in their body
+Dialogue: 0,0:08:31.38,0:08:32.60,s,,0,0,0,,{\fs75\fad(180,140)}“As long as my family is fed
+Dialogue: 0,0:08:32.60,0:08:33.95,s,,0,0,0,,{\fs75\fad(180,140)}as long as I can walk to work
+Dialogue: 0,0:08:33.95,0:08:34.97,s,,0,0,0,,{\fs75\fad(180,140)}and my body is moving
+Dialogue: 0,0:08:34.97,0:08:36.25,s,,0,0,0,,{\fs75\fad(180,140)}Alhamdulillah, it's fine”
+Dialogue: 0,0:08:36.42,0:08:36.94,h,,0,0,0,,{\fs182\fad(30,60)\fscx50\fscy50\t(0,120,\fscx109\fscy109)\t(120,210,\fscx100\fscy100)}NO, IT'S NOT
+Dialogue: 0,0:08:36.94,0:08:37.64,b,,0,0,0,,{\fs82\fad(70,40)}And deep down
+Dialogue: 0,0:08:37.64,0:08:38.89,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}you know something's off
+Dialogue: 0,0:08:38.89,0:08:40.39,b,,0,0,0,,{\fs82\fad(70,40)}I've had clients where we've actually
+Dialogue: 0,0:08:40.39,0:08:41.06,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}stopped the coaching
+Dialogue: 0,0:08:41.06,0:08:42.30,b,,0,0,0,,{\fs82\fad(70,40)}and forced them and said
+Dialogue: 0,0:08:42.30,0:08:43.08,b,,0,0,0,,{\fs82\fad(70,40)}we're not going to keep doing this
+Dialogue: 0,0:08:43.08,0:08:43.75,b,,0,0,0,,{\fs82\fad(70,40)}together anymore
+Dialogue: 0,0:08:43.75,0:08:44.95,b,,0,0,0,,{\fs82\fad(70,40)}until you go check with the doctor
+Dialogue: 0,0:08:44.95,0:08:45.53,b,,0,0,0,,{\fs82\fad(70,40)}what's going on
+Dialogue: 0,0:08:45.53,0:08:46.50,b,,0,0,0,,{\fs82\fad(70,40)}because your transformation
+Dialogue: 0,0:08:46.50,0:08:47.32,b,,0,0,0,,{\fs82\fad(70,40)}doesn't make sense
+Dialogue: 0,0:08:47.32,0:08:48.80,b,,0,0,0,,{\fs82\fad(70,40)}There's a lot of things going wrong
+Dialogue: 0,0:08:48.91,0:08:49.90,b,,0,0,0,,{\fs82\fad(70,40)}and there's something up with the body
+Dialogue: 0,0:08:49.90,0:08:51.19,b,,0,0,0,,{\fs82\fad(70,40)}Why are they feeling foggy and tired?
+Dialogue: 0,0:08:51.19,0:08:52.67,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}Guess what? They have diabetes
+Dialogue: 0,0:08:52.67,0:08:54.62,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}Guess what? A high thyroid issue
+Dialogue: 0,0:08:54.62,0:08:55.28,b,,0,0,0,,{\fs82\fad(70,40)}We just don't know
+Dialogue: 0,0:08:55.28,0:08:56.64,b,,0,0,0,,{\fs82\fad(70,40)}because they never got it checked out
+Dialogue: 0,0:08:56.64,0:08:57.60,b,,0,0,0,,{\fs82\fad(70,40)}And some of them
+Dialogue: 0,0:08:57.60,0:08:59.02,b,,0,0,0,,{\fs82\fad(70,40)}just because they start a fitness journey
+Dialogue: 0,0:08:59.02,0:09:00.22,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}drop their medication
+Dialogue: 0,0:09:00.22,0:09:01.49,h,,0,0,0,,{\fs182\fad(30,60)\fscx50\fscy50\t(0,120,\fscx109\fscy109)\t(120,210,\fscx100\fscy100)}NEVER DO THAT
+Dialogue: 0,0:09:01.49,0:09:03.63,b,,0,0,0,,{\fs82\fad(70,40)}You work with your doctor and your PT
+Dialogue: 0,0:09:03.63,0:09:05.43,b,,0,0,0,,{\fs82\fad(70,40)}to get you to a healthier position
+Dialogue: 0,0:09:05.43,0:09:07.75,b,,0,0,0,,{\fs82\fad(70,40)}where eventually, maybe, inshaAllah
+Dialogue: 0,0:09:07.75,0:09:08.47,b,,0,0,0,,{\fs82\fad(70,40)}you can get off of it
+Dialogue: 0,0:09:08.47,0:09:09.93,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}But that takes time and effort
+Dialogue: 0,0:09:09.93,0:09:11.17,b,,0,0,0,,{\fs82\fad(70,40)}And people end up in a worse place
+Dialogue: 0,0:09:11.17,0:09:12.25,b,,0,0,0,,{\fs82\fad(70,40)}that they never dreamed of
+Dialogue: 0,0:09:12.25,0:09:13.06,b,,0,0,0,,{\fs82\fad(70,40)}The next Ramadan comes
+Dialogue: 0,0:09:13.06,0:09:14.04,b,,0,0,0,,{\fs82\fad(70,40)}and they can't do the ibadah
+Dialogue: 0,0:09:14.04,0:09:14.70,b,,0,0,0,,{\fs82\fad(70,40)}they could have done
+Dialogue: 0,0:09:14.70,0:09:16.22,p,,0,0,0,,{\fs111\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}because they neglected their health
+Dialogue: 0,0:09:16.22,0:09:17.16,b,,0,0,0,,{\fs82\fad(70,40)}this Ramadan
+Dialogue: 0,0:09:17.16,0:09:18.28,h,,0,0,0,,{\fs182\fad(30,60)\fscx50\fscy50\t(0,120,\fscx109\fscy109)\t(120,210,\fscx100\fscy100)}GET THAT CHECKUP
+Dialogue: 0,0:09:18.28,0:09:19.49,b,,0,0,0,,{\fs82\fad(70,40)}and then do everything else
+Dialogue: 0,0:09:40.54,0:09:41.71,b,,0,0,0,,{\fs82\fad(70,40)}Click the first link in the description
+Dialogue: 0,0:09:41.71,0:09:43.06,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}to book a free diagnostic call
+Dialogue: 0,0:09:43.06,0:09:44.76,b,,0,0,0,,{\fs82\fad(70,40)}Now, go back to that Tuesday
+Dialogue: 0,0:09:44.76,0:09:46.48,b,,0,0,0,,{\fs82\fad(70,40)}the 9th of February
+Dialogue: 0,0:09:46.48,0:09:47.14,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}3:15 PM
+Dialogue: 0,0:09:47.14,0:09:48.12,b,,0,0,0,,{\fs82\fad(70,40)}Asr has just come in
+Dialogue: 0,0:09:48.12,0:09:48.78,b,,0,0,0,,{\fs82\fad(70,40)}But this time
+Dialogue: 0,0:09:48.78,0:09:49.86,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}you slept 7 hours
+Dialogue: 0,0:09:49.86,0:09:51.03,b,,0,0,0,,{\fs82\fad(70,40)}You broke your fast on dates
+Dialogue: 0,0:09:51.03,0:09:52.19,b,,0,0,0,,{\fs82\fad(70,40)}at 5:02 yesterday
+Dialogue: 0,0:09:52.19,0:09:53.87,b,,0,0,0,,{\fs82\fad(70,40)}You finished with coffee in January
+Dialogue: 0,0:09:53.87,0:09:54.67,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}So there's no headache
+Dialogue: 0,0:09:54.67,0:09:56.19,b,,0,0,0,,{\fs82\fad(70,40)}You told your manager in January
+Dialogue: 0,0:09:56.19,0:09:58.21,b,,0,0,0,,{\fs82\fad(70,40)}and your big meeting was this morning
+Dialogue: 0,0:09:58.21,0:09:59.69,b,,0,0,0,,{\fs82\fad(70,40)}You're tired the way a person is tired
+Dialogue: 0,0:09:59.69,0:10:00.85,b,,0,0,0,,{\fs82\fad(70,40)}in the middle of Ramadan
+Dialogue: 0,0:10:00.85,0:10:01.79,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}but you're not wrecked
+Dialogue: 0,0:10:01.79,0:10:02.79,b,,0,0,0,,{\fs82\fad(70,40)}That isn't magic
+Dialogue: 0,0:10:02.79,0:10:04.22,h,,0,0,0,,{\fs182\fad(30,60)\fscx50\fscy50\t(0,120,\fscx109\fscy109)\t(120,210,\fscx100\fscy100)}THAT'S PLANNING
+Dialogue: 0,0:10:04.36,0:10:06.03,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}Ramadan doesn't make you tired
+Dialogue: 0,0:10:06.10,0:10:07.83,h,,0,0,0,,{\fs182\fad(30,60)\fscx50\fscy50\t(0,120,\fscx109\fscy109)\t(120,210,\fscx100\fscy100)}YOUR ROUTINE DOES
+Dialogue: 0,0:10:08.06,0:10:08.64,b,,0,0,0,,{\fs82\fad(70,40)}And your routine
+Dialogue: 0,0:10:08.64,0:10:09.88,p,,0,0,0,,{\fs119\fad(40,50)\fscx78\fscy78\t(0,110,\fscx105\fscy105)\t(110,180,\fscx100\fscy100)}is something you can change
+Dialogue: 0,0:10:09.88,0:10:10.88,b,,0,0,0,,{\fs82\fad(70,40)}starting this week
+Dialogue: 0,0:10:10.88,0:10:12.09,s,,0,0,0,,{\fs75\fad(180,140)}May Allah allow us to reach Ramadan
+Dialogue: 0,0:10:12.09,0:10:12.61,s,,0,0,0,,{\fs75\fad(180,140)}in good health
+Dialogue: 0,0:10:12.61,0:10:13.58,s,,0,0,0,,{\fs75\fad(180,140)}and make it easy for us
+Dialogue: 0,0:10:13.58,0:10:14.33,s,,0,0,0,,{\fs75\fad(180,140)}Ameen
+Dialogue: 0,0:10:14.46,0:10:15.06,b,,0,0,0,,{\fs82\fad(70,40)}See you next time
+Dialogue: 0,0:10:15.06,0:10:15.80,b,,0,0,0,,{\fs82\fad(70,40)}JazakAllahu khair
