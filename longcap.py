@@ -10,6 +10,8 @@ longcap/<name>.json:
       "back_ass": "longcap/<name>-back.ass", "behind": [[start, end], ...]   (optional: text that sits behind the speaker
       during these seconds; the speaker is cut out with Robust Video Matting)
       -> captioned video in Drive, check.json, proxy.mp4 (480p of the result)
+  {"stage": "frames", "drive_id": "...", "at": [seconds, ...], "spans": [[start, end], ...], "pub": "longcap/<key>.pub.pem"}
+      -> stills for thumbnails (pub: optional, another public key to encrypt to)
 
 This repo is public, so everything but status.json leaves the runner encrypted to longcap/results.pub.pem.
 """
@@ -173,14 +175,28 @@ def render(cfg, src, priv):
     return chk
 
 
-def seal(priv, outdir):
+def frames(cfg, src, priv):
+    """Stills for thumbnails: full-size JPEGs at `at` seconds, and small ones (1280 wide, 5 a second) across `spans`."""
+    json.dump(R.probe(src), open(os.path.join(priv, 'probe.json'), 'w'))
+    for t in cfg.get('at', []):
+        R.sh(['ffmpeg', '-y', '-v', 'error', '-ss', str(t), '-i', src, '-map', '0:v:0', '-frames:v', '1', '-q:v', '1', '-qmin', '1',
+              os.path.join(priv, f'full_{t:07.2f}.jpg')])
+    for a, b in cfg.get('spans', []):
+        for k in range(int((b - a) * 5) + 1):
+            t = a + k / 5
+            R.sh(['ffmpeg', '-y', '-v', 'error', '-ss', f'{t:.2f}', '-i', src, '-map', '0:v:0', '-frames:v', '1', '-vf', 'scale=1280:-2', '-q:v', '3',
+                  os.path.join(priv, f'small_{t:07.2f}.jpg')])
+    return {}
+
+
+def seal(priv, outdir, pub='longcap/results.pub.pem'):
     """tar the results, encrypt with a one-off AES key, and wrap that key with the public key."""
     key = os.path.join(R.WORK, 'aes.key')
     open(key, 'w').write(os.urandom(32).hex())
     tar = os.path.join(R.WORK, 'results.tar')
     R.sh(['tar', '-cf', tar, '-C', priv, '.'])
     R.sh(['openssl', 'enc', '-aes-256-cbc', '-pbkdf2', '-in', tar, '-out', os.path.join(outdir, 'results.enc'), '-pass', f'file:{key}'])
-    R.sh(['openssl', 'pkeyutl', '-encrypt', '-pubin', '-inkey', os.path.join(R.ROOT, 'longcap', 'results.pub.pem'), '-in', key,
+    R.sh(['openssl', 'pkeyutl', '-encrypt', '-pubin', '-inkey', os.path.join(R.ROOT, pub), '-in', key,
           '-out', os.path.join(outdir, 'results.key')])
 
 
@@ -192,8 +208,8 @@ def main(path):
     st = {'stage': cfg['stage'], 'ok': False}
     try:
         src = R.get_video(cfg['drive_id'])
-        st.update({'analyze': analyze, 'render': render}[cfg['stage']](cfg, src, priv))
-        seal(priv, outdir)
+        st.update({'analyze': analyze, 'render': render, 'frames': frames}[cfg['stage']](cfg, src, priv))
+        seal(priv, outdir, cfg.get('pub', 'longcap/results.pub.pem'))
         st['ok'] = True
     except Exception as e:
         traceback.print_exc()
