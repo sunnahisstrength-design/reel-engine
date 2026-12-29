@@ -349,7 +349,7 @@ def hear(cfg, src, priv):
             r = requests.get(t['url'], headers={'User-Agent': 'Mozilla/5.0', 'Referer': 'https://pixabay.com/'}, timeout=120)
             r.raise_for_status()
             open(p, 'wb').write(r.content)
-            out[t['id']] = gem.ask_json(cfg.get('prompt', HEAR), *gem.upload(p, 'audio/mpeg'))
+            out[t['id']] = gem.ask_json(cfg.get('prompt', HEAR), *gem.upload(p, 'audio/mpeg')) if cfg.get('ask', True) else {}
         except Exception as e:
             out[t['id']] = {'error': str(e)[:300]}
     json.dump(out, open(os.path.join(priv, 'hear.json'), 'w'), indent=1, ensure_ascii=False)
