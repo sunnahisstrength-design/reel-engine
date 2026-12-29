@@ -7,7 +7,7 @@ plan (JSON): {"fps": 30, "frames": N,
              "pos": [x, y] (0-1, which part to keep when the clip has another shape),
              "blank": "#rrggbb" (instead of src: plain colour)}],
   "blocks": [{"s": frame, "e": frame, "behind": bool, "out": "cut" | "fade",
-              "words": [{"t": text, "f": "H" | "S" | "M", "z": size in 1080p px, "x": left, "y": baseline (1080p px), "at": frame, "col": "#rrggbb",
+              "words": [{"t": text, "f": "H" | "S" | "M" | "I", "z": size in 1080p px, "x": left, "y": baseline (1080p px), "at": frame, "col": "#rrggbb",
                          "st": "flat" | "glass" (see-through) | "win" (footage at full light inside the letters) | "3d" (extruded)}]}]}
   A base shot may carry "bin": the frame of the base file it starts on (when pauses were taken out), a clip "crop": [x, y, w, h] (0-1), a block "shade": 0-1 (darkens the picture under it).
 usage: render(plan, {"base": path, clip id: path, ...}, out.mp4, W, H)
@@ -18,8 +18,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-FONTS = {'H': 'InterTight-900.ttf', 'S': 'Playball.ttf', 'M': 'Montserrat-800.ttf'}
-TRACK = {'H': -0.035, 'S': 0.0, 'M': -0.01}
+FONTS = {'H': 'InterTight-900.ttf', 'S': 'Playball.ttf', 'M': 'Montserrat-800.ttf', 'I': 'InstrumentSerif-latin-italic.ttf'}
+TRACK = {'H': -0.035, 'S': 0.0, 'M': -0.01, 'I': -0.01}
 _fc = {}
 
 

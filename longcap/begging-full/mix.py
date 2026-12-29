@@ -22,11 +22,25 @@ def lay(x,at,fi,fo,g):
     e[:i]*=np.sin(np.linspace(0,np.pi/2,i)); e[-o:]*=np.cos(np.linspace(0,np.pi/2,o)); bed[a:a+len(x)]+=x*e[:,None]*g
 # usage: mix.py out.wav [second nasheed file | none] [gain dB] [start s in track]
 A=sys.argv; OUT=A[1]; NAS=A[2]; G2=float(A[3]) if len(A)>3 else 0; S2=float(A[4]) if len(A)>4 else 0
+def holes(x):                                            # short drop-outs in a recording: [(from, to) seconds]
+    e=20*np.log10(np.sqrt((x[:len(x)//480*480].reshape(-1,960)**2).mean(1))+1e-7)
+    med=np.median(np.lib.stride_tricks.sliding_window_view(np.pad(e,150,mode='edge'),301),1)[:len(e)]
+    lo=e<med-9; o=[]; i=0
+    while i<len(e):
+        j=i
+        while j<len(e) and lo[j]: j+=1
+        if j-i>=3 and 1<i/100<len(e)/100-3: o.append((i/100,j/100))
+        i=max(j,i+1)
+    return o
 new=lambda t:t-sum(min(b,t*30)-a for a,b in P['removed'] if a<t*30)/30     # old timeline second -> new
 t1=new(33.9); t2=new(32.3); print('nasheed change at %.2f'%t2)
 if NAS!='none':
     lay(rd(os.environ.get('NAS1','/home/user/an/hear1/px499769.mp3'))[:int(t1*SR)],0,.6,2.2,db(-.8))
-    x=rd(NAS,S2); need=N-int(t2*SR)
+    x=rd(NAS); m=int(.25*SR); c=np.linspace(0,np.pi/2,m,dtype=np.float32)[:,None]
+    for p,q in reversed(holes(x)):                          # the recording drops out here: join across it
+        L,R_=x[:int((p-.03)*SR)],x[int((q+.05)*SR)-m:]
+        x=np.concatenate([L[:-m],L[-m:]*np.cos(c)+R_[:m]*np.sin(c),R_[m:]])
+    x=x[int(S2*SR):]; need=N-int(t2*SR)
     assert len(x)>=need,'track too short by %.1f s'%((need-len(x))/SR)
     lay(x[:need],t2,1.8,2.5,db(G2))
 # envelope of the voice -> duck
