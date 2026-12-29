@@ -14,10 +14,13 @@ longcap/<name>.json:
       -> stills for thumbnails (pub: optional, another public key to encrypt to)
   {"stage": "cut", "drive_id": "...", "segs": [[a, b], ...], "folder": "...", "drive_name": "....mp4", "crf": 17, "preset": "medium"}
       -> only these source seconds, joined; source size and frame rate kept; to Drive, check.json, proxy.mp4, audio.ogg
+  {"stage": "full", "drive_id": cut 4K file, "dir": "longcap/<name>" (plan.json, mix.py, graphics), "size": [3840, 2160], "clips": [...], "tracks": [...],
+   "outputs": [{"drive_name", "mix": [args for mix.py]}], "folder", "stills": [seconds]}
+      -> the whole creative edit (compose.py) in Drive, check.json, proxy.mp4, audio, stills
 
 This repo is public, so everything but status.json leaves the runner encrypted to longcap/results.pub.pem.
 """
-import json, os, subprocess, sys, traceback
+import json, os, subprocess, sys, time, traceback
 import render as R
 
 
@@ -371,6 +374,88 @@ def cut(cfg, src, priv):
     return chk
 
 
+def _shot(a):
+    os.environ['OMP_NUM_THREADS'] = '1'
+    import cv2
+    import compose
+    cv2.setNumThreads(1)
+    plan, files, i, span, size, model, crf, preset = a
+    o = os.path.join(R.WORK, f'shot{i:03d}.mp4')
+    compose.render(plan, files, o, *size, model=model, crf=crf, preset=preset, span=span, maxrate='45M')
+    return o
+
+
+def full(cfg, src, priv):
+    """Full creative edit at any size: fetch the clips, compose every shot, mix the sound, save to Drive."""
+    import requests
+    from multiprocessing import Pool
+    from course import drive_put
+    d = os.path.join(R.ROOT, cfg['dir'])
+    plan = json.load(open(os.path.join(d, 'plan.json')))
+    if cfg.get('only'):                      # quick look: some shots only
+        plan['shots'] = [plan['shots'][i] for i in cfg['only']]
+    need = {s['src'] for s in plan['shots']}
+    files = {'base': src}
+    for c in cfg['clips']:
+        if c['id'] not in need:
+            continue
+        p = os.path.join(R.WORK, c['id'] + '.mp4')
+        if c.get('drive'):
+            os.replace(R.get_video(c['drive']), p)
+        else:
+            for k in range(4):
+                r = requests.get(c['url'], headers={'User-Agent': 'Mozilla/5.0'}, timeout=300)
+                if r.ok:
+                    break
+                time.sleep(5 * (k + 1))
+            r.raise_for_status()
+            open(p, 'wb').write(r.content)
+        files[c['id']] = p
+    for n in need:
+        if n.startswith('g_'):
+            files[n] = os.path.join(d, n[2:] + '.mp4')
+    missing = [n for n in need if not os.path.exists(files.get(n, ''))]
+    if missing:
+        raise RuntimeError(f'missing clips: {missing}')
+    model = os.path.join(R.WORK, 'rvm.onnx')
+    r = requests.get('https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx', timeout=300)
+    r.raise_for_status(); open(model, 'wb').write(r.content)
+    W, H = cfg['size']
+    jobs = [(plan, files, i, (s['s'], s['e']), (W, H), model, cfg.get('crf', 18), cfg.get('preset', 'fast')) for i, s in enumerate(plan['shots'])]
+    outs = [None] * len(jobs)
+    order = sorted(jobs, key=lambda j: j[3][0] - j[3][1])
+    with Pool(cfg.get('workers', 4)) as pool:
+        for k, o in enumerate(pool.imap_unordered(_shot, order, chunksize=1)):
+            outs[int(o[-7:-4])] = o
+            print('shot', k + 1, 'of', len(jobs), flush=True)
+    lst = os.path.join(R.WORK, 'shots.txt')
+    open(lst, 'w').write(''.join(f"file '{o}'\n" for o in outs))
+    pic = os.path.join(R.WORK, 'pic.mp4')
+    R.sh(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', pic])
+    want = sum(s['e'] - s['s'] for s in plan['shots'])
+    chk = {'frames': [want, packets(pic)], 'files': []}
+    if chk['frames'][0] != chk['frames'][1]:
+        raise RuntimeError(f"frame count is off: {chk['frames']}")
+    env = {**os.environ, 'VOICE': src, 'ENG': R.ROOT + '/', 'NAS1': os.path.join(R.WORK, cfg.get('nasheed1', '') + '.mp3')}
+    for t in cfg.get('tracks', []):
+        r = requests.get(t['url'], headers={'User-Agent': 'Mozilla/5.0', 'Referer': 'https://pixabay.com/'}, timeout=120)
+        r.raise_for_status(); open(os.path.join(R.WORK, t['id'] + '.mp3'), 'wb').write(r.content)
+    for i, o in enumerate(cfg.get('outputs', [])):
+        wav, out = os.path.join(R.WORK, f'mix{i}.wav'), os.path.join(R.WORK, f'out{i}.mp4')
+        subprocess.run([sys.executable, 'mix.py', wav, *[str(x).replace('$WORK', R.WORK) for x in o['mix']]], cwd=d, env=env, check=True)
+        R.sh(['ffmpeg', '-y', '-v', 'error', '-i', pic, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', out])
+        info = R.probe(out)
+        rec = {'name': o['drive_name'], 'mb': round(os.path.getsize(out) / 1048576), 'packets': packets(out), 'streams': [[x['codec_type'], x.get('width'), x.get('duration')] for x in info['streams']]}
+        R.sh(['ffmpeg', '-y', '-v', 'error', '-i', out, '-vn', '-c:a', 'libopus', '-b:a', '128k', os.path.join(priv, f'audio{i}.ogg')])
+        rec['drive_file'] = drive_put(out, o['drive_name'], cfg['folder'])
+        chk['files'].append(rec)
+    proxy(pic, os.path.join(priv, 'proxy.mp4')) if cfg.get('outputs') else None
+    for t in cfg.get('stills', []):
+        R.sh(['ffmpeg', '-y', '-v', 'error', '-ss', str(t), '-i', pic, '-frames:v', '1', '-q:v', '3', os.path.join(priv, f'still{t}.jpg')])
+    json.dump(chk, open(os.path.join(priv, 'check.json'), 'w'), indent=1)
+    return chk
+
+
 def seal(priv, outdir, pub='longcap/results.pub.pem'):
     """tar the results, encrypt with a one-off AES key, and wrap that key with the public key."""
     key = os.path.join(R.WORK, 'aes.key')
@@ -391,7 +476,7 @@ def main(path):
     try:
         os.makedirs(R.WORK, exist_ok=True)
         src = R.get_video(cfg['drive_id']) if cfg.get('drive_id') else None
-        st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut, 'watch': watch, 'broll': broll, 'browse': browse, 'hear': hear}[cfg['stage']](cfg, src, priv))
+        st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut, 'watch': watch, 'broll': broll, 'browse': browse, 'hear': hear, 'full': full}[cfg['stage']](cfg, src, priv))
         seal(priv, outdir, cfg.get('pub', 'longcap/results.pub.pem'))
         st['ok'] = True
     except Exception as e:

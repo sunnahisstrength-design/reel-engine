@@ -1,0 +1,178 @@
+{
+ "stage": "full",
+ "pub": "longcap/begging.pub.pem",
+ "drive_id": "1xO4DPv_RHbVcYnzkcswv6x-mAoAYxWQH",
+ "dir": "longcap/begging-full",
+ "size": [
+  3840,
+  2160
+ ],
+ "clips": [
+  {
+   "id": "n01",
+   "drive": "1n48t4kS8YF-F29wnQ9Ps_T9M1TTkqxY-"
+  },
+  {
+   "id": "n03",
+   "drive": "1Qy5m2LEi-fJTUiTzCeUbhGvwEpdDn_R1"
+  },
+  {
+   "id": "n08",
+   "drive": "1NcUMDEJkrHR6hvUnP_rmEBlTFUOQCCta"
+  },
+  {
+   "id": "n09",
+   "drive": "1pXB7JyMcpC8x_o_OjtnymwFk2rTs8WCU"
+  },
+  {
+   "id": "n11",
+   "drive": "1wszjm3UjawHt0RDf8eSQftb6YSnwPRN8"
+  },
+  {
+   "id": "n15",
+   "drive": "1biG1q84SW7cDMZOPNErqGCEu4dW9QcGg"
+  },
+  {
+   "id": "b004",
+   "drive": "1mPpOEansI3x4Pk3VI4Ip86MaJ8NPek9r"
+  },
+  {
+   "id": "b007",
+   "drive": "1HZFOAi2GhpqUwaflJYfgijrjMUXu8ych"
+  },
+  {
+   "id": "b008",
+   "drive": "1km3O4XSM6y9dl4o09v_KfNAIL14xnDMk"
+  },
+  {
+   "id": "b011",
+   "drive": "1MZ6qmdBSNDDaldOJ9nX8qGTvT0uFxnWC"
+  },
+  {
+   "id": "b012",
+   "drive": "1O_Kh7UFl63WrZCm2n5Xp6Ikl6ghhj63E"
+  },
+  {
+   "id": "b014",
+   "drive": "1OUtu1AGM9DMUvkNsIUMk_S7BLeJYkPSb"
+  },
+  {
+   "id": "b031",
+   "drive": "1HRi4R5LA2OpLXKMa5v44UphUjnFetRpi"
+  },
+  {
+   "id": "b032",
+   "drive": "15NfOdzHT_F_i4JljtcxSDT0t0q3uvW7d"
+  },
+  {
+   "id": "b038",
+   "drive": "1_HKkDqyo1ByLkVKmbcr6Q95bXgr0PNRm"
+  },
+  {
+   "id": "b030",
+   "drive": "1rVf1zcfyAcGCMd42-PGg34zAeRPAnm04"
+  },
+  {
+   "id": "b037",
+   "drive": "1yslKX614pbPBk9cGNdgHU4kWLn4gb5NI"
+  },
+  {
+   "id": "p3171",
+   "url": "https://cdn.pixabay.com/video/2016/05/12/3171-166338953_large.mp4"
+  },
+  {
+   "id": "p8257",
+   "url": "https://cdn.pixabay.com/video/2017/03/08/8257-207598619_large.mp4"
+  },
+  {
+   "id": "p30850",
+   "url": "https://cdn.pixabay.com/video/2020/01/03/30850-382770814_large.mp4"
+  },
+  {
+   "id": "p58580",
+   "url": "https://cdn.pixabay.com/video/2020/12/07/58580-493659853_large.mp4"
+  },
+  {
+   "id": "p109277",
+   "url": "https://cdn.pixabay.com/video/2022/03/01/109277-683573065_large.mp4"
+  },
+  {
+   "id": "p139365",
+   "url": "https://cdn.pixabay.com/video/2022/11/16/139365-772278357_large.mp4"
+  },
+  {
+   "id": "p153991",
+   "url": "https://cdn.pixabay.com/video/2023/03/09/153991-806572009_large.mp4"
+  },
+  {
+   "id": "p202743",
+   "url": "https://cdn.pixabay.com/video/2024/03/03/202743-918944206_large.mp4"
+  },
+  {
+   "id": "p224421",
+   "url": "https://cdn.pixabay.com/video/2024/08/02/224421_large.mp4"
+  },
+  {
+   "id": "p282995",
+   "url": "https://cdn.pixabay.com/video/2025/06/01/282995_large.mp4"
+  },
+  {
+   "id": "p353575",
+   "url": "https://cdn.pixabay.com/video/2026/05/18/353575_large.mp4"
+  },
+  {
+   "id": "p203363",
+   "url": "https://cdn.pixabay.com/video/2024/03/07/203363-920724138_large.mp4"
+  },
+  {
+   "id": "p68133",
+   "url": "https://cdn.pixabay.com/video/2021/03/16/68133-525363649_large.mp4"
+  },
+  {
+   "id": "p125344",
+   "url": "https://cdn.pixabay.com/video/2022/07/24/125344-733037727_large.mp4"
+  }
+ ],
+ "folder": "I'm begging you 2027",
+ "tracks": [
+  {
+   "id": "px499769",
+   "url": "https://cdn.pixabay.com/audio/2026/03/10/audio_042d96ae90.mp3"
+  },
+  {
+   "id": "px213611",
+   "url": "https://cdn.pixabay.com/audio/2024/05/31/audio_dfcc64f061.mp3"
+  }
+ ],
+ "nasheed1": "px499769",
+ "outputs": [
+  {
+   "drive_name": "I'm begging you 2027 (full edit 4K).mp4",
+   "mix": [
+    "$WORK/px213611.mp3",
+    "7.1",
+    "92"
+   ]
+  },
+  {
+   "drive_name": "I'm begging you 2027 (full edit 4K, no background vocals).mp4",
+   "mix": [
+    "none"
+   ]
+  }
+ ],
+ "stills": [
+  3.28,
+  5.6,
+  12.08,
+  40,
+  60.28,
+  85,
+  95,
+  97.55,
+  99.85,
+  114.65,
+  117.55,
+  120
+ ]
+}
