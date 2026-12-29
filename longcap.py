@@ -350,6 +350,8 @@ def hear(cfg, src, priv):
             r.raise_for_status()
             open(p, 'wb').write(r.content)
             out[t['id']] = gem.ask_json(cfg.get('prompt', HEAR), *gem.upload(p, 'audio/mpeg')) if cfg.get('ask', True) else {}
+            q = p[:-4] + '.ogg'   # results over 100 MB can't be pushed
+            R.sh(['ffmpeg', '-y', '-v', 'error', '-i', p, '-vn', '-c:a', 'libopus', '-b:a', '128k', q]); os.remove(p)
         except Exception as e:
             out[t['id']] = {'error': str(e)[:300]}
     json.dump(out, open(os.path.join(priv, 'hear.json'), 'w'), indent=1, ensure_ascii=False)
