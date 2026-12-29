@@ -1,1 +1,96 @@
-{"stage": "hear", "ask": false, "pub": "longcap/begging.pub.pem", "tracks": [{"id": "px317825", "url": "https://cdn.pixabay.com/audio/2025/03/23/audio_d94b433e13.mp3"}, {"id": "px417735", "url": "https://cdn.pixabay.com/audio/2025/10/09/audio_3269f0dba7.mp3"}, {"id": "px425566", "url": "https://cdn.pixabay.com/audio/2025/10/24/audio_8288604938.mp3"}, {"id": "px314210", "url": "https://cdn.pixabay.com/audio/2025/03/16/audio_f922af467f.mp3"}, {"id": "px316867", "url": "https://cdn.pixabay.com/audio/2025/03/21/audio_90b9c5c15e.mp3"}, {"id": "px317421", "url": "https://cdn.pixabay.com/audio/2025/03/22/audio_5ead6ecbe9.mp3"}, {"id": "px321743", "url": "https://cdn.pixabay.com/audio/2025/04/01/audio_cf39660963.mp3"}, {"id": "px328648", "url": "https://cdn.pixabay.com/audio/2025/04/17/audio_87faefbf3e.mp3"}, {"id": "px338311", "url": "https://cdn.pixabay.com/audio/2025/05/07/audio_d2d1b5a9a3.mp3"}, {"id": "px319168", "url": "https://cdn.pixabay.com/audio/2025/03/26/audio_20aa3f8697.mp3"}, {"id": "px503897", "url": "https://cdn.pixabay.com/audio/2026/03/17/audio_536e0452ad.mp3"}, {"id": "px499777", "url": "https://cdn.pixabay.com/audio/2026/03/10/audio_47e3414fbe.mp3"}, {"id": "px499776", "url": "https://cdn.pixabay.com/audio/2026/03/10/audio_a8c52cd2b3.mp3"}, {"id": "px432919", "url": "https://cdn.pixabay.com/audio/2025/11/07/audio_e005adb72f.mp3"}, {"id": "px213611", "url": "https://cdn.pixabay.com/audio/2024/05/31/audio_dfcc64f061.mp3"}, {"id": "px275642", "url": "https://cdn.pixabay.com/audio/2024/12/12/audio_3d6b83f5a3.mp3"}, {"id": "px236306", "url": "https://cdn.pixabay.com/audio/2024/08/29/audio_2ec982be47.mp3"}, {"id": "px174820", "url": "https://cdn.pixabay.com/audio/2023/11/05/audio_89d27bc79e.mp3"}, {"id": "px328225", "url": "https://cdn.pixabay.com/audio/2025/04/16/audio_403cb5f9cd.mp3"}, {"id": "px330920", "url": "https://cdn.pixabay.com/audio/2025/04/22/audio_93f10b1de9.mp3"}, {"id": "px461248", "url": "https://cdn.pixabay.com/audio/2026/01/04/audio_2c5f42d7c0.mp3"}, {"id": "px457347", "url": "https://cdn.pixabay.com/audio/2025/12/26/audio_2a0c963abe.mp3"}]}
+{
+ "stage": "hear",
+ "ask": false,
+ "pub": "longcap/begging.pub.pem",
+ "tracks": [
+  {
+   "id": "px317825",
+   "url": "https://cdn.pixabay.com/audio/2025/03/23/audio_d94b433e13.mp3"
+  },
+  {
+   "id": "px417735",
+   "url": "https://cdn.pixabay.com/audio/2025/10/09/audio_3269f0dba7.mp3"
+  },
+  {
+   "id": "px425566",
+   "url": "https://cdn.pixabay.com/audio/2025/10/24/audio_8288604938.mp3"
+  },
+  {
+   "id": "px314210",
+   "url": "https://cdn.pixabay.com/audio/2025/03/16/audio_f922af467f.mp3"
+  },
+  {
+   "id": "px316867",
+   "url": "https://cdn.pixabay.com/audio/2025/03/21/audio_90b9c5c15e.mp3"
+  },
+  {
+   "id": "px317421",
+   "url": "https://cdn.pixabay.com/audio/2025/03/22/audio_5ead6ecbe9.mp3"
+  },
+  {
+   "id": "px321743",
+   "url": "https://cdn.pixabay.com/audio/2025/04/01/audio_cf39660963.mp3"
+  },
+  {
+   "id": "px328648",
+   "url": "https://cdn.pixabay.com/audio/2025/04/17/audio_87faefbf3e.mp3"
+  },
+  {
+   "id": "px338311",
+   "url": "https://cdn.pixabay.com/audio/2025/05/07/audio_d2d1b5a9a3.mp3"
+  },
+  {
+   "id": "px319168",
+   "url": "https://cdn.pixabay.com/audio/2025/03/26/audio_20aa3f8697.mp3"
+  },
+  {
+   "id": "px503897",
+   "url": "https://cdn.pixabay.com/audio/2026/03/17/audio_536e0452ad.mp3"
+  },
+  {
+   "id": "px499777",
+   "url": "https://cdn.pixabay.com/audio/2026/03/10/audio_47e3414fbe.mp3"
+  },
+  {
+   "id": "px499776",
+   "url": "https://cdn.pixabay.com/audio/2026/03/10/audio_a8c52cd2b3.mp3"
+  },
+  {
+   "id": "px432919",
+   "url": "https://cdn.pixabay.com/audio/2025/11/07/audio_e005adb72f.mp3"
+  },
+  {
+   "id": "px213611",
+   "url": "https://cdn.pixabay.com/audio/2024/05/31/audio_dfcc64f061.mp3"
+  },
+  {
+   "id": "px275642",
+   "url": "https://cdn.pixabay.com/audio/2024/12/12/audio_3d6b83f5a3.mp3"
+  },
+  {
+   "id": "px236306",
+   "url": "https://cdn.pixabay.com/audio/2024/08/29/audio_2ec982be47.mp3"
+  },
+  {
+   "id": "px174820",
+   "url": "https://cdn.pixabay.com/audio/2023/11/05/audio_89d27bc79e.mp3"
+  },
+  {
+   "id": "px328225",
+   "url": "https://cdn.pixabay.com/audio/2025/04/16/audio_403cb5f9cd.mp3"
+  },
+  {
+   "id": "px330920",
+   "url": "https://cdn.pixabay.com/audio/2025/04/22/audio_93f10b1de9.mp3"
+  },
+  {
+   "id": "px461248",
+   "url": "https://cdn.pixabay.com/audio/2026/01/04/audio_2c5f42d7c0.mp3"
+  },
+  {
+   "id": "px457347",
+   "url": "https://cdn.pixabay.com/audio/2025/12/26/audio_2a0c963abe.mp3"
+  }
+ ],
+ "note": "compare nasheeds"
+}
