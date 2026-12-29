@@ -18,6 +18,8 @@ longcap/<name>.json:
    "outputs": [{"drive_name", "mix": [args for mix.py]}], "folder", "stills": [seconds]}
       -> the whole creative edit (compose.py) in Drive, check.json, proxy.mp4, audio, stills
 
+Any stage: "source_name": "<exact Drive file name>" instead of "drive_id" keeps a link-shared raw file's id out of this repo.
+
 This repo is public, so everything but status.json leaves the runner encrypted to longcap/results.pub.pem.
 """
 import json, os, subprocess, sys, time, traceback
@@ -466,6 +468,34 @@ def full(cfg, src, priv):
     return chk
 
 
+def get_named(name):
+    """Fetch a source by its exact file name, so its Drive id never appears in this public repo or its logs."""
+    import requests
+    from course import drive_token
+    p = os.path.join(R.WORK, 'src-named')
+    try:
+        h = {'Authorization': 'Bearer ' + drive_token('Unsorted')[0]}
+        q = name.replace('\\', '\\\\').replace("'", "\\'")
+        r = requests.get('https://www.googleapis.com/drive/v3/files', headers=h, timeout=60, params={
+            'q': f"name='{q}' and trashed=false", 'fields': 'files(id,size)', 'supportsAllDrives': 'true', 'includeItemsFromAllDrives': 'true'})
+        found = r.json().get('files', []) if r.ok else None
+        if not found or len({f.get('size') for f in found}) != 1:
+            raise RuntimeError(f'lookup by name: status {r.status_code}, {len(found or [])} files')
+        with requests.get(f"https://www.googleapis.com/drive/v3/files/{found[0]['id']}?alt=media", headers=h, stream=True, timeout=600) as r:
+            if not r.ok:
+                raise RuntimeError(f'download: status {r.status_code}')
+            with open(p, 'wb') as f:
+                for b in r.iter_content(8 * 1024 * 1024):
+                    f.write(b)
+        if os.path.getsize(p) != int(found[0]['size']):
+            raise RuntimeError('download is incomplete')
+    except RuntimeError as e:
+        raise RuntimeError(str(e)) from None
+    except Exception as e:   # requests errors carry the full address: keep only the kind
+        raise RuntimeError(f'source fetch failed: {type(e).__name__}') from None
+    return p
+
+
 def seal(priv, outdir, pub='longcap/results.pub.pem'):
     """tar the results, encrypt with a one-off AES key, and wrap that key with the public key."""
     key = os.path.join(R.WORK, 'aes.key')
@@ -475,6 +505,10 @@ def seal(priv, outdir, pub='longcap/results.pub.pem'):
     R.sh(['openssl', 'enc', '-aes-256-cbc', '-pbkdf2', '-in', tar, '-out', os.path.join(outdir, 'results.enc'), '-pass', f'file:{key}'])
     R.sh(['openssl', 'pkeyutl', '-encrypt', '-pubin', '-inkey', os.path.join(R.ROOT, pub), '-in', key,
           '-out', os.path.join(outdir, 'results.key')])
+    enc = os.path.join(outdir, 'results.enc')
+    if os.path.getsize(enc) > 90 * 1024 * 1024:   # GitHub refuses files over 100 MB: join with cat results.enc.*
+        R.sh(['split', '-b', '90M', enc, enc + '.'])
+        os.remove(enc)
 
 
 def main(path):
@@ -485,7 +519,7 @@ def main(path):
     st = {'stage': cfg['stage'], 'ok': False}
     try:
         os.makedirs(R.WORK, exist_ok=True)
-        src = R.get_video(cfg['drive_id']) if cfg.get('drive_id') else None
+        src = get_named(cfg['source_name']) if cfg.get('source_name') else R.get_video(cfg['drive_id']) if cfg.get('drive_id') else None
         st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut, 'watch': watch, 'broll': broll, 'browse': browse, 'hear': hear, 'full': full}[cfg['stage']](cfg, src, priv))
         seal(priv, outdir, cfg.get('pub', 'longcap/results.pub.pem'))
         st['ok'] = True
