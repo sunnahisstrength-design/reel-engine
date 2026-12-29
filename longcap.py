@@ -85,7 +85,20 @@ def words_whole(cfg, audio):
                                         for sg in res['segments'] for w in sg['words']]}
 
 
+def relisten(cfg, src, priv):
+    """Short pieces heard one by one, so repeated takes are not merged into one sentence."""
+    from faster_whisper import WhisperModel
+    m, audio, out = WhisperModel(cfg.get('whisper', 'medium.en'), device='cpu', compute_type='int8'), R.load_wav16(src, 'long16.wav'), []
+    for a, b in cfg['spans']:
+        segs = m.transcribe(audio[int(a * 16000):int(b * 16000)], language='en', word_timestamps=True, condition_on_previous_text=False, beam_size=5)[0]
+        out.append({'span': [a, b], 'words': [[w.word, round(a + w.start, 2), round(a + w.end, 2)] for s in segs for w in s.words]})
+    json.dump(out, open(os.path.join(priv, 'relisten.json'), 'w'))
+    return {}
+
+
 def analyze(cfg, src, priv):
+    if cfg.get('spans'):
+        return relisten(cfg, src, priv)
     if cfg.get('second_listen'):
         json.dump(words_whole(cfg, R.load_wav16(src, 'long16.wav')), open(os.path.join(priv, 'words2.json'), 'w'))
         return {}
