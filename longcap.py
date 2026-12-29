@@ -18,6 +18,9 @@ longcap/<name>.json:
    "outputs": [{"drive_name", "mix": [args for mix.py]}], "folder", "stills": [seconds]}
       -> the whole creative edit (compose.py) in Drive, check.json, proxy.mp4, audio, stills
 
+  {"stage": "takes", "source_name": "...", "spans": [[a, b], ...], "dx": 0, "crf": 18}
+      -> take00.mov ... (1440x1920, lossless sound) to cut portrait reels from
+
 Any stage: "source_name": "<exact Drive file name>" instead of "drive_id" keeps a link-shared raw file's id out of this repo.
 
 This repo is public, so everything but status.json leaves the runner encrypted to longcap/results.pub.pem.
@@ -496,6 +499,17 @@ def get_named(name):
     return p
 
 
+def takes(cfg, src, priv):
+    """Raw ranges of a landscape recording, uncut, as tall 1440x1920 pictures (room to re-centre a 1080 wide crop) plus lossless sound."""
+    json.dump(R.probe(src), open(os.path.join(priv, 'probe.json'), 'w'))
+    for k, (a, b) in enumerate(cfg['spans']):
+        n = os.path.join(priv, f'take{k:02d}')
+        R.sh(['ffmpeg', '-y', '-v', 'error', '-ss', str(a), '-i', src, '-t', str(b - a), '-map', '0:v:0', '-map', '0:a:0', '-vf',
+              f"scale=-2:1920:flags=lanczos,crop=1440:1920:(iw-1440)/2+{cfg.get('dx', 0)}:0,fps={cfg.get('fps', 30)}", '-c:v', 'libx264', '-preset', 'fast',
+              '-crf', str(cfg.get('crf', 18)), '-pix_fmt', 'yuv420p', '-c:a', 'pcm_s16le', '-ar', '48000', n + '.mov'])
+    return {'takes': len(cfg['spans'])}
+
+
 def seal(priv, outdir, pub='longcap/results.pub.pem'):
     """tar the results, encrypt with a one-off AES key, and wrap that key with the public key."""
     key = os.path.join(R.WORK, 'aes.key')
@@ -520,7 +534,7 @@ def main(path):
     try:
         os.makedirs(R.WORK, exist_ok=True)
         src = get_named(cfg['source_name']) if cfg.get('source_name') else R.get_video(cfg['drive_id']) if cfg.get('drive_id') else None
-        st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut, 'watch': watch, 'broll': broll, 'browse': browse, 'hear': hear, 'full': full}[cfg['stage']](cfg, src, priv))
+        st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut, 'watch': watch, 'broll': broll, 'browse': browse, 'hear': hear, 'takes': takes, 'full': full}[cfg['stage']](cfg, src, priv))
         seal(priv, outdir, cfg.get('pub', 'longcap/results.pub.pem'))
         st['ok'] = True
     except Exception as e:
