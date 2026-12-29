@@ -1,0 +1,69 @@
+{
+ "stage": "frames",
+ "drive_id": "1xvIzTTUgjB0iKTqUvrwTdM_79F3AbhWn",
+ "pub": "longcap/begthumb.pub.pem",
+ "at": [
+  85.3,
+  85.36,
+  85.9,
+  85.94,
+  85.98,
+  86.02,
+  86.06,
+  86.1,
+  86.14,
+  86.18,
+  86.22
+ ],
+ "spans": [
+  [
+   46,
+   62
+  ],
+  [
+   83.2,
+   87
+  ]
+ ],
+ "stock": [
+  {
+   "id": "p202743",
+   "url": "https://cdn.pixabay.com/video/2024/03/03/202743-918944206_large.mp4",
+   "at": [
+    4.2,
+    5
+   ]
+  },
+  {
+   "id": "p30850",
+   "url": "https://cdn.pixabay.com/video/2020/01/03/30850-382770814_large.mp4",
+   "at": [
+    18,
+    20
+   ]
+  },
+  {
+   "id": "p58580",
+   "url": "https://cdn.pixabay.com/video/2020/12/07/58580-493659853_large.mp4",
+   "at": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "p153991",
+   "url": "https://cdn.pixabay.com/video/2023/03/09/153991-806572009_large.mp4",
+   "at": [
+    15.5,
+    16.2
+   ]
+  },
+  {
+   "id": "p139365",
+   "url": "https://cdn.pixabay.com/video/2022/11/16/139365-772278357_large.mp4",
+   "at": [
+    1
+   ]
+  }
+ ]
+}

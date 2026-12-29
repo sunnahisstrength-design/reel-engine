@@ -191,6 +191,16 @@ def frames(cfg, src, priv):
             t = a + k / 5
             R.sh(['ffmpeg', '-y', '-v', 'error', '-ss', f'{t:.2f}', '-i', src, '-map', '0:v:0', '-frames:v', '1', '-vf', 'scale=1280:-2', '-q:v', '3',
                   os.path.join(priv, f'small_{t:07.2f}.jpg')])
+    if cfg.get('stock'):  # full-size stills from stock clips, for thumbnail backgrounds
+        import requests
+        for c in cfg['stock']:
+            p = os.path.join(R.WORK, c['id'] + '.mp4')
+            r = requests.get(c['url'], headers={'User-Agent': 'Mozilla/5.0'}, timeout=300)
+            r.raise_for_status()
+            open(p, 'wb').write(r.content)
+            for t in c['at']:
+                R.sh(['ffmpeg', '-y', '-v', 'error', '-ss', str(t), '-i', p, '-map', '0:v:0', '-frames:v', '1', '-q:v', '1', '-qmin', '1',
+                      os.path.join(priv, f"stock_{c['id']}_{t:05.1f}.jpg")])
     return {}
 
 
