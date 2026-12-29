@@ -22,7 +22,7 @@ jobs:
           cache-dependency-path: 'requirements*.txt'
       - name: Install
         run: |
-          cfg=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'longcap/*.json' | head -1)
+          cfg=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- ':(glob)longcap/*.json' | head -1)
           echo "CFG=$cfg" >> "$GITHUB_ENV"
           if grep -q '"analyze"' "$cfg"; then
             { pip install -r requirements.txt && pip install --no-deps whisperx==3.8.6 && python -m nltk.downloader -q punkt punkt_tab; } 2>&1 | tail -5
