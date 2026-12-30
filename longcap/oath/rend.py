@@ -5,9 +5,10 @@ from PIL import Image,ImageDraw,ImageFont
 import render as R, edl, pops
 out,sc=sys.argv[1],float(sys.argv[2]);span=[float(x) for x in sys.argv[3:5]] or [0,edl.DUR]
 W,H=round(1080*sc/2)*2,round(1920*sc/2)*2;C=json.load(open('look.json'));TALK=os.environ['W']+'/talk.mp4';RE=os.environ['W']+'/react.mp4'
+K=2 if sc>1 else 1;R.W*=K;R.H*=K;w0=R.wrap;R.wrap=(lambda d,t,f,m:w0(d,t,f,2*m-R.W)) if K==2 else w0;FL='lanczos' if K==2 else 'area'   # above 1080: text drawn at full size, same line breaks
 n=edl.new;T1=edl.S[0][1];N0,N1=round(span[0]*30),round(span[1]*30)
 def text(t,size,y,style='plain',**k):
-    p=f'/tmp/t{os.getpid()}.png';R.text_png(p,t,style,size,y,**k);i=cv2.resize(np.array(Image.open(p)),(W,H),interpolation=cv2.INTER_AREA).astype(np.float32);os.remove(p)
+    p=f'/tmp/t{os.getpid()}.png';R.text_png(p,t,style,size*K,y,**k);i=cv2.resize(np.array(Image.open(p)),(W,H),interpolation=cv2.INTER_AREA).astype(np.float32);os.remove(p)
     ys=np.where(i[...,3].max(1)>0)[0];a,b=ys[0],ys[-1]+1;return a,b,i[a:b,:,2::-1],i[a:b,:,3:]/255
 def put(f,L,al=1.):
     a,b,c,m=L;f[a:b]=f[a:b]*(1-m*al)+c*m*al
@@ -19,7 +20,7 @@ for s,e,t in edl.words():
     else: G.append([s,e,[t]])
 for a,b in zip(G,G[1:]): a[1]=min([b[0],a[1]+.5]+[n(p['t'])+.04 for p in C.get('pops',[]) if p['kind']=='dog' and a[0]<n(p['t'])<b[0]])
 def rd(path,t,nf,crop,w,h,fps=True):
-    x,y,cw,ch=crop;return subprocess.Popen(['ffmpeg','-v','error','-ss',f'{max(0,t):.4f}','-i',path,'-an','-vf',f'fps=30,crop={cw}:{ch}:{x}:{y},scale={w}:{h}:flags=area','-frames:v',str(nf),'-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE)
+    x,y,cw,ch=crop;return subprocess.Popen(['ffmpeg','-v','error','-ss',f'{max(0,t):.4f}','-i',path,'-an','-vf',f'fps=30,crop={cw}:{ch}:{x}:{y},scale={w}:{h}:flags={FL}','-frames:v',str(nf),'-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE)
 def fr(p,w,h,last=[None]):
     b=p.stdout.read(w*h*3)
     if len(b)==w*h*3: p.last=np.frombuffer(b,np.uint8).reshape(h,w,3)
@@ -43,7 +44,7 @@ for i in range(N0,N1):
     t=(i+.5)/30
     if t<T1:
         if pv is None:
-            pv=rd(TALK,i/30,10**6,(0,748,1080,423),W,vh);rh=H-topH;c=round(1080*(rh/W));cw=C['react_w'];pr=subprocess.Popen(['ffmpeg','-v','error','-i',RE,'-an','-vf',f"setpts='if(lt(T,22.5),PTS,(22.5+(T-22.5)*1.36)/TB)',fps=30,trim=start={i/30:.4f},crop={cw}:{round(cw*rh/W/2)*2}:{C['react_x']}:{C['react_y']},scale={W}:{rh}:flags=area",'-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE)
+            pv=rd(TALK,i/30,10**6,(0,748,1080,423),W,vh);rh=H-topH;c=round(1080*(rh/W));cw=C['react_w'];pr=subprocess.Popen(['ffmpeg','-v','error','-i',RE,'-an','-vf',f"setpts='if(lt(T,22.5),PTS,(22.5+(T-22.5)*1.36)/TB)',fps=30,trim=start={i/30:.4f},crop={cw}:{round(cw*rh/W/2)*2}:{C['react_x']}:{C['react_y']},scale={W}:{rh}:flags={FL}",'-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE)
         f=bg.copy();f[:topH]=(24,20,18);v=fr(pv,W,vh);r=zoom(fr(pr,W,rh),punch(t),.5,.4)
         f[vy:vy+vh]=v;f[topH:]=r;put(f,hook)
     else:

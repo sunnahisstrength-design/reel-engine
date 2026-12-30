@@ -3,7 +3,7 @@ import json,wave,numpy as np
 SR=48000;FPS=30
 w=wave.open('clean.wav');V=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768.
 SER=(75.2,117.1)            # the serious part: longer pauses stay, for the suspense
-T0,T1=26.75,156.65          # end of the shared video / last word
+T0,T1=26.75,160.95          # end of the shared video / last word
 def runs():
     h=240;e=20*np.log10(np.sqrt((V[:len(V)//h*h].reshape(-1,h)**2).mean(1))+1e-9);on=e>-44;r=[]
     for i in np.where(on)[0]:

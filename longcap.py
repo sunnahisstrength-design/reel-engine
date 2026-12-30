@@ -704,7 +704,7 @@ def react(cfg, src, priv):
     run('clean.py', os.path.join(w, 'talk.mp4'), 'clean.wav'); rep = run('edl.py')
     if 'cuts on the voice: []' not in rep:
         raise RuntimeError('a cut lands on the voice')
-    run('mix.py'); out = os.path.join(d, 'out.mp4'); run('go.py', '1', out)
+    run('mix.py'); out = os.path.join(d, 'out.mp4'); run('go.py', str(cfg.get('scale', 1)), out)
     frames = round(float(run('-c', 'import edl;print(edl.DUR)')) * 30)
     chk = {'packets': packets(out), 'want': frames, 'mb': round(os.path.getsize(out) / 1048576)}
     if abs(chk['packets'] - frames) > 1:
