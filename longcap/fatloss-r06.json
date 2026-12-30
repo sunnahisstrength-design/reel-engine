@@ -19,6 +19,7 @@
   ]
  ],
  "clips": [
+  "cal1",
   "call2",
   "gard1",
   "gard2",
@@ -27,6 +28,7 @@
   "note1",
   "ph2",
   "print1",
+  "rack2",
   "run1",
   "sil1",
   "sq2",
@@ -37,10 +39,12 @@
   "type2",
   "walk1",
   "wk1",
+  "wk4",
   "wk5",
   "wk6"
  ],
  "sounds": [
   "px499771"
- ]
+ ],
+ "rev": 1798655575
 }
