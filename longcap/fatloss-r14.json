@@ -3,8 +3,20 @@
  "source_name": "20260812_171401.mp4",
  "pub": "longcap/fatloss.pub.pem",
  "dir": "longcap/fatloss/r14",
- "cw": 2040,
+ "cw": 3400,
  "spans": [
+  [
+   156,
+   165
+  ],
+  [
+   342,
+   350
+  ],
+  [
+   362,
+   382
+  ],
   [
    705,
    725
@@ -16,15 +28,21 @@
  ],
  "clips": [
   "cable2",
+  "chk1",
   "chk2",
+  "chk3",
+  "cur1",
   "db1",
   "egg1",
   "fish1",
+  "lamb1",
+  "lean",
   "mind1",
   "ph2",
-  "walk2"
+  "plate3",
+  "wk3"
  ],
  "sounds": [
-  "px499769"
+  "px518266"
  ]
 }
