@@ -1,0 +1,39 @@
+{
+ "stage": "subfolder",
+ "pub": "longcap/fatloss.pub.pem",
+ "sub": "Spares",
+ "files": [
+  {
+   "folder": "Fat loss - Reels",
+   "name": "03 - Stop guessing your reps - Reel.mp4"
+  },
+  {
+   "folder": "Fat loss - Shorts",
+   "name": "03 - Stop guessing your reps - Short.mp4"
+  },
+  {
+   "folder": "Fat loss - Reels",
+   "name": "04 - 2 hard sets can build muscle - Reel.mp4"
+  },
+  {
+   "folder": "Fat loss - Shorts",
+   "name": "04 - 2 hard sets can build muscle - Short.mp4"
+  },
+  {
+   "folder": "Fat loss - Reels",
+   "name": "09 - He lost 3.2 kg in 2 weeks - Reel.mp4"
+  },
+  {
+   "folder": "Fat loss - Shorts",
+   "name": "09 - He lost 3.2 kg in 2 weeks - Short.mp4"
+  },
+  {
+   "folder": "Fat loss - Reels",
+   "name": "12 - Don't quit your treat - Reel.mp4"
+  },
+  {
+   "folder": "Fat loss - Shorts",
+   "name": "12 - Don't quit your treat - Short.mp4"
+  }
+ ]
+}
