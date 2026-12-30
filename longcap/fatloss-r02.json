@@ -49,7 +49,9 @@
  "clips": [
   "cable1",
   "cake2",
+  "cal1",
   "chk2",
+  "cook2",
   "cur3",
   "db1",
   "eatr1",
@@ -57,6 +59,7 @@
   "fam4",
   "gum1",
   "lace1",
+  "lap1",
   "mind1",
   "note1",
   "note2",
@@ -71,5 +74,6 @@
  ],
  "sounds": [
   "px499779"
- ]
+ ],
+ "rev": 1798655575
 }
