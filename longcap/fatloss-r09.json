@@ -19,8 +19,11 @@
   ]
  ],
  "clips": [
-  "belt1",
+  "ba",
   "bolt2",
+  "c130",
+  "c132",
+  "c134",
   "cable3",
   "cal1",
   "cal3",
@@ -37,10 +40,9 @@
   "plate3",
   "rice3",
   "sal1",
-  "walk1",
-  "walk2"
+  "walk1"
  ],
  "sounds": [
-  "px499769"
+  "px499771"
  ]
 }
