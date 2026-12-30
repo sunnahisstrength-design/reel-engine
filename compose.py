@@ -117,6 +117,31 @@ def put_glass(frame, im, x, y, alpha):
     frame[y0:y1, x0:x1] = np.clip(r, 0, 255).astype(np.uint8)
 
 
+def turned(im, t, how):
+    """A word swinging into place in 3D: 'tip' falls forward round its foot, 'spin' turns round its middle, 'slam' comes from the camera. t: frames since it appeared."""
+    d = isinstance(im, dict); a = im['a'] if d else im[1]; h, w = a.shape[:2]
+    e = np.exp(-.30 * (t + .5)) * np.cos(.46 * (t + .5)); sway = np.radians(5) * np.sin(t * .11) * min(1, t / 12)
+    ax, ay, sc = 0., sway, 1.
+    if how == 'tip': ax = -1.45 * e
+    elif how == 'spin': ay = 1.5 * e + sway
+    elif how == 'slam': sc = 1 + 1.5 * max(0, e); ax = .5 * e
+    if abs(ax) < .004 and abs(ay) < .004 and abs(sc - 1) < .004:
+        return im
+    ox, oy = (im['ox'], im['oy']) if d else im[2:]
+    m = int(max(.12 * w + .1 * h, (sc - 1) * max(w, h) * .55)); cx = w / 2; cy = oy if how == 'tip' else h / 2; f = 2.2 * max(w, h) ** .5 * max(h, 1) ** .5
+    q = []
+    for X, Y in ((0, 0), (w, 0), (w, h), (0, h)):
+        x, y, z = (X - cx) * sc, (Y - cy) * sc, 0.
+        y, z = y * np.cos(ax) - z * np.sin(ax), y * np.sin(ax) + z * np.cos(ax)
+        x, z = x * np.cos(ay) + z * np.sin(ay), -x * np.sin(ay) + z * np.cos(ay)
+        p = f / max(f * .3, f + z); q.append((x * p + cx + m, y * p + cy + m))
+    M = cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]), np.float32(q)); sz = (w + 2 * m, h + 2 * m)
+    wp = lambda k: cv2.warpPerspective(k, M, sz, flags=cv2.INTER_LINEAR)
+    if d:
+        return {**im, **{k: wp(im[k]) for k in ('a', 'lit', 'shd', 'out')}, 'ox': ox + m, 'oy': oy + m}
+    return wp(im[0]), wp(im[1][..., 0])[..., None], ox + m, oy + m
+
+
 def ease(x):
     x = min(1., max(0., x))
     return 1 - (1 - x) ** 3
@@ -299,7 +324,10 @@ def render(plan, files, out, W, H, model=None, crf=18, preset='fast', span=None,
                             if key not in cache:
                                 cache[key] = style_word(*key)
                             q = ease((t + 1) / 5)
-                            if isinstance(cache[key], dict):
+                            if w.get('in'):
+                                wi = turned(cache[key], t, w['in']); al = min(1., (t + 1) / 2) * fo
+                                put_glass(dst, wi, w['x'] * k, w['y'] * k, al) if isinstance(wi, dict) else put(dst, wi, w['x'] * k, w['y'] * k, al)
+                            elif isinstance(cache[key], dict):
                                 put_glass(dst, cache[key], w['x'] * k, (w['y'] + (1 - q) * 14) * k, min(1., (t + 1) / 3) * fo)
                             else:
                                 put(dst, cache[key], w['x'] * k, (w['y'] + (1 - q) * 14) * k, min(1., (t + 1) / 3) * fo, 1.)
