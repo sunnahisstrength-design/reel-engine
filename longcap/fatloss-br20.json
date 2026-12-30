@@ -1,0 +1,16 @@
+{
+ "stage": "broll",
+ "pub": "longcap/fatloss.pub.pem",
+ "max_s": 9,
+ "clips": [
+  {"id": "wk1", "url": "https://videos.pexels.com/video-files/40002547/17072409_1080_1920_60fps.mp4"},
+  {"id": "wk2", "url": "https://videos.pexels.com/video-files/37012756/15681102_1080_1920_60fps.mp4"},
+  {"id": "wk3", "url": "https://videos.pexels.com/video-files/5632039/5632039-hd_1080_1920_24fps.mp4"},
+  {"id": "wk4", "url": "https://videos.pexels.com/video-files/7251560/7251560-hd_1080_1920_25fps.mp4"},
+  {"id": "wk5", "url": "https://videos.pexels.com/video-files/35736192/15146802_1080_1920_60fps.mp4"},
+  {"id": "wk6", "url": "https://videos.pexels.com/video-files/5632048/5632048-hd_1080_1920_24fps.mp4"},
+  {"id": "bir1", "url": "https://videos.pexels.com/video-files/34705738/14710681_1080_1920_30fps.mp4"},
+  {"id": "fam4", "url": "https://videos.pexels.com/video-files/7956367/7956367-hd_1080_1920_25fps.mp4"},
+  {"id": "ice4", "url": "https://videos.pexels.com/video-files/39796185/16971959_1080_1920_30fps.mp4"}
+ ]
+}
