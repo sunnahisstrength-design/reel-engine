@@ -28,15 +28,17 @@
   "jp3",
   "jp4",
   "jp5",
-  "note1",
+  "man",
   "note2",
   "ph2",
   "run1",
+  "st1",
+  "st2",
   "stop1",
   "sw1",
   "walk1",
-  "walk2",
-  "walk4"
+  "wk2",
+  "wk4"
  ],
  "sounds": [
   "px499769"
