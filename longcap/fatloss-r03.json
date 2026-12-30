@@ -52,9 +52,12 @@
   "note2",
   "ph2",
   "rack1",
+  "rack2",
+  "rack3",
   "stop1"
  ],
  "sounds": [
   "px499777"
- ]
+ ],
+ "rev": 1798655575
 }
