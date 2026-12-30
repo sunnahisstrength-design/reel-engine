@@ -1,6 +1,18 @@
 {
  "stage": "reel",
- "source_name": "20260812_152102.mp4",
+ "sources": {
+  "A": "20260812_152102.mp4",
+  "B": "20260812_171401.mp4"
+ },
+ "recs": [
+  "A",
+  "A",
+  "A",
+  "A",
+  "A",
+  "B",
+  "B"
+ ],
  "pub": "longcap/fatloss.pub.pem",
  "dir": "longcap/fatloss/r02",
  "cw": 2040,
@@ -16,25 +28,48 @@
   [
    326,
    351
+  ],
+  [
+   356,
+   362
+  ],
+  [
+   369,
+   377
+  ],
+  [
+   119,
+   137
+  ],
+  [
+   156,
+   165
   ]
  ],
  "clips": [
   "cable1",
   "cake2",
+  "chk2",
   "cur3",
+  "db1",
   "eatr1",
-  "fam1",
   "fam2",
+  "fam4",
   "gum1",
   "lace1",
   "mind1",
+  "note1",
+  "note2",
+  "note3",
   "ph2",
   "pizza1",
   "plate2",
+  "plate3",
   "rack1",
+  "rice3",
   "sal1"
  ],
  "sounds": [
-  "px499769"
+  "px499779"
  ]
 }
