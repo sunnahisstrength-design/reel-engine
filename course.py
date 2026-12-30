@@ -21,6 +21,14 @@ FILLERS = {'um', 'uh', 'erm', 'uhm', 'umm', 'uhh', 'hmm', 'ah', 'er', 'mm'}
 # ---------- Drive (token from the owner's Apps Script) ----------
 def drive_token(folder):
     import requests
+    if folder.endswith('/Spares'):   # a folder inside a finished-videos folder: look it up, never create it
+        tok, fid = drive_token(folder[:-7])
+        r = requests.get('https://www.googleapis.com/drive/v3/files', headers={'Authorization': 'Bearer ' + tok}, timeout=60, params={
+            'q': f"name='Spares' and '{fid}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false", 'fields': 'files(id)'})
+        r.raise_for_status(); f = r.json()['files']
+        if len(f) != 1:
+            raise RuntimeError(f'{len(f)} Spares folders in {folder[:-7]}')
+        return tok, f[0]['id']
     r = requests.post(os.environ['DRIVE_UPLOAD_URL'], params={'action': 'token', 'folder': folder}, data=b'', timeout=120)
     d = json.loads(r.text)
     return d['token'], d['folder']

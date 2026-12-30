@@ -654,7 +654,7 @@ def sound(cfg, src, priv):
     for r, j in jobs.items():
         t1 = time.time(); d = os.path.join(w, r, 'reel'); shutil.copytree(os.path.join(base, 'kit'), d); shutil.copytree(os.path.join(base, r), d, dirs_exist_ok=True)
         os.makedirs(os.path.join(w, r, 'snd'))
-        for c in j['sounds']:
+        for c in {json.load(open(os.path.join(d, f'plan_{v}.json')))['bed']['id'] for v in ('reels', 'shorts')}:
             for k in range(4):
                 q = requests.get(lib[c], headers={'User-Agent': 'Mozilla/5.0', 'Referer': 'https://pixabay.com/'}, timeout=300)
                 if q.ok:
