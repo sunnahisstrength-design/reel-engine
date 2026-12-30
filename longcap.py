@@ -697,6 +697,8 @@ def react(cfg, src, priv):
     for t in cfg['sounds']:
         r = requests.get(t['url'], headers={'User-Agent': 'Mozilla/5.0', 'Referer': 'https://pixabay.com/'}, timeout=120)
         r.raise_for_status(); open(os.path.join(w, t['id'] + '.snd'), 'wb').write(r.content)
+    if cfg.get('matte'):
+        r = requests.get(RVM_URL, timeout=300); r.raise_for_status(); open(os.path.join(w, 'rvm.onnx'), 'wb').write(r.content)
     env = {**os.environ, 'ENG': R.ROOT, 'W': w}
     run = lambda *a: subprocess.run([sys.executable, *a], cwd=d, env=env, check=True, capture_output=True, text=True).stdout
     run('clean.py', os.path.join(w, 'talk.mp4'), 'clean.wav'); rep = run('edl.py')

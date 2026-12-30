@@ -2,7 +2,7 @@
 import sys,json,os,subprocess,numpy as np,cv2
 sys.path.insert(0,os.environ['ENG'])
 from PIL import Image,ImageDraw,ImageFont
-import render as R, edl
+import render as R, edl, pops
 out,sc=sys.argv[1],float(sys.argv[2]);span=[float(x) for x in sys.argv[3:5]] or [0,edl.DUR]
 W,H=round(1080*sc/2)*2,round(1920*sc/2)*2;C=json.load(open('look.json'));TALK=os.environ['W']+'/talk.mp4';RE=os.environ['W']+'/react.mp4'
 n=edl.new;T1=edl.S[0][1];N0,N1=round(span[0]*30),round(span[1]*30)
@@ -17,7 +17,7 @@ for s,e,t in edl.words():
     s,e=n(s),n(e)
     if G and len(G[-1][2])<3 and s-G[-1][1]<.45 and not G[-1][2][-1][-1] in '.?!,': G[-1][1]=e;G[-1][2].append(t)
     else: G.append([s,e,[t]])
-for a,b in zip(G,G[1:]): a[1]=min(b[0],a[1]+.5)
+for a,b in zip(G,G[1:]): a[1]=min([b[0],a[1]+.5]+[n(p['t'])+.04 for p in C.get('pops',[]) if p['kind']=='dog' and a[0]<n(p['t'])<b[0]])
 def rd(path,t,nf,crop,w,h,fps=True):
     x,y,cw,ch=crop;return subprocess.Popen(['ffmpeg','-v','error','-ss',f'{max(0,t):.4f}','-i',path,'-an','-vf',f'fps=30,crop={cw}:{ch}:{x}:{y},scale={w}:{h}:flags=area','-frames:v',str(nf),'-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE)
 def fr(p,w,h,last=[None]):
@@ -37,7 +37,7 @@ def punch(t):                                                                   
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32);vig=np.clip(1.18-.75*(((xx/W-.5)/.75)**2+((yy/H-.45)/.72)**2),.18,1)[...,None]
 s0,s1=n(edl.SER[0]),n(edl.SER[1]);hook=text(C['hook'],C.get('hook_size',56),C.get('hook_y',9.2),'box',italic=True)
 topH=round(C['split']*H);vh=round(423/1080*W/2)*2;vy=round(C['video_y']*H)
-bg=np.zeros((H,W,3),np.float32)
+bg=np.zeros((H,W,3),np.float32);PO=[(n(p['t'])+p.get('d0',0),p) for p in C.get('pops',[])];cut=None;MODEL=os.environ['W']+'/rvm.onnx'
 pv=pr=pt=None;k=-1;cap=None;gi=-1
 for i in range(N0,N1):
     t=(i+.5)/30
@@ -56,9 +56,18 @@ for i in range(N0,N1):
             x,y=edl.S[j];pt=rd(TALK,x+(i/30-a),round((y-x)*30)+2,(0,0,1080,1920),W,H);k=j
         f=fr(pt,W,H);z=punch(t)
         if s0<=t<s1:
-            q=(t-s0)/(s1-s0);z=max(z,1.04+.20*q);g=zoom(f,z).astype(np.float32);u=min(1,(t-s0)/1.2);m=g.mean(2,keepdims=True)
+            q=(t-s0)/(s1-s0);z=max(z,1.04+.20*q);cx=.5+.5*max([pops.glide(t-a0,p['len']) for a0,p in PO if p.get('shift')]+[0]);g=zoom(f,z,cx).astype(np.float32);u=min(1,(t-s0)/1.2);m=g.mean(2,keepdims=True)
             d=(m+(g-m)*.35);d=np.clip((d/255)**1.18*255*1.02,0,255)*vig;f=g*(1-u)+d*u
         else: f=zoom(f,z).astype(np.float32)
+        on=[(t-a0,p) for a0,p in PO if -.5<=t-a0<p['len']]                        # half a second early, so the cut-out has settled
+        if not on: cut=None
+        else:
+            front=all(not p.get('behind',1) for _,p in on)
+            if cut is None and not front: cut=pops.Cut(MODEL)
+            g=np.clip(f,0,255).astype(np.uint8);al=0 if front else cut(g)
+            for u,p in on:
+                if u<0: continue
+                b=f.copy();getattr(pops,p['kind'])(b,u,p['len'],*p['args']);f=f*al+b*(1-al) if p.get('behind',1) else b
         while gi+1<len(G) and G[gi+1][0]<=t: gi+=1;cap=None
         if gi>=0 and G[gi][0]<=t<G[gi][1]:
             if cap is None: cap=text(' '.join(G[gi][2]),C.get('cap_size',56),72)
