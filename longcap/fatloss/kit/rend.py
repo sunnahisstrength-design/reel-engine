@@ -20,5 +20,19 @@ if __name__=='__main__':
     with Pool(4) as p:p.map(one,ids,chunksize=1)
     if not only:
         hook();open('ch/l.txt','w').write(''.join(f"file '{i:03d}.mp4'\n" for i in range(n)))
-        end=P['segs'][0]['n']/30
-        subprocess.run(f"ffmpeg -y -v error -f concat -safe 0 -i ch/l.txt -i hook.png -i mix.wav -filter_complex \"[1:v]scale={W}:{H}[h];[0:v][h]overlay=0:0:enable='lt(t,{end-.02:.3f})'[v]\" -map [v] -map 2:a -c:v libx264 -preset fast -crf {os.environ.get('OCRF','20')} -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart {os.environ.get('OUT','out.mp4')}",shell=True,check=True)
+        end=P.get('hook_end',P['segs'][0]['n'])/30
+        fc=f"[1:v]scale={W}:{H}[h];[0:v][h]overlay=0:0:enable='lt(t,{end-.02:.3f})'[v]";out=f"-map [v] -map 2:a -c:v libx264 -preset fast -crf {os.environ.get('OCRF','20')} -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -shortest -movflags +faststart {os.environ.get('OUT','out.mp4')}"
+        if not P.get('trans'): subprocess.run(f'ffmpeg -y -v error -f concat -safe 0 -i ch/l.txt -i hook.png -i mix.wav -filter_complex "{fc}" {out}',shell=True,check=True)
+        else:
+            import trans,numpy as np
+            d=subprocess.Popen('ffmpeg -v error -f concat -safe 0 -i ch/l.txt -f rawvideo -pix_fmt bgr24 -',shell=True,stdout=subprocess.PIPE,bufsize=W*H*3)
+            fc=fc.replace('[0:v]','[0:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[p];[p]')
+            e=subprocess.Popen(f'ffmpeg -y -v error -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r 30 -i - -i hook.png -i mix.wav -filter_complex "{fc}" {out}',shell=True,stdin=subprocess.PIPE)
+            def fr():
+                while True:
+                    b=d.stdout.read(W*H*3)
+                    if len(b)<W*H*3:return
+                    yield np.frombuffer(b,np.uint8).reshape(H,W,3)
+            k=0
+            for f in trans.run(fr(),P['trans']): e.stdin.write(f.tobytes());k+=1
+            e.stdin.close();assert e.wait()==0 and k==P['frames'],(k,P['frames'])

@@ -518,7 +518,7 @@ def takes(cfg, src, priv):
     for k, (a, b) in enumerate(cfg['spans']):
         n = os.path.join(priv, f'take{k:02d}')
         R.sh(['ffmpeg', '-y', '-v', 'error', '-ss', str(a), '-i', src, '-t', str(b - a), '-map', '0:v:0', '-map', '0:a:0', '-vf',
-              f"scale=-2:1920:flags=lanczos,crop=1440:1920:(iw-1440)/2+{cfg.get('dx', 0)}:0,fps={cfg.get('fps', 30)}", '-c:v', 'libx264', '-preset', 'fast',
+              f"scale=-2:1920:flags=lanczos,crop=min(iw\\,{cfg.get('cw', 1440)}):1920:(iw-ow)/2+{cfg.get('dx', 0)}:0,fps={cfg.get('fps', 30)}", '-c:v', 'libx264', '-preset', 'fast',
               '-crf', str(cfg.get('crf', 18)), '-pix_fmt', 'yuv420p', '-c:a', 'pcm_s16le', '-ar', '48000', n + '.mov'])
     return {'takes': len(cfg['spans'])}
 

@@ -53,11 +53,11 @@ jobs:
             rm -rf /tmp/ob && mkdir -p /tmp/ob && cd /tmp/ob
             git init -q
             git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
-            if git fetch -q --depth 1 origin out 2>/dev/null; then git checkout -q FETCH_HEAD -- . 2>/dev/null || true; fi
+            if git fetch -q --depth 1 origin out 2>/dev/null; then old=$(git rev-parse FETCH_HEAD); git checkout -q FETCH_HEAD -- . 2>/dev/null || true; else old=; fi
             cp -r "$GITHUB_WORKSPACE/_out/." . 2>/dev/null || true
             git checkout -q --orphan out
             git add -A
             git -c user.name=reel-bot -c user.email=reel-bot@users.noreply.github.com commit -q -m "longcap results ${{ github.sha }}" || true
-            git push -q -f origin out && break
+            git push -q --force-with-lease=out:$old origin out && break  # refuse if another run published meanwhile
             sleep $((3 + RANDOM % 8))
           done

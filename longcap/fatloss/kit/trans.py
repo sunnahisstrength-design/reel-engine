@@ -39,9 +39,9 @@ ez=lambda u:u*u*u*(u*(6*u-15)+10)
 def frame(t,f,A,B):
     """A: old shot's frame, B: new shot's frame at time f; three moments averaged = motion blur"""
     n=t['n'];o=0;us=[]
-    for q in(-.3,0,.3):
+    for q in(-.36,-.18,0,.18,.36):
         u=ez(min(1,max(0,(f-t['f']+n+.5+q)/(2*n))));us.append(u);o=o+draw(t['k'],A,B,u,t.get('d',1))
-    return np.clip(o/3,0,255).astype(np.uint8)
+    return np.clip(o/5,0,255).astype(np.uint8)
 def run(frames,trans):
     """frames: iterator of pictures; yields the same number back"""
     from collections import deque

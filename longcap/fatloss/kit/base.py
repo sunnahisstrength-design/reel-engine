@@ -7,7 +7,7 @@ FPS=30;SR=48000;W,H=1080,1920
 C=json.load(open('cut.json'));SC=C.get('scale',.82)          # 1920-high take -> SC*1920 high
 def seg(i):
     s=C['segs'][i];n=round((s['b']-s['a'])*FPS);t=s['a']-C['takes'][s['take']]['start'];f=C['takes'][s['take']]['file']
-    h=round(1920*SC/2)*2;w=round(1440*SC/2)*2;x0=round((w-W)/2+s.get('dx',0)*SC);x0=max(0,min(w-W,x0));top=H-h
+    SC=s.get('sc',globals()['SC']);h=round(1920*SC/2)*2;w=round(C.get('cw',1440)*SC/2)*2;x0=round((w-W)/2+s.get('dx',0)*SC);x0=max(0,min(w-W,x0));top=H-h
     r=subprocess.Popen(['ffmpeg','-v','error','-ss',f'{t:.4f}','-i',f,'-an','-vf',f'scale={w}:{h}:flags=lanczos,crop={W}:{h}:{x0}:0','-frames:v',str(n),'-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE,bufsize=W*h*3)
     e=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-preset','fast','-crf','12','-g','15','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',f'seg{i:02d}.mp4'],stdin=subprocess.PIPE)
     k=0;g=np.random.default_rng(i)
