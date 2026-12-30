@@ -380,7 +380,7 @@ def hear(cfg, src, priv):
             r = requests.get(t['url'], headers={'User-Agent': 'Mozilla/5.0', 'Referer': 'https://pixabay.com/'}, timeout=120)
             r.raise_for_status()
             open(p, 'wb').write(r.content)
-            out[t['id']] = gem.ask_json(cfg.get('prompt', HEAR), *gem.upload(p, 'audio/mpeg')) if cfg.get('ask', True) else {}
+            out[t['id']] = gem.ask_json(cfg.get('prompt', HEAR), *gem.upload(p, 'audio/mpeg'), prefer=tuple(cfg.get('prefer', ('pro', 'flash'))), tries=cfg.get('tries', 6)) if cfg.get('ask', True) else {}
             q = p[:-4] + '.ogg'   # results over 100 MB can't be pushed
             R.sh(['ffmpeg', '-y', '-v', 'error', '-i', p, '-vn', '-c:a', 'libopus', '-b:a', '128k', q]); os.remove(p)
         except Exception as e:
