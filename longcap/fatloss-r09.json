@@ -1,0 +1,46 @@
+{
+ "stage": "reel",
+ "source_name": "20260812_171401.mp4",
+ "pub": "longcap/fatloss.pub.pem",
+ "dir": "longcap/fatloss/r09",
+ "cw": 2040,
+ "spans": [
+  [
+   58,
+   105
+  ],
+  [
+   110,
+   139
+  ],
+  [
+   154,
+   177
+  ]
+ ],
+ "clips": [
+  "belt1",
+  "bolt2",
+  "cable3",
+  "cal1",
+  "cal3",
+  "chk2",
+  "cur3",
+  "db1",
+  "eatr1",
+  "note1",
+  "note2",
+  "note3",
+  "ph2",
+  "ph4",
+  "plate2",
+  "plate3",
+  "rice3",
+  "sal1",
+  "walk1",
+  "walk2"
+ ],
+ "sounds": [
+  "px499769"
+ ]
+}
