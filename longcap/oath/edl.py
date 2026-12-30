@@ -3,7 +3,7 @@ import json,wave,numpy as np
 SR=48000;FPS=30
 w=wave.open('clean.wav');V=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768.
 SER=(75.2,117.1)            # the serious part: longer pauses stay, for the suspense
-T0,T1=26.75,160.95          # end of the shared video / last word
+T0,T1=26.75,156.65          # end of the shared video / last word
 def runs():
     h=240;e=20*np.log10(np.sqrt((V[:len(V)//h*h].reshape(-1,h)**2).mean(1))+1e-9);on=e>-44;r=[]
     for i in np.where(on)[0]:
@@ -37,7 +37,7 @@ def words():
     for x in W:
         s=x.get('s') or p;e=x.get('e') or s+.15;p=e
         if s<26.6 or any(a<=s<b for a,b,_ in F): continue
-        o.append([s,e,x['t']])
+        if s<T1: o.append([s,e,x['t']])
     for a,b,l in F:
         l=[q.rsplit('@',1) for q in l.split()] ;t=[float(q[1]) for q in l]+[b]
         o+=[[t[i],min(t[i+1],t[i]+.6),q[0].replace('_',' ')] for i,q in enumerate(l)]
