@@ -26,11 +26,14 @@
   "back1",
   "barn",
   "barx",
+  "bed2",
   "bp1",
   "cable2",
   "dead2",
   "gard1",
   "kett2",
+  "mind1",
+  "note1",
   "ph2",
   "pizza1",
   "slp1",
@@ -40,11 +43,13 @@
   "tv1",
   "tv2",
   "walk1",
+  "wk1",
   "wk3",
+  "wk4",
   "wk6"
  ],
  "sounds": [
   "px499770"
  ],
- "rev": 3
+ "rev": 1798655575
 }
