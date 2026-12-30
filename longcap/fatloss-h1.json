@@ -1,0 +1,15 @@
+{
+ "stage": "hear",
+ "pub": "longcap/fatloss.pub.pem",
+ "prompt": "Listen to the whole file. Return JSON only. If it is singing or music: {\"instruments\":[every instrument, drum, clap, synth or bass heard with times],\"voices_only\":bool,\"has_beat\":\"is there a steady rhythm or beat, how is it made, estimated BPM\",\"best_65s\":[start,end of the steadiest light rhythmic 65 seconds],\"hopeful\":0-10}. If it is speech: {\"takes\":[{\"start\":s,\"end\":s,\"words\":\"exact words heard\",\"funny\":0-10,\"natural\":0-10,\"note\":\"\"}],\"best_take\":index, for a comedy reaction in a short reel}.",
+ "tracks": [
+  {
+   "id": "px499769",
+   "url": "https://cdn.pixabay.com/audio/2026/03/10/audio_042d96ae90.mp3"
+  },
+  {
+   "id": "bro",
+   "url": "https://assets.vidiq.com/voiceovers/e85a82f5-40d3-4364-8b28-fb09e5cc9a57/4ac7b809-0349-4a30-aff3-decaf35cd678.mp3"
+  }
+ ]
+}
