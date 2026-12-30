@@ -1,0 +1,41 @@
+{
+ "stage": "reel",
+ "source_name": "20260812_152102.mp4",
+ "pub": "longcap/fatloss.pub.pem",
+ "dir": "longcap/fatloss/r01",
+ "spans": [
+  [
+   56,
+   112
+  ],
+  [
+   208,
+   266
+  ],
+  [
+   356,
+   383
+  ]
+ ],
+ "clips": [
+  "belt1",
+  "bolt1",
+  "bolt2",
+  "cal1",
+  "conf3",
+  "db1",
+  "db2",
+  "eat2",
+  "ph2",
+  "ph4",
+  "pizza1",
+  "plate2",
+  "roger",
+  "tired3",
+  "tread2",
+  "veg2"
+ ],
+ "sounds": [
+  "px499769"
+ ]
+}
