@@ -701,6 +701,35 @@ def trash_older(name, folder, keep):
     return len(ids) - 1
 
 
+def subfolder(cfg, src, priv):
+    """{"stage":"subfolder","sub":"Spares","files":[{"folder":"...","name":"..."}]}: move finished files into a folder inside their own folder. Nothing is copied or deleted."""
+    import requests
+    from course import drive_token
+    api = 'https://www.googleapis.com/drive/v3/files'; esc = lambda x: x.replace("'", "\\'"); plan = []; subs = {}
+    for f in cfg['files']:   # find every file before moving any
+        tok, fid = drive_token(f['folder']); h = {'Authorization': 'Bearer ' + tok}
+        def ls(q):
+            r = requests.get(api, headers=h, params={'q': q + ' and trashed=false', 'fields': 'files(id,name)', 'pageSize': 200}, timeout=60); r.raise_for_status(); return r.json()['files']
+        got = ls(f"name='{esc(f['name'])}' and '{fid}' in parents")
+        if len(got) != 1:
+            raise RuntimeError(f"{len(got)} files called {f['name']} in {f['folder']}")
+        plan.append((f, h, fid, got[0]['id']))
+    for f, h, fid, x in plan:
+        if fid not in subs:
+            r = requests.get(api, headers=h, params={'q': f"name='{esc(cfg['sub'])}' and '{fid}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false", 'fields': 'files(id)'}, timeout=60); r.raise_for_status(); have = r.json()['files']
+            if not have:
+                r = requests.post(api, headers=h, json={'name': cfg['sub'], 'parents': [fid], 'mimeType': 'application/vnd.google-apps.folder'}, timeout=60); r.raise_for_status(); have = [r.json()]
+            subs[fid] = have[0]['id']
+        requests.patch(f'{api}/{x}', headers=h, params={'addParents': subs[fid], 'removeParents': fid, 'fields': 'id,parents'}, timeout=60).raise_for_status()
+    out = {}
+    for f, h, fid, x in plan:
+        for k, i in ((f['folder'], fid), (f['folder'] + '/' + cfg['sub'], subs[fid])):
+            if k not in out:
+                r = requests.get(api, headers=h, params={'q': f"'{i}' in parents and trashed=false", 'fields': 'files(id,name)', 'pageSize': 200}, timeout=60); r.raise_for_status(); out[k] = sorted((y['name'], y['id']) for y in r.json()['files'])
+    json.dump({'subs': subs, 'now': out}, open(os.path.join(priv, 'folders.json'), 'w'), indent=1)
+    return {'moved': len(plan)}
+
+
 def rename(cfg, src, priv):
     """{"stage":"rename","files":[{"folder":"...","from":"...","to":"..."}]}: new names for finished files, same links."""
     import requests
@@ -742,7 +771,7 @@ def main(path):
     try:
         os.makedirs(R.WORK, exist_ok=True)
         src = get_named(cfg['source_name']) if cfg.get('source_name') else R.get_video(cfg['drive_id']) if cfg.get('drive_id') else None
-        st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut, 'watch': watch, 'broll': broll, 'browse': browse, 'hear': hear, 'tags': tags, 'takes': takes, 'full': full, 'reel': reel, 'sound': sound, 'rename': rename, 'images': images}[cfg['stage']](cfg, src, priv))
+        st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut, 'watch': watch, 'broll': broll, 'browse': browse, 'hear': hear, 'tags': tags, 'takes': takes, 'full': full, 'reel': reel, 'sound': sound, 'rename': rename, 'subfolder': subfolder, 'images': images}[cfg['stage']](cfg, src, priv))
         seal(priv, outdir, cfg.get('pub', 'longcap/results.pub.pem'))
         st['ok'] = True
     except Exception as e:
