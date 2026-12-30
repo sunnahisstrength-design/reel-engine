@@ -24,12 +24,12 @@
  ],
  "clips": [
   "back1",
+  "barn",
+  "barx",
   "bp1",
   "cable2",
-  "db1",
   "dead2",
   "gard1",
-  "gard2",
   "kett2",
   "ph2",
   "pizza1",
@@ -40,10 +40,10 @@
   "tv1",
   "tv2",
   "walk1",
-  "walk2",
-  "walk4"
+  "wk3",
+  "wk6"
  ],
  "sounds": [
-  "px499769"
+  "px499770"
  ]
 }
