@@ -484,7 +484,7 @@ def full(cfg, src, priv):
     return chk
 
 
-def get_named(name):
+def get_named(name, size=None):
     """Fetch a source by its exact file name, so its Drive id never appears in this public repo or its logs."""
     import requests
     from course import drive_token
@@ -495,6 +495,8 @@ def get_named(name):
         r = requests.get('https://www.googleapis.com/drive/v3/files', headers=h, timeout=60, params={
             'q': f"name='{q}' and trashed=false", 'fields': 'files(id,size)', 'supportsAllDrives': 'true', 'includeItemsFromAllDrives': 'true'})
         found = r.json().get('files', []) if r.ok else None
+        if size:   # two different files can share a name
+            found = [f for f in found or [] if f.get('size') == str(size)]
         if not found or len({f.get('size') for f in found}) != 1:
             raise RuntimeError(f'lookup by name: status {r.status_code}, {len(found or [])} files')
         with requests.get(f"https://www.googleapis.com/drive/v3/files/{found[0]['id']}?alt=media", headers=h, stream=True, timeout=600) as r:
@@ -510,6 +512,13 @@ def get_named(name):
     except Exception as e:   # requests errors carry the full address: keep only the kind
         raise RuntimeError(f'source fetch failed: {type(e).__name__}') from None
     return p
+
+
+def images(cfg, src, priv):
+    """{"stage":"images","files":[{"id","name","size"}]}: pictures by exact name (and size in bytes), returned encrypted."""
+    for f in cfg['files']:
+        os.replace(get_named(f['name'], f.get('size')), os.path.join(priv, f['id'] + os.path.splitext(f['name'])[1].lower()))
+    return {'files': len(cfg['files'])}
 
 
 def takes(cfg, src, priv):
@@ -601,7 +610,7 @@ def main(path):
     try:
         os.makedirs(R.WORK, exist_ok=True)
         src = get_named(cfg['source_name']) if cfg.get('source_name') else R.get_video(cfg['drive_id']) if cfg.get('drive_id') else None
-        st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut, 'watch': watch, 'broll': broll, 'browse': browse, 'hear': hear, 'takes': takes, 'full': full, 'reel': reel, 'rename': rename}[cfg['stage']](cfg, src, priv))
+        st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut, 'watch': watch, 'broll': broll, 'browse': browse, 'hear': hear, 'takes': takes, 'full': full, 'reel': reel, 'rename': rename, 'images': images}[cfg['stage']](cfg, src, priv))
         seal(priv, outdir, cfg.get('pub', 'longcap/results.pub.pem'))
         st['ok'] = True
     except Exception as e:
