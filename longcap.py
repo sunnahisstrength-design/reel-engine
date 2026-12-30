@@ -686,6 +686,36 @@ def sound(cfg, src, priv):
     return {'files': len(chk['files']), 'seconds': T}
 
 
+def react(cfg, src, priv):
+    """A reaction reel from a kit folder: raw files by name, sounds by link, the kit's clean/mix/go scripts, then Drive.
+    {"stage":"react","kind":"reel","dir","files":{"talk.mp4":"<Drive name>"},"sounds":[{"id","url"}],"drive_name","folder","crf"}"""
+    import requests, shutil
+    from course import drive_put
+    w = os.path.join(R.WORK, 'w'); d = os.path.join(w, 'kit'); shutil.copytree(os.path.join(R.ROOT, cfg['dir']), d)
+    for k, name in cfg['files'].items():
+        os.replace(get_named(name), os.path.join(w, k))
+    for t in cfg['sounds']:
+        r = requests.get(t['url'], headers={'User-Agent': 'Mozilla/5.0', 'Referer': 'https://pixabay.com/'}, timeout=120)
+        r.raise_for_status(); open(os.path.join(w, t['id'] + '.snd'), 'wb').write(r.content)
+    env = {**os.environ, 'ENG': R.ROOT, 'W': w}
+    run = lambda *a: subprocess.run([sys.executable, *a], cwd=d, env=env, check=True, capture_output=True, text=True).stdout
+    run('clean.py', os.path.join(w, 'talk.mp4'), 'clean.wav'); rep = run('edl.py')
+    if 'cuts on the voice: []' not in rep:
+        raise RuntimeError('a cut lands on the voice')
+    run('mix.py'); out = os.path.join(d, 'out.mp4'); run('go.py', '1', out)
+    frames = round(float(run('-c', 'import edl;print(edl.DUR)')) * 30)
+    chk = {'packets': packets(out), 'want': frames, 'mb': round(os.path.getsize(out) / 1048576)}
+    if abs(chk['packets'] - frames) > 1:
+        raise RuntimeError(f'frame count is off: {chk}')
+    R.sh(['ffmpeg', '-y', '-v', 'error', '-i', out, '-vf', 'scale=540:-2', '-c:v', 'libx264', '-crf', '25', '-preset', 'fast', '-c:a', 'aac', '-b:a', '160k', os.path.join(priv, 'reel.mp4')])
+    for t in cfg.get('stills', []):
+        R.sh(['ffmpeg', '-y', '-v', 'error', '-ss', str(t), '-i', out, '-frames:v', '1', '-q:v', '2', os.path.join(priv, f'still{t}.jpg')])
+    if not cfg.get('dry'):
+        chk['drive_file'] = drive_put(out, cfg['drive_name'], cfg['folder']); chk['replaced'] = trash_older(cfg['drive_name'], cfg['folder'], chk['drive_file'])
+    json.dump(chk, open(os.path.join(priv, 'check.json'), 'w'), indent=1)
+    return {'mb': chk['mb']}
+
+
 def trash_older(name, folder, keep):
     """Move earlier versions of a finished file (same name, same folder) to the bin, once the new one is safely there."""
     import requests
@@ -771,7 +801,7 @@ def main(path):
     try:
         os.makedirs(R.WORK, exist_ok=True)
         src = get_named(cfg['source_name']) if cfg.get('source_name') else R.get_video(cfg['drive_id']) if cfg.get('drive_id') else None
-        st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut, 'watch': watch, 'broll': broll, 'browse': browse, 'hear': hear, 'tags': tags, 'takes': takes, 'full': full, 'reel': reel, 'sound': sound, 'rename': rename, 'subfolder': subfolder, 'images': images}[cfg['stage']](cfg, src, priv))
+        st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut, 'watch': watch, 'broll': broll, 'browse': browse, 'hear': hear, 'tags': tags, 'takes': takes, 'full': full, 'reel': reel, 'react': react, 'sound': sound, 'rename': rename, 'subfolder': subfolder, 'images': images}[cfg['stage']](cfg, src, priv))
         seal(priv, outdir, cfg.get('pub', 'longcap/results.pub.pem'))
         st['ok'] = True
     except Exception as e:
