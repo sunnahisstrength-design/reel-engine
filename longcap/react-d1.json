@@ -1,0 +1,59 @@
+{
+ "stage": "broll",
+ "pub": "longcap/react.pub.pem",
+ "max_s": 10,
+ "clips": [
+  {
+   "id": "wide",
+   "url": "https://media.tenor.com/ZObMbxvmq9oAAAPo/wide-eye-dog.mp4"
+  },
+  {
+   "id": "awk",
+   "url": "https://media.tenor.com/tZxDazWLjS0AAAPo/dog-awkward.mp4"
+  },
+  {
+   "id": "g21GCa",
+   "url": "https://media.giphy.com/media/21GCae4djDWtP5soiY/giphy.mp4"
+  },
+  {
+   "id": "gFY8c5",
+   "url": "https://media.giphy.com/media/FY8c5SKwiNf1EtZKGs/giphy.mp4"
+  },
+  {
+   "id": "gqFcq2",
+   "url": "https://media.giphy.com/media/qFcq2N4bAYTkDS4CPD/giphy.mp4"
+  },
+  {
+   "id": "gWwn5N",
+   "url": "https://media.giphy.com/media/Wwn5NKv4At2CIc8XQa/giphy.mp4"
+  },
+  {
+   "id": "gmbScA",
+   "url": "https://media.giphy.com/media/mbScAGRcQdpvIYPLbF/giphy.mp4"
+  },
+  {
+   "id": "g8vLnX",
+   "url": "https://media.giphy.com/media/8vLnXxLJJBwFn240An/giphy.mp4"
+  },
+  {
+   "id": "gHYhn2",
+   "url": "https://media.giphy.com/media/HYhn2apjEJhOCIOibB/giphy.mp4"
+  },
+  {
+   "id": "gI1kSV",
+   "url": "https://media.giphy.com/media/I1kSV2w1UqZc9CshpG/giphy.mp4"
+  },
+  {
+   "id": "gBTb67",
+   "url": "https://media.giphy.com/media/BTb677z02hzQXDWf7O/giphy.mp4"
+  },
+  {
+   "id": "gH5C8C",
+   "url": "https://media.giphy.com/media/H5C8CevNMbpBqNqFjl/giphy.mp4"
+  },
+  {
+   "id": "gGUFwD",
+   "url": "https://media.giphy.com/media/GUFwDsDg3bYhSGa0Iv/giphy.mp4"
+  }
+ ]
+}
