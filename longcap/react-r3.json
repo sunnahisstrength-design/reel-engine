@@ -1,0 +1,52 @@
+{
+ "stage": "react",
+ "kind": "reel",
+ "pub": "longcap/react.pub.pem",
+ "dir": "longcap/oath",
+ "files": {
+  "talk.mp4": "VID_20261230_114502_276.mp4",
+  "react.mp4": "VID_20261230_114908_820_bsl.mp4"
+ },
+ "sounds": [
+  {
+   "id": "fah",
+   "url": "https://remotion.media/fah.wav"
+  },
+  {
+   "id": "vine_boom",
+   "url": "https://remotion.media/vine-boom.wav"
+  },
+  {
+   "id": "bruh",
+   "url": "https://remotion.media/bruh.wav"
+  },
+  {
+   "id": "record_scratch",
+   "url": "https://remotion.media/record-scratch.wav"
+  },
+  {
+   "id": "px499783",
+   "url": "https://cdn.pixabay.com/audio/2026/03/10/audio_5d8acace89.mp3"
+  },
+  {
+   "id": "cricket",
+   "url": "https://mcp.vidiq.com/mcp/downloads/sounds/Jt6t237eEHHnOcB-7qHZU0oSRUQ1MKcYrrxdPtyzpxQ"
+  },
+  {
+   "id": "heart",
+   "url": "https://mcp.vidiq.com/mcp/downloads/sounds/nOkRMNQqt2T7pvSJwIqkpKdr_cwYLe0WVwG7s1nwAFg"
+  },
+  {
+   "id": "chaching",
+   "url": "https://mcp.vidiq.com/mcp/downloads/sounds/9ym-JajtXqyUxCJdKwslLeyeay069bxxLnMIK0ctdyk"
+  }
+ ],
+ "stills": [
+  15.8,
+  60,
+  95,
+  114.5
+ ],
+ "folder": "Would you pay $100,000 for cheating",
+ "drive_name": "V1 - Would you pay $100,000 for cheating - Reel.mp4"
+}
