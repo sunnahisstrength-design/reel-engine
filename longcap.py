@@ -560,6 +560,23 @@ def reel(cfg, src, priv):
     return {'files': len(chk['files'])}
 
 
+def rename(cfg, src, priv):
+    """{"stage":"rename","files":[{"folder":"...","from":"...","to":"..."}]}: new names for finished files, same links."""
+    import requests
+    from course import drive_token
+    out = []
+    for f in cfg['files']:
+        tok, fid = drive_token(f['folder']); h = {'Authorization': 'Bearer ' + tok}; q = f['from'].replace("'", "\\'")
+        r = requests.get('https://www.googleapis.com/drive/v3/files', headers=h, params={'q': f"name='{q}' and '{fid}' in parents and trashed=false", 'fields': 'files(id)'}, timeout=60)
+        r.raise_for_status(); ids = [x['id'] for x in r.json()['files']]
+        if len(ids) != 1:
+            raise RuntimeError(f"{len(ids)} files called {f['from']} in {f['folder']}")
+        p = requests.patch(f'https://www.googleapis.com/drive/v3/files/{ids[0]}', headers=h, json={'name': f['to']}, timeout=60); p.raise_for_status()
+        out.append(p.json()['name'])
+    json.dump(out, open(os.path.join(priv, 'renamed.json'), 'w'))
+    return {'renamed': len(out)}
+
+
 def seal(priv, outdir, pub='longcap/results.pub.pem'):
     """tar the results, encrypt with a one-off AES key, and wrap that key with the public key."""
     key = os.path.join(R.WORK, 'aes.key')
@@ -584,7 +601,7 @@ def main(path):
     try:
         os.makedirs(R.WORK, exist_ok=True)
         src = get_named(cfg['source_name']) if cfg.get('source_name') else R.get_video(cfg['drive_id']) if cfg.get('drive_id') else None
-        st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut, 'watch': watch, 'broll': broll, 'browse': browse, 'hear': hear, 'takes': takes, 'full': full, 'reel': reel}[cfg['stage']](cfg, src, priv))
+        st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut, 'watch': watch, 'broll': broll, 'browse': browse, 'hear': hear, 'takes': takes, 'full': full, 'reel': reel, 'rename': rename}[cfg['stage']](cfg, src, priv))
         seal(priv, outdir, cfg.get('pub', 'longcap/results.pub.pem'))
         st['ok'] = True
     except Exception as e:
