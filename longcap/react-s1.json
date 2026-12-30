@@ -1,0 +1,79 @@
+{
+ "stage": "hear",
+ "pub": "longcap/react.pub.pem",
+ "ask": false,
+ "tracks": [
+  {
+   "id": "fah",
+   "url": "https://remotion.media/fah.wav"
+  },
+  {
+   "id": "vine_boom",
+   "url": "https://remotion.media/vine-boom.wav"
+  },
+  {
+   "id": "bruh",
+   "url": "https://remotion.media/bruh.wav"
+  },
+  {
+   "id": "record_scratch",
+   "url": "https://remotion.media/record-scratch.wav"
+  },
+  {
+   "id": "omg_hell_nah",
+   "url": "https://remotion.media/omg-hell-nah.wav"
+  },
+  {
+   "id": "dramatic_boomer",
+   "url": "https://remotion.media/dramatic-boomer.wav"
+  },
+  {
+   "id": "loading_lag",
+   "url": "https://remotion.media/loading-lag.wav"
+  },
+  {
+   "id": "illuminati_confirmed",
+   "url": "https://remotion.media/illuminati-confirmed.wav"
+  },
+  {
+   "id": "px499783",
+   "url": "https://cdn.pixabay.com/audio/2026/03/10/audio_5d8acace89.mp3"
+  },
+  {
+   "id": "px499784",
+   "url": "https://cdn.pixabay.com/audio/2026/03/10/audio_bbf9190f56.mp3"
+  },
+  {
+   "id": "px499776",
+   "url": "https://cdn.pixabay.com/audio/2026/03/10/audio_a8c52cd2b3.mp3"
+  },
+  {
+   "id": "px518271",
+   "url": "https://cdn.pixabay.com/audio/2026/04/24/audio_c035acc4d7.mp3"
+  },
+  {
+   "id": "px499779",
+   "url": "https://cdn.pixabay.com/audio/2026/03/10/audio_05d9dc87b5.mp3"
+  },
+  {
+   "id": "gasp",
+   "url": "https://mcp.vidiq.com/mcp/downloads/sounds/F_d1WJIOoSEcELwWRHlToOjhwQrU-50RNLq6DgBAt2E"
+  },
+  {
+   "id": "cricket",
+   "url": "https://mcp.vidiq.com/mcp/downloads/sounds/jYn_Ny0LYNlKv9hI67ZAb4UxrvhNsoL0WkPXSSCBDaQ"
+  },
+  {
+   "id": "heart",
+   "url": "https://mcp.vidiq.com/mcp/downloads/sounds/4jJIhWxKaePHZ03CQpscJh9KkFeikX4eJuQS9WNX_n0"
+  },
+  {
+   "id": "heart2",
+   "url": "https://mcp.vidiq.com/mcp/downloads/sounds/JQYx35lD_vQ3DALCZNpWNIoOXUpIorw-JPS0uEDJB7U"
+  },
+  {
+   "id": "chaching",
+   "url": "https://mcp.vidiq.com/mcp/downloads/sounds/Nt4VRXwz7eI8XEx0rCm-ZAg8wL7JlWy0nXPGkTXfoWg"
+  }
+ ]
+}
