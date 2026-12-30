@@ -1,0 +1,16 @@
+{
+ "stage": "rename",
+ "pub": "longcap/fatloss.pub.pem",
+ "files": [
+  {
+   "folder": "Fat loss - Reels",
+   "from": "01 - Exercise is the LAST thing you need.mp4",
+   "to": "01 - Exercise is the LAST thing you need - Reel.mp4"
+  },
+  {
+   "folder": "Fat loss - Shorts",
+   "from": "01 - Exercise is the LAST thing you need.mp4",
+   "to": "01 - Exercise is the LAST thing you need - Short.mp4"
+  }
+ ]
+}
