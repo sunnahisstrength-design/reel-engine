@@ -214,7 +214,7 @@ def put(frame, im, x, y, alpha, scale=1.):
 
 def render(plan, files, out, W, H, model=None, crf=18, preset='fast', span=None, maxrate=None, msize=(960, 540), mdir=None):
     """msize: size the matting runs at; mdir: folder that keeps finished mattes, so a re-render with new text skips the matting."""
-    fps, k = plan['fps'], H / 1080
+    fps, k = plan['fps'], (W if H > W else H) / 1080   # text units: 1080p px, on the short side
     shots = sorted(plan['shots'], key=lambda s: s['s'])
     f0, f1 = span or (0, plan['frames'])
     vig = {}
