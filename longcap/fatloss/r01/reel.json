@@ -1,0 +1,25 @@
+{
+ "pops": [
+  {
+   "bg": "popbg",
+   "clip": "../clips/roger.mp4",
+   "frames": 33,
+   "lead": 0,
+   "skip": 10,
+   "spring": 3.2,
+   "out": "pop"
+  }
+ ],
+ "versions": [
+  {
+   "id": "reels",
+   "folder": "Fat loss - Reels",
+   "name": "01 - Exercise is the LAST thing you need.mp4"
+  },
+  {
+   "id": "shorts",
+   "folder": "Fat loss - Shorts",
+   "name": "01 - Exercise is the LAST thing you need.mp4"
+  }
+ ]
+}

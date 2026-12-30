@@ -28,7 +28,7 @@ jobs:
             { pip install -r requirements.txt && pip install --no-deps whisperx==3.8.6 && python -m nltk.downloader -q punkt punkt_tab; } 2>&1 | tail -5
           else
             pip install -q -r requirements-render.txt onnxruntime
-            if grep -q '"full"' "$cfg"; then pip install -q opencv-python-headless scipy; fi
+            if grep -Eq '"(full|reel)"' "$cfg"; then pip install -q opencv-python-headless scipy; fi
           fi
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
       - uses: actions/cache@v4

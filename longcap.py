@@ -523,6 +523,43 @@ def takes(cfg, src, priv):
     return {'takes': len(cfg['spans'])}
 
 
+def reel(cfg, src, priv):
+    """One reel, every version, from the raw recording to Drive. cfg: dir (kit's sibling), spans per take, clips, sounds."""
+    import requests, shutil
+    from course import drive_put
+    w = os.path.join(R.WORK, 'w'); d = os.path.join(w, 'reel'); root = os.path.join(R.ROOT, cfg['dir'])
+    for x in ('takes', 'clips', 'snd'):
+        os.makedirs(os.path.join(w, x), exist_ok=True)
+    shutil.copytree(os.path.join(os.path.dirname(root), 'kit'), d); shutil.copytree(root, d, dirs_exist_ok=True)
+    t = os.path.join(w, 'takes'); takes({**cfg, 'crf': 14}, src, t)
+    def get(url, p):
+        for k in range(4):
+            r = requests.get(url, headers={'User-Agent': 'Mozilla/5.0', 'Referer': 'https://pixabay.com/'}, timeout=300)
+            if r.ok:
+                break
+            time.sleep(5 * (k + 1))
+        r.raise_for_status(); open(p, 'wb').write(r.content)
+    get('https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx', os.path.join(w, 'rvm.onnx'))
+    lib = json.load(open(os.path.join(os.path.dirname(root), 'clips.json')))
+    for c in cfg['clips']:
+        get(lib[c], os.path.join(w, 'clips', c + '.mp4'))
+    for c in cfg.get('sounds', []):
+        get(lib[c], os.path.join(w, 'snd', c))
+    subprocess.run([sys.executable, 'run.py'], cwd=d, env={**os.environ, 'ENG': R.ROOT, 'BR': os.path.join(w, 'clips')}, check=True)
+    chk = {'files': []}
+    for v in json.load(open(os.path.join(d, 'reel.json')))['versions']:
+        out = os.path.join(d, f"out_{v['id']}.mp4"); plan = json.load(open(os.path.join(d, f"plan_{v['id']}.json")))
+        rec = {'id': v['id'], 'mb': round(os.path.getsize(out) / 1048576), 'packets': packets(out), 'want': plan['frames']}
+        if rec['packets'] != rec['want']:
+            raise RuntimeError(f'frame count is off: {rec}')
+        if not cfg.get('dry'):
+            rec['drive_file'] = drive_put(out, v['name'], v['folder'])
+        R.sh(['ffmpeg', '-y', '-v', 'error', '-i', out, '-vf', 'scale=720:-2', '-c:v', 'libx264', '-crf', '24', '-preset', 'fast', '-c:a', 'aac', '-b:a', '128k', os.path.join(priv, v['id'] + '.mp4')])
+        chk['files'].append(rec)
+    json.dump(chk, open(os.path.join(priv, 'check.json'), 'w'), indent=1)
+    return {'files': len(chk['files'])}
+
+
 def seal(priv, outdir, pub='longcap/results.pub.pem'):
     """tar the results, encrypt with a one-off AES key, and wrap that key with the public key."""
     key = os.path.join(R.WORK, 'aes.key')
@@ -547,7 +584,7 @@ def main(path):
     try:
         os.makedirs(R.WORK, exist_ok=True)
         src = get_named(cfg['source_name']) if cfg.get('source_name') else R.get_video(cfg['drive_id']) if cfg.get('drive_id') else None
-        st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut, 'watch': watch, 'broll': broll, 'browse': browse, 'hear': hear, 'takes': takes, 'full': full}[cfg['stage']](cfg, src, priv))
+        st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut, 'watch': watch, 'broll': broll, 'browse': browse, 'hear': hear, 'takes': takes, 'full': full, 'reel': reel}[cfg['stage']](cfg, src, priv))
         seal(priv, outdir, cfg.get('pub', 'longcap/results.pub.pem'))
         st['ok'] = True
     except Exception as e:
