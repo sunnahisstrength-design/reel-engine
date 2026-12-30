@@ -1,0 +1,303 @@
+{
+ "stage": "broll",
+ "pub": "longcap/fatloss.pub.pem",
+ "max_s": 9,
+ "clips": [
+  {
+   "id": "mind1",
+   "url": "https://videos.pexels.com/video-files/8860241/8860241-hd_1080_2048_25fps.mp4"
+  },
+  {
+   "id": "mind2",
+   "url": "https://videos.pexels.com/video-files/8087768/8087768-hd_1080_2048_24fps.mp4"
+  },
+  {
+   "id": "sad1",
+   "url": "https://videos.pexels.com/video-files/6944076/6944076-hd_1080_2048_25fps.mp4"
+  },
+  {
+   "id": "gum1",
+   "url": "https://videos.pexels.com/video-files/7034341/7034341-hd_1080_1920_25fps.mp4"
+  },
+  {
+   "id": "cand1",
+   "url": "https://videos.pexels.com/video-files/8670640/8670640-hd_1080_1920_25fps.mp4"
+  },
+  {
+   "id": "chip1",
+   "url": "https://videos.pexels.com/video-files/6688015/6688015-hd_1080_1920_24fps.mp4"
+  },
+  {
+   "id": "chip2",
+   "url": "https://videos.pexels.com/video-files/7033629/7033629-hd_1080_1920_25fps.mp4"
+  },
+  {
+   "id": "fam1",
+   "url": "https://videos.pexels.com/video-files/36579901/15509291_1080_1920_60fps.mp4"
+  },
+  {
+   "id": "fam2",
+   "url": "https://videos.pexels.com/video-files/36601445/15518205_1080_1920_25fps.mp4"
+  },
+  {
+   "id": "fam3",
+   "url": "https://videos.pexels.com/video-files/7491825/7491825-hd_1080_1920_25fps.mp4"
+  },
+  {
+   "id": "bar1",
+   "url": "https://videos.pexels.com/video-files/5320015/5320015-hd_1080_1920_25fps.mp4"
+  },
+  {
+   "id": "bar2",
+   "url": "https://videos.pexels.com/video-files/35585563/15079494_1080_1920_30fps.mp4"
+  },
+  {
+   "id": "bar3",
+   "url": "https://videos.pexels.com/video-files/30311697/12994050_1080_1920_50fps.mp4"
+  },
+  {
+   "id": "bp1",
+   "url": "https://videos.pexels.com/video-files/39058444/16620829_1080_1920_30fps.mp4"
+  },
+  {
+   "id": "bp2",
+   "url": "https://videos.pexels.com/video-files/29546694/12718542_1080_1920_60fps.mp4"
+  },
+  {
+   "id": "bp3",
+   "url": "https://videos.pexels.com/video-files/30075431/12899458_1080_1920_60fps.mp4"
+  },
+  {
+   "id": "curl1",
+   "url": "https://videos.pexels.com/video-files/35075300/14858243_1080_1920_60fps.mp4"
+  },
+  {
+   "id": "curl2",
+   "url": "https://videos.pexels.com/video-files/6547796/6547796-hd_1080_1920_24fps.mp4"
+  },
+  {
+   "id": "curl3",
+   "url": "https://videos.pexels.com/video-files/4921648/4921648-hd_720_1298_50fps.mp4"
+  },
+  {
+   "id": "dead1",
+   "url": "https://videos.pexels.com/video-files/5837737/5837737-hd_1080_1920_24fps.mp4"
+  },
+  {
+   "id": "dead2",
+   "url": "https://videos.pexels.com/video-files/41720684/17875723_1080_1920_25fps.mp4"
+  },
+  {
+   "id": "dead3",
+   "url": "https://videos.pexels.com/video-files/12890962/12890962-hd_1080_1920_60fps.mp4"
+  },
+  {
+   "id": "chalk1",
+   "url": "https://videos.pexels.com/video-files/4761417/4761417-hd_1080_2048_25fps.mp4"
+  },
+  {
+   "id": "chalk2",
+   "url": "https://videos.pexels.com/video-files/41595206/17836540_1080_1920_30fps.mp4"
+  },
+  {
+   "id": "note1",
+   "url": "https://videos.pexels.com/video-files/8141345/8141345-hd_1080_1920_25fps.mp4"
+  },
+  {
+   "id": "note2",
+   "url": "https://videos.pexels.com/video-files/34993447/14825527_1080_1920_25fps.mp4"
+  },
+  {
+   "id": "note3",
+   "url": "https://videos.pexels.com/video-files/6202097/6202097-hd_1080_1920_24fps.mp4"
+  },
+  {
+   "id": "rack1",
+   "url": "https://videos.pexels.com/video-files/7986045/7986045-hd_1080_1920_30fps.mp4"
+  },
+  {
+   "id": "rack2",
+   "url": "https://videos.pexels.com/video-files/6454300/6454300-hd_1080_1920_24fps.mp4"
+  },
+  {
+   "id": "rack3",
+   "url": "https://videos.pexels.com/video-files/41394750/17748909_1080_1920_25fps.mp4"
+  },
+  {
+   "id": "cable1",
+   "url": "https://videos.pexels.com/video-files/35585703/15079744_1080_1920_30fps.mp4"
+  },
+  {
+   "id": "cable2",
+   "url": "https://videos.pexels.com/video-files/35585640/15079745_1080_1920_30fps.mp4"
+  },
+  {
+   "id": "cable3",
+   "url": "https://videos.pexels.com/video-files/34801824/14756218_1080_1920_30fps.mp4"
+  },
+  {
+   "id": "stair1",
+   "url": "https://videos.pexels.com/video-files/9561798/9561798-hd_1080_1920_24fps.mp4"
+  },
+  {
+   "id": "stair2",
+   "url": "https://videos.pexels.com/video-files/7701957/7701957-hd_1080_2048_25fps.mp4"
+  },
+  {
+   "id": "stair3",
+   "url": "https://videos.pexels.com/video-files/8551816/8551816-hd_1080_1920_24fps.mp4"
+  },
+  {
+   "id": "lace1",
+   "url": "https://videos.pexels.com/video-files/7867427/7867427-hd_1080_1920_24fps.mp4"
+  },
+  {
+   "id": "lace2",
+   "url": "https://videos.pexels.com/video-files/29892299/12832573_1080_1920_30fps.mp4"
+  },
+  {
+   "id": "tok1",
+   "url": "https://videos.pexels.com/video-files/38779837/16477849_1080_1920_30fps.mp4"
+  },
+  {
+   "id": "tok2",
+   "url": "https://videos.pexels.com/video-files/28883548/12503536_1080_1920_30fps.mp4"
+  },
+  {
+   "id": "tok3",
+   "url": "https://videos.pexels.com/video-files/36673526/15546948_1080_1920_50fps.mp4"
+  },
+  {
+   "id": "stop1",
+   "url": "https://videos.pexels.com/video-files/7493532/7493532-hd_1080_1920_30fps.mp4"
+  },
+  {
+   "id": "walk1",
+   "url": "https://videos.pexels.com/video-files/34913017/14789463_1080_1920_30fps.mp4"
+  },
+  {
+   "id": "walk2",
+   "url": "https://videos.pexels.com/video-files/35175428/14902114_1080_1920_25fps.mp4"
+  },
+  {
+   "id": "walk3",
+   "url": "https://videos.pexels.com/video-files/30342833/13006320_1080_1920_30fps.mp4"
+  },
+  {
+   "id": "walk4",
+   "url": "https://videos.pexels.com/video-files/4941597/4941597-hd_1080_1920_30fps.mp4"
+  },
+  {
+   "id": "gard1",
+   "url": "https://videos.pexels.com/video-files/30486113/13063831_1080_1920_30fps.mp4"
+  },
+  {
+   "id": "gard2",
+   "url": "https://videos.pexels.com/video-files/36918287/15639616_1080_1920_60fps.mp4"
+  },
+  {
+   "id": "gard3",
+   "url": "https://videos.pexels.com/video-files/41820393/17921491_1080_1920_58fps.mp4"
+  },
+  {
+   "id": "call1",
+   "url": "https://videos.pexels.com/video-files/3206483/3206483-hd_1080_1920_25fps.mp4"
+  },
+  {
+   "id": "call2",
+   "url": "https://videos.pexels.com/video-files/5989756/5989756-hd_1080_1920_25fps.mp4"
+  },
+  {
+   "id": "call3",
+   "url": "https://videos.pexels.com/video-files/8052444/8052444-hd_1080_1920_30fps.mp4"
+  },
+  {
+   "id": "kett1",
+   "url": "https://videos.pexels.com/video-files/10596200/10596200-hd_1080_1920_30fps.mp4"
+  },
+  {
+   "id": "kett2",
+   "url": "https://videos.pexels.com/video-files/5237520/5237520-hd_1080_1920_30fps.mp4"
+  },
+  {
+   "id": "tv1",
+   "url": "https://videos.pexels.com/video-files/7328516/7328516-hd_1080_1920_25fps.mp4"
+  },
+  {
+   "id": "tv2",
+   "url": "https://videos.pexels.com/video-files/5813772/5813772-hd_1080_1920_25fps.mp4"
+  },
+  {
+   "id": "print1",
+   "url": "https://videos.pexels.com/video-files/7010234/7010234-hd_1080_1920_24fps.mp4"
+  },
+  {
+   "id": "print2",
+   "url": "https://videos.pexels.com/video-files/3201876/3201876-hd_1080_1920_25fps.mp4"
+  },
+  {
+   "id": "foot1",
+   "url": "https://videos.pexels.com/video-files/8116401/8116401-hd_1080_2048_24fps.mp4"
+  },
+  {
+   "id": "ball1",
+   "url": "https://videos.pexels.com/video-files/27353726/12121996_1080_1920_24fps.mp4"
+  },
+  {
+   "id": "ball2",
+   "url": "https://videos.pexels.com/video-files/38002813/16127667_1080_1920_30fps.mp4"
+  },
+  {
+   "id": "ball3",
+   "url": "https://videos.pexels.com/video-files/10349014/10349014-hd_1080_2048_25fps.mp4"
+  },
+  {
+   "id": "ball4",
+   "url": "https://videos.pexels.com/video-files/10329079/10329079-hd_1080_1920_25fps.mp4"
+  },
+  {
+   "id": "rug1",
+   "url": "https://videos.pexels.com/video-files/32469741/13847468_1080_1920_25fps.mp4"
+  },
+  {
+   "id": "rug2",
+   "url": "https://videos.pexels.com/video-files/38987458/16587084_1080_1920_60fps.mp4"
+  },
+  {
+   "id": "ten1",
+   "url": "https://videos.pexels.com/video-files/10340699/10340699-hd_1080_2048_25fps.mp4"
+  },
+  {
+   "id": "ten2",
+   "url": "https://videos.pexels.com/video-files/5730499/5730499-hd_1080_2048_25fps.mp4"
+  },
+  {
+   "id": "slp1",
+   "url": "https://videos.pexels.com/video-files/7131634/7131634-hd_1080_2048_30fps.mp4"
+  },
+  {
+   "id": "slp2",
+   "url": "https://videos.pexels.com/video-files/7240845/7240845-hd_1080_1920_24fps.mp4"
+  },
+  {
+   "id": "calc1",
+   "url": "https://videos.pexels.com/video-files/7688135/7688135-hd_1080_1920_30fps.mp4"
+  },
+  {
+   "id": "calc2",
+   "url": "https://videos.pexels.com/video-files/6693624/6693624-hd_1080_1920_25fps.mp4"
+  },
+  {
+   "id": "run1",
+   "url": "https://videos.pexels.com/video-files/7866023/7866023-hd_1080_1920_24fps.mp4"
+  },
+  {
+   "id": "run2",
+   "url": "https://videos.pexels.com/video-files/7867413/7867413-hd_1080_1920_24fps.mp4"
+  },
+  {
+   "id": "run3",
+   "url": "https://videos.pexels.com/video-files/25752547/11906529_1080_1920_60fps.mp4"
+  }
+ ]
+}
