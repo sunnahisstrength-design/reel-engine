@@ -1,0 +1,15 @@
+{
+ "stage": "broll",
+ "pub": "longcap/fatloss.pub.pem",
+ "max_s": 12,
+ "clips": [
+  {
+   "id": "belt1",
+   "url": "https://videos.pexels.com/video-files/6765288/6765288-hd_1920_1080_25fps.mp4"
+  },
+  {
+   "id": "belt2",
+   "url": "https://videos.pexels.com/video-files/8995395/8995395-hd_1080_1920_25fps.mp4"
+  }
+ ]
+}
