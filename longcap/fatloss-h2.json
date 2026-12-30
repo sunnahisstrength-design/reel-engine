@@ -1,0 +1,15 @@
+{
+ "stage": "hear",
+ "pub": "longcap/fatloss.pub.pem",
+ "tracks": [
+  {
+   "id": "px499769",
+   "url": "https://cdn.pixabay.com/audio/2026/03/10/audio_042d96ae90.mp3"
+  },
+  {
+   "id": "bro",
+   "url": "https://assets.vidiq.com/voiceovers/e85a82f5-40d3-4364-8b28-fb09e5cc9a57/4ac7b809-0349-4a30-aff3-decaf35cd678.mp3"
+  }
+ ],
+ "ask": false
+}
