@@ -1,0 +1,68 @@
+{
+ "stage": "reel",
+ "source_name": "20260812_152102.mp4",
+ "pub": "longcap/fatloss.pub.pem",
+ "dir": "longcap/fatloss/r17",
+ "cw": 2040,
+ "spans": [
+  [
+   428,
+   446
+  ],
+  [
+   461,
+   468
+  ],
+  [
+   529,
+   550
+  ],
+  [
+   581,
+   594
+  ],
+  [
+   606,
+   617
+  ],
+  [
+   632,
+   647
+  ],
+  [
+   653,
+   662
+  ],
+  [
+   677,
+   684
+  ]
+ ],
+ "clips": [
+  "bar1",
+  "bar2",
+  "bar3",
+  "bp1",
+  "bp2",
+  "cable1",
+  "cable3",
+  "cal3",
+  "curl2",
+  "dayA",
+  "dayB",
+  "dayC",
+  "db1",
+  "dead2",
+  "dead3",
+  "mind2",
+  "note2",
+  "ph2",
+  "plan",
+  "rack1",
+  "rack2",
+  "rack3"
+ ],
+ "sounds": [
+  "px499783"
+ ]
+}
