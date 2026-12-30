@@ -389,6 +389,31 @@ def hear(cfg, src, priv):
     return {'failed': sum('error' in v for v in out.values())}
 
 
+def tags(cfg, src, priv):
+    """Fetch audio tracks by link and score them with an AudioSet classifier (instruments, kind of singing, mood). No outside service."""
+    import requests
+    import numpy as np
+    R.sh([sys.executable, '-m', 'pip', 'install', '-q', 'torch', '--index-url', 'https://download.pytorch.org/whl/cpu'])
+    R.sh([sys.executable, '-m', 'pip', 'install', '-q', 'transformers', 'torchaudio', '--extra-index-url', 'https://download.pytorch.org/whl/cpu'])
+    import torch
+    from transformers import ASTFeatureExtractor, ASTForAudioClassification
+    m = 'MIT/ast-finetuned-audioset-10-10-0.4593'
+    fe = ASTFeatureExtractor.from_pretrained(m); net = ASTForAudioClassification.from_pretrained(m).eval()
+    out = {}
+    for t in cfg['tracks']:
+        p = os.path.join(R.WORK, t['id'] + '.mp3')
+        r = requests.get(t['url'], headers={'User-Agent': 'Mozilla/5.0', 'Referer': 'https://pixabay.com/'}, timeout=120)
+        r.raise_for_status(); open(p, 'wb').write(r.content)
+        x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
+        w = [x[i:i + 160000] for i in range(0, max(1, len(x) - 80000), 80000)]
+        with torch.no_grad():
+            s = torch.cat([torch.sigmoid(net(**fe(q, sampling_rate=16000, return_tensors='pt')).logits) for q in w]).numpy()
+        mean, top = s.mean(0), s.max(0)
+        out[t['id']] = {net.config.id2label[i]: [round(float(mean[i]), 3), round(float(top[i]), 3)] for i in np.argsort(-top)[:60]}
+    json.dump(out, open(os.path.join(priv, 'tags.json'), 'w'), indent=1)
+    return {'tracks': len(out)}
+
+
 def cut(cfg, src, priv):
     out = os.path.join(R.WORK, 'cut.mp4')
     chk = cut_file(src, cfg['segs'], out, cfg.get('crf', 17), cfg.get('preset', 'medium'))
@@ -644,7 +669,7 @@ def main(path):
     try:
         os.makedirs(R.WORK, exist_ok=True)
         src = get_named(cfg['source_name']) if cfg.get('source_name') else R.get_video(cfg['drive_id']) if cfg.get('drive_id') else None
-        st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut, 'watch': watch, 'broll': broll, 'browse': browse, 'hear': hear, 'takes': takes, 'full': full, 'reel': reel, 'rename': rename, 'images': images}[cfg['stage']](cfg, src, priv))
+        st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut, 'watch': watch, 'broll': broll, 'browse': browse, 'hear': hear, 'tags': tags, 'takes': takes, 'full': full, 'reel': reel, 'rename': rename, 'images': images}[cfg['stage']](cfg, src, priv))
         seal(priv, outdir, cfg.get('pub', 'longcap/results.pub.pem'))
         st['ok'] = True
     except Exception as e:
