@@ -1,0 +1,31 @@
+{
+ "stage": "hear",
+ "pub": "longcap/fatloss.pub.pem",
+ "prompt": "Listen to the whole track. It may go quietly under short Islamic fitness reels by a Muslim man. He only accepts human voices, no musical instruments at all (beatbox made by mouth is fine). Be strict and honest.\nReturn JSON only: {\"instruments\": [\"every instrument, drum, hand drum, synth pad, string, piano or bass you hear, with times; empty list if truly voices only\"], \"voices_only\": bool, \"confidence\": 0-1, \"singers\": \"male/female/children/mixed\", \"words\": \"language and what is sung, or wordless\", \"sacred_text\": \"Quran, dhikr, names of Allah or the Prophet, or church / Christian content, else empty\", \"tone\": \"one of: serious, tense, determined, hopeful, calm, playful, surprising, epic, sad\", \"light_0_10\": 0, \"serious_0_10\": 0, \"energy_0_10\": 0, \"surprise_0_10\": 0, \"tempo_feel\": \"\", \"energy_curve\": \"how it develops, with times\", \"best_start\": \"second where the best steady stretch starts\", \"gaps\": \"times where it goes silent or nearly silent, else empty\", \"sounds_like_known_song\": \"\"}",
+ "tracks": [
+  {
+   "id": "px518271",
+   "url": "https://cdn.pixabay.com/audio/2026/04/24/audio_c035acc4d7.mp3"
+  },
+  {
+   "id": "px499767",
+   "url": "https://cdn.pixabay.com/audio/2026/03/10/audio_9ef4c3e3cb.mp3"
+  },
+  {
+   "id": "px518275",
+   "url": "https://cdn.pixabay.com/audio/2026/04/18/audio_1c6264a05d.mp3"
+  },
+  {
+   "id": "px518266",
+   "url": "https://cdn.pixabay.com/audio/2026/04/18/audio_6b420358d1.mp3"
+  },
+  {
+   "id": "px499766",
+   "url": "https://cdn.pixabay.com/audio/2026/03/10/audio_8927ec6142.mp3"
+  }
+ ],
+ "prefer": [
+  "flash"
+ ],
+ "tries": 3
+}
