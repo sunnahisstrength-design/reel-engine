@@ -1,0 +1,96 @@
+{
+ "stage": "broll",
+ "pub": "longcap/fatloss.pub.pem",
+ "sound": true,
+ "max_s": 20,
+ "clips": [
+  {
+   "id": "russ",
+   "url": "https://media.giphy.com/media/DNm0ZmeoWLDH8WmzHB/source.mp4"
+  },
+  {
+   "id": "russ_g",
+   "url": "https://media.giphy.com/media/DNm0ZmeoWLDH8WmzHB/giphy.mp4"
+  },
+  {
+   "id": "parks",
+   "url": "https://media.giphy.com/media/X49x2NbeXWuQhChOwg/source.mp4"
+  },
+  {
+   "id": "parks_g",
+   "url": "https://media.giphy.com/media/X49x2NbeXWuQhChOwg/giphy.mp4"
+  },
+  {
+   "id": "fast",
+   "url": "https://media.giphy.com/media/C5XlUjZG1H3NHaqFQw/source.mp4"
+  },
+  {
+   "id": "fast_g",
+   "url": "https://media.giphy.com/media/C5XlUjZG1H3NHaqFQw/giphy.mp4"
+  },
+  {
+   "id": "supn",
+   "url": "https://media.giphy.com/media/IYoLB6qddgReXtnlx3/source.mp4"
+  },
+  {
+   "id": "supn_g",
+   "url": "https://media.giphy.com/media/IYoLB6qddgReXtnlx3/giphy.mp4"
+  },
+  {
+   "id": "emo",
+   "url": "https://media.giphy.com/media/d9P5HfhXRNRj9JDPe9/source.mp4"
+  },
+  {
+   "id": "emo_g",
+   "url": "https://media.giphy.com/media/d9P5HfhXRNRj9JDPe9/giphy.mp4"
+  },
+  {
+   "id": "jus1",
+   "url": "https://media.giphy.com/media/dLhLGsp9w91dmQ1711/source.mp4"
+  },
+  {
+   "id": "jus1_g",
+   "url": "https://media.giphy.com/media/dLhLGsp9w91dmQ1711/giphy.mp4"
+  },
+  {
+   "id": "jus2",
+   "url": "https://media.giphy.com/media/mZe3j439qHGp9Z8wKu/source.mp4"
+  },
+  {
+   "id": "jus2_g",
+   "url": "https://media.giphy.com/media/mZe3j439qHGp9Z8wKu/giphy.mp4"
+  },
+  {
+   "id": "stud",
+   "url": "https://media.giphy.com/media/VpmZmEnjiSN5GGFPuV/source.mp4"
+  },
+  {
+   "id": "stud_g",
+   "url": "https://media.giphy.com/media/VpmZmEnjiSN5GGFPuV/giphy.mp4"
+  },
+  {
+   "id": "laff",
+   "url": "https://media.giphy.com/media/A19tglYyfc7JPQYwNi/source.mp4"
+  },
+  {
+   "id": "laff_g",
+   "url": "https://media.giphy.com/media/A19tglYyfc7JPQYwNi/giphy.mp4"
+  },
+  {
+   "id": "bounce",
+   "url": "https://media.giphy.com/media/I47V9SQ1zsgTvvkK38/source.mp4"
+  },
+  {
+   "id": "bounce_g",
+   "url": "https://media.giphy.com/media/I47V9SQ1zsgTvvkK38/giphy.mp4"
+  },
+  {
+   "id": "roger",
+   "url": "https://media.giphy.com/media/4KILseJAF38M7xIN24/source.mp4"
+  },
+  {
+   "id": "roger_g",
+   "url": "https://media.giphy.com/media/4KILseJAF38M7xIN24/giphy.mp4"
+  }
+ ]
+}

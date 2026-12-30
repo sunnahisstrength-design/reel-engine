@@ -303,7 +303,7 @@ def broll(cfg, src, priv):
             v = video_stream(R.probe(p))
             d = float(R.probe(p)['format']['duration'])
             got[c['id']] = {'w': v['width'], 'h': v['height'], 'fps': v['r_frame_rate'], 'd': d}
-            R.sh(['ffmpeg', '-y', '-v', 'error', '-i', p, '-an', '-vf', 'scale=960:960:force_original_aspect_ratio=decrease:force_divisible_by=2,fps=30', '-t', str(cfg.get('max_s', 60)),
+            R.sh(['ffmpeg', '-y', '-v', 'error', '-i', p, *(['-c:a', 'aac', '-b:a', '192k'] if cfg.get('sound') else ['-an']), '-vf', 'scale=960:960:force_original_aspect_ratio=decrease:force_divisible_by=2,fps=30', '-t', str(cfg.get('max_s', 60)),
                   '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '26', os.path.join(priv, c['id'] + '.mp4')])
         except Exception as e:
             got[c['id']] = {'error': str(e)[:200]}
