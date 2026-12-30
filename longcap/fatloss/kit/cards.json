@@ -1,0 +1,323 @@
+{
+ "c134": {
+  "items": [
+   {
+    "img": "p07",
+    "crop": [
+     72,
+     462,
+     826,
+     232
+    ],
+    "pad": 34,
+    "w": 960,
+    "y": 780,
+    "rot": -2,
+    "r": 44
+   }
+  ]
+ },
+ "c132": {
+  "items": [
+   {
+    "img": "p06",
+    "crop": [
+     62,
+     783,
+     700,
+     122
+    ],
+    "pad": 40,
+    "w": 940,
+    "y": 780,
+    "rot": 2,
+    "r": 44
+   }
+  ]
+ },
+ "c130": {
+  "items": [
+   {
+    "img": "p05",
+    "crop": [
+     62,
+     1204,
+     800,
+     146
+    ],
+    "pad": 36,
+    "w": 960,
+    "y": 780,
+    "rot": -2,
+    "r": 44,
+    "mask": [
+     [
+      680,
+      92,
+      120,
+      60
+     ]
+    ]
+   }
+  ]
+ },
+ "ba": {
+  "items": [
+   {
+    "img": "p16",
+    "crop": [
+     35,
+     34,
+     484,
+     448
+    ],
+    "pad": 14,
+    "w": 500,
+    "x": 282,
+    "y": 760,
+    "rot": -2,
+    "r": 26,
+    "tag": "134 KG",
+    "tagc": "#ff6a5e"
+   },
+   {
+    "img": "p15",
+    "crop": [
+     33,
+     34,
+     530,
+     490
+    ],
+    "pad": 14,
+    "w": 500,
+    "x": 798,
+    "y": 760,
+    "rot": 2,
+    "r": 26,
+    "at": 8,
+    "tag": "100 KG",
+    "tagc": "#a9e58a",
+    "ph": 1
+   }
+  ]
+ },
+ "barx": {
+  "items": [
+   {
+    "bar": [
+     "Exer"
+    ],
+    "w": 940,
+    "y": 820
+   }
+  ]
+ },
+ "barn": {
+  "items": [
+   {
+    "bar": [
+     "NEAT",
+     "At rest"
+    ],
+    "w": 940,
+    "y": 820
+   }
+  ]
+ },
+ "st1": {
+  "items": [
+   {
+    "img": "p13",
+    "crop": [
+     14,
+     8,
+     1700,
+     226
+    ],
+    "pad": 30,
+    "w": 1000,
+    "y": 700,
+    "rot": -2,
+    "r": 30
+   }
+  ]
+ },
+ "st2": {
+  "items": [
+   {
+    "quote": [
+     [
+      "M",
+      40,
+      "#5b5d66",
+      "4,000 steps a day vs 2,000"
+     ],
+     [
+      "H",
+      190,
+      "#d8362a",
+      "36%"
+     ],
+     [
+      "H",
+      74,
+      "#15161a",
+      "lower risk of dying"
+     ],
+     [
+      "M",
+      40,
+      "#5b5d66",
+      "from any cause"
+     ],
+     [
+      "M",
+      28,
+      "#8b8d96",
+      "The Lancet Public Health, 2025"
+     ]
+    ],
+    "w": 880,
+    "y": 760,
+    "rot": 1
+   }
+  ]
+ },
+ "man": {
+  "items": [
+   {
+    "img": "p21",
+    "pad": 30,
+    "w": 640,
+    "y": 760,
+    "rot": -2,
+    "crop": [
+     600,
+     20,
+     800,
+     1020
+    ],
+    "key": 1,
+    "tag": "10,000",
+    "tagz": 130
+   }
+  ]
+ },
+ "plan": {
+  "items": [
+   {
+    "img": "p01",
+    "w": 800,
+    "y": 800,
+    "rot": -2,
+    "r": 30
+   }
+  ]
+ },
+ "lean": {
+  "items": [
+   {
+    "title": "Lean protein",
+    "list": [
+     "Chicken breast",
+     "Turkey",
+     "White fish",
+     "Tuna",
+     "Egg whites",
+     "Lean lamb, fat trimmed"
+    ],
+    "w": 900,
+    "y": 740
+   }
+  ]
+ },
+ "rec18": {
+  "items": [
+   {
+    "title": "Your first 2 weeks",
+    "tz": 62,
+    "z": 46,
+    "list": [
+     "Strength training|3 days",
+     "Steps, day by day|+1,000",
+     "Track your meals|3 to 4 days",
+     "Your usual plate|halve it",
+     "Lean protein|double it",
+     "Daily treat|swap it"
+    ],
+    "w": 980,
+    "y": 760
+   }
+  ]
+ },
+ "dayA": {
+  "dur": 5,
+  "items": [
+   {
+    "title": "Day A",
+    "tz": 84,
+    "z": 44,
+    "list": [
+     "Squat or leg press|3 × 6-10",
+     "Bench or push-up|3 × 6-10",
+     "Bent-over row|3 × 8-12",
+     "Romanian deadlift|2-3 × 8-12",
+     "Lateral raise|3 × 12-15",
+     "Bicep curl|2 × 8-12",
+     "Tricep pushdown|2 × 8-12",
+     "Leg raises|2-3 × 10-15"
+    ],
+    "foot": "Rest 2 to 3 min on big lifts, about 1 min on the rest",
+    "w": 1000,
+    "y": 800,
+    "yaw": 4
+   }
+  ]
+ },
+ "dayB": {
+  "dur": 5,
+  "items": [
+   {
+    "title": "Day B",
+    "tz": 84,
+    "z": 44,
+    "list": [
+     "Deadlift or trap bar|3 × 5-8",
+     "Overhead press|3 × 6-10",
+     "Lat pulldown or pull-up|3 × 8-12",
+     "Walking lunge|2 × 10-12",
+     "Lateral raise|3 × 12-15",
+     "Hanging knee raise|2-3 × 10-15"
+    ],
+    "foot": "Rest 2 to 3 min on big lifts, about 1 min on the rest",
+    "w": 1000,
+    "y": 800,
+    "yaw": 4
+   }
+  ]
+ },
+ "dayC": {
+  "dur": 5,
+  "items": [
+   {
+    "title": "Day C",
+    "tz": 84,
+    "z": 44,
+    "list": [
+     "Front or hack squat|3 × 6-10",
+     "Incline press|3 × 6-10",
+     "Seated cable row|3 × 8-12",
+     "Hip thrust|2-3 × 8-12",
+     "Lateral raise|3 × 12-15",
+     "Bicep curl|2 × 8-12",
+     "Tricep pushdown|2 × 8-12",
+     "Cable crunches|2-3 × 12-15"
+    ],
+    "foot": "Rest 2 to 3 min on big lifts, about 1 min on the rest",
+    "w": 1000,
+    "y": 800,
+    "yaw": 4
+   }
+  ]
+ }
+}

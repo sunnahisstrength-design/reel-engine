@@ -525,6 +525,8 @@ def takes(cfg, src, priv):
     """Raw ranges of a landscape recording, uncut, as tall 1440x1920 pictures (room to re-centre a 1080 wide crop) plus lossless sound."""
     json.dump(R.probe(src), open(os.path.join(priv, 'probe.json'), 'w'))
     for k, (a, b) in enumerate(cfg['spans']):
+        if k not in cfg.get('only', [k]):
+            continue
         n = os.path.join(priv, f'take{k:02d}')
         R.sh(['ffmpeg', '-y', '-v', 'error', '-ss', str(a), '-i', src, '-t', str(b - a), '-map', '0:v:0', '-map', '0:a:0', '-vf',
               f"scale=-2:1920:flags=lanczos,crop=min(iw\\,{cfg.get('cw', 1440)}):1920:(iw-ow)/2+{cfg.get('dx', 0)}:0,fps={cfg.get('fps', 30)}", '-c:v', 'libx264', '-preset', 'fast',
@@ -540,7 +542,14 @@ def reel(cfg, src, priv):
     for x in ('takes', 'clips', 'snd'):
         os.makedirs(os.path.join(w, x), exist_ok=True)
     shutil.copytree(os.path.join(os.path.dirname(root), 'kit'), d); shutil.copytree(root, d, dirs_exist_ok=True)
-    t = os.path.join(w, 'takes'); takes({**cfg, 'crf': 14}, src, t)
+    t = os.path.join(w, 'takes')
+    if cfg.get('sources'):   # lines from more than one recording: one big file on disk at a time
+        for r, name in cfg['sources'].items():
+            only = [k for k, x in enumerate(cfg['recs']) if x == r]
+            if only:
+                f = get_named(name); takes({**cfg, 'crf': 14, 'only': only}, f, t); os.remove(f)
+    else:
+        takes({**cfg, 'crf': 14}, src, t)
     def get(url, p):
         for k in range(4):
             r = requests.get(url, headers={'User-Agent': 'Mozilla/5.0', 'Referer': 'https://pixabay.com/'}, timeout=300)
@@ -550,8 +559,17 @@ def reel(cfg, src, priv):
         r.raise_for_status(); open(p, 'wb').write(r.content)
     get('https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx', os.path.join(w, 'rvm.onnx'))
     lib = json.load(open(os.path.join(os.path.dirname(root), 'clips.json')))
+    cards = json.load(open(os.path.join(d, 'cards.json')))
     for c in cfg['clips']:
-        get(lib[c], os.path.join(w, 'clips', c + '.mp4'))
+        if c not in cards:
+            get(lib[c], os.path.join(w, 'clips', c + '.mp4'))
+    mine = [c for c in cfg['clips'] if c in cards]
+    if mine:
+        pics = os.path.join(w, 'pics'); os.makedirs(pics); need = {i['img'] for c in mine for i in cards[c]['items'] if 'img' in i}
+        for f in json.load(open(os.path.join(d, 'pictures.json'))):
+            if f['id'] in need:
+                os.replace(get_named(f['name'], f['size']), os.path.join(pics, f['id'] + os.path.splitext(f['name'])[1].lower()))
+        subprocess.run([sys.executable, 'cards.py', pics, os.path.join(w, 'clips'), *mine], cwd=d, env={**os.environ, 'ENG': R.ROOT}, check=True)
     for c in cfg.get('sounds', []):
         get(lib[c], os.path.join(w, 'snd', c))
     subprocess.run([sys.executable, 'run.py'], cwd=d, env={**os.environ, 'ENG': R.ROOT, 'BR': os.path.join(w, 'clips')}, check=True)
@@ -563,10 +581,26 @@ def reel(cfg, src, priv):
             raise RuntimeError(f'frame count is off: {rec}')
         if not cfg.get('dry'):
             rec['drive_file'] = drive_put(out, v['name'], v['folder'])
+            rec['replaced'] = trash_older(v['name'], v['folder'], rec['drive_file'])
         R.sh(['ffmpeg', '-y', '-v', 'error', '-i', out, '-vf', 'scale=720:-2', '-c:v', 'libx264', '-crf', '24', '-preset', 'fast', '-c:a', 'aac', '-b:a', '128k', os.path.join(priv, v['id'] + '.mp4')])
         chk['files'].append(rec)
     json.dump(chk, open(os.path.join(priv, 'check.json'), 'w'), indent=1)
     return {'files': len(chk['files'])}
+
+
+def trash_older(name, folder, keep):
+    """Move earlier versions of a finished file (same name, same folder) to the bin, once the new one is safely there."""
+    import requests
+    from course import drive_token
+    tok, fid = drive_token(folder); h = {'Authorization': 'Bearer ' + tok}; q = name.replace("'", "\\'")
+    r = requests.get('https://www.googleapis.com/drive/v3/files', headers=h, params={'q': f"name='{q}' and '{fid}' in parents and trashed=false", 'fields': 'files(id)'}, timeout=60)
+    r.raise_for_status(); ids = [x['id'] for x in r.json()['files']]
+    if keep not in ids:
+        return 0
+    for i in ids:
+        if i != keep:
+            requests.patch(f'https://www.googleapis.com/drive/v3/files/{i}', headers=h, json={'trashed': True}, timeout=60).raise_for_status()
+    return len(ids) - 1
 
 
 def rename(cfg, src, priv):

@@ -14,7 +14,7 @@ v=np.concatenate(out);assert len(v)==N,(len(v),N)
 for x in P.get('react',[]):                                                       # a famous clip's own sound, matched to the voice
     q=raw(x['file'],x.get('ss',0),x['d']);q*=db(x.get('g',-.5))*np.sqrt((v[np.abs(v)>.02]**2).mean())/np.sqrt((q[np.abs(q)>.02]**2).mean());q[-960:]*=np.linspace(1,0,960)
     a=x['f']*1600;v=v.copy();v[a:a+len(q)]+=q[:N-a]
-bed=raw('../snd/px499769',.24,N/SR+.1)[:N].astype(np.float64);bed*=db(-17)/np.sqrt((bed**2).mean());f=int(.5*SR);bed[:f]*=np.linspace(0,1,f);f=int(1.2*SR);bed[-f:]*=np.linspace(1,0,f)
+bd=P.get('bed') or dict(id='px499769',ss=.24);bed=raw('../snd/'+bd['id'],bd['ss'],N/SR+.1)[:N].astype(np.float64);bed*=db(-17)/np.sqrt((bed**2).mean());f=int(.5*SR);bed[:f]*=np.linspace(0,1,f);f=int(1.2*SR);bed[-f:]*=np.linspace(1,0,f)
 h=480;act=(20*np.log10(np.sqrt((v[:N//h*h].reshape(-1,h)**2).mean(1))+1e-7)>-38).astype(float);g=np.zeros(len(act));c=0.
 for i,q in enumerate(act): c+=(q-c)*(.012 if q>c else .006);g[i]=c
 G=-12.2-1.8*np.interp(np.arange(N),np.arange(len(g))*h,g);bed*=db(G)                # one unbroken take from first frame to last; it only breathes 1.8 dB under the voice
