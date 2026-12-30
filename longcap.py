@@ -613,6 +613,79 @@ def reel(cfg, src, priv):
     return {'files': len(chk['files'])}
 
 
+def finished(name, folder, out):
+    """Download a finished file from its Drive folder."""
+    import requests
+    from course import drive_token
+    tok, fid = drive_token(folder); h = {'Authorization': 'Bearer ' + tok}; q = name.replace("'", "\\'")
+    r = requests.get('https://www.googleapis.com/drive/v3/files', headers=h, params={'q': f"name='{q}' and '{fid}' in parents and trashed=false", 'fields': 'files(id,size)'}, timeout=60)
+    r.raise_for_status(); f = r.json()['files']
+    if len(f) != 1:
+        raise RuntimeError(f'{len(f)} files called {name} in {folder}')
+    with requests.get(f"https://www.googleapis.com/drive/v3/files/{f[0]['id']}?alt=media", headers=h, stream=True, timeout=600) as r:
+        r.raise_for_status()
+        with open(out, 'wb') as o:
+            for b in r.iter_content(8 * 1024 * 1024):
+                o.write(b)
+    if os.path.getsize(out) != int(f[0]['size']):
+        raise RuntimeError('download is incomplete')
+
+
+def sound(cfg, src, priv):
+    """{"stage":"sound","of":"reel","reels":["r07",...],"under":24,"dry":true}: new soundtrack on finished reels. The picture is copied bit for bit."""
+    import requests, shutil
+    import numpy as np
+    from course import drive_put
+    w = os.path.join(R.WORK, 'w'); base = os.path.join(R.ROOT, cfg['base']); T = {}; t0 = time.time(); chk = {'files': []}
+    jobs = {r: json.load(open(f"{base}-{r}.json")) for r in cfg['reels']}
+    need = {}
+    for r, j in jobs.items():
+        for k, sp in enumerate(j['spans']):
+            need.setdefault(j['sources'][j['recs'][k]] if j.get('sources') else j['source_name'], []).append((r, k, sp))
+    for name, L in need.items():
+        f = get_named(name)
+        for r, k, (a, b) in L:
+            t = os.path.join(w, r, 'takes'); os.makedirs(t, exist_ok=True)
+            R.sh(['ffmpeg', '-y', '-v', 'error', '-ss', str(a), '-i', f, '-t', str(b - a), '-map', '0:a:0', '-vn', '-c:a', 'pcm_s16le', '-ar', '48000', os.path.join(t, f'take{k:02d}.mov')])
+        os.remove(f)
+    T['raw'] = round(time.time() - t0); lib = json.load(open(os.path.join(base, 'clips.json')))
+    pcm = lambda p: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
+    vmd5 = lambda p: subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-map', '0:v:0', '-c', 'copy', '-f', 'md5', '-'], capture_output=True, text=True).stdout
+    for r, j in jobs.items():
+        t1 = time.time(); d = os.path.join(w, r, 'reel'); shutil.copytree(os.path.join(base, 'kit'), d); shutil.copytree(os.path.join(base, r), d, dirs_exist_ok=True)
+        os.makedirs(os.path.join(w, r, 'snd'))
+        for c in j['sounds']:
+            for k in range(4):
+                q = requests.get(lib[c], headers={'User-Agent': 'Mozilla/5.0', 'Referer': 'https://pixabay.com/'}, timeout=300)
+                if q.ok:
+                    break
+                time.sleep(5 * (k + 1))
+            q.raise_for_status(); open(os.path.join(w, r, 'snd', c), 'wb').write(q.content)
+        run = lambda *a: subprocess.run([sys.executable, *a], cwd=d, env={**os.environ, 'ENG': R.ROOT, 'UNDER': str(cfg['under'])}, check=True, capture_output=True, text=True).stdout
+        run('base.py', 'voice'); run('breaths.py'); done = []
+        for v in json.load(open(os.path.join(d, 'reel.json')))['versions']:
+            shutil.copy(os.path.join(d, f"plan_{v['id']}.json"), os.path.join(d, 'plan.json')); log = run('mix.py'); n = json.load(open(os.path.join(d, 'plan.json')))['frames']
+            if 'cuts on voice: 0' not in run('check.py'):
+                raise RuntimeError(f'{r}: a cut lands on the voice')
+            old, out = os.path.join(d, 'old.mp4'), os.path.join(d, f"new_{v['id']}.mp4"); finished(v['name'], v['folder'], old)
+            R.sh(['ffmpeg', '-y', '-v', 'error', '-i', old, '-i', os.path.join(d, 'mix.wav'), '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out])
+            a, b = pcm(old), pcm(out); m = min(len(a), len(b)); F = np.fft.rfft(a[:m], 2 * m); G = np.fft.rfft(b[:m], 2 * m); c = np.fft.irfft(G * np.conj(F)); lag = int(c.argmax()); lag -= 2 * m if lag > m else 0
+            rec = {'reel': r, 'id': v['id'], 'mb': round(os.path.getsize(out) / 1048576), 'packets': packets(out), 'want': n, 'same_picture': vmd5(old) == vmd5(out), 'lag_ms': lag / 16, 'match': round(float(c.max() / np.sqrt((a[:m] ** 2).sum() * (b[:m] ** 2).sum())), 3), 'log': log}
+            if rec['packets'] != n or not rec['same_picture'] or abs(rec['lag_ms']) > 5 or rec['match'] < .9:
+                raise RuntimeError(f'new sound does not line up: { {k: x for k, x in rec.items() if k != "log"} }')
+            done.append((v, out, rec)); os.remove(old)
+        for v, out, rec in done:   # both versions passed: only now touch Drive
+            if not cfg.get('dry'):
+                rec['drive_file'] = drive_put(out, v['name'], v['folder']); rec['replaced'] = trash_older(v['name'], v['folder'], rec['drive_file'])
+            if cfg.get('dry') and v['id'] == 'reels':
+                R.sh(['ffmpeg', '-y', '-v', 'error', '-i', out, '-vf', 'scale=720:-2', '-c:v', 'libx264', '-crf', '24', '-preset', 'fast', '-c:a', 'copy', '-movflags', '+faststart', os.path.join(priv, r + '.mp4')])
+            else:
+                R.sh(['ffmpeg', '-y', '-v', 'error', '-i', out, '-vn', '-c:a', 'copy', os.path.join(priv, f"{r}_{v['id']}.m4a")])
+            os.remove(out); chk['files'].append(rec)
+        T[r] = round(time.time() - t1); json.dump({**chk, 'seconds': T}, open(os.path.join(priv, 'check.json'), 'w'), indent=1)
+    return {'files': len(chk['files']), 'seconds': T}
+
+
 def trash_older(name, folder, keep):
     """Move earlier versions of a finished file (same name, same folder) to the bin, once the new one is safely there."""
     import requests
@@ -669,7 +742,7 @@ def main(path):
     try:
         os.makedirs(R.WORK, exist_ok=True)
         src = get_named(cfg['source_name']) if cfg.get('source_name') else R.get_video(cfg['drive_id']) if cfg.get('drive_id') else None
-        st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut, 'watch': watch, 'broll': broll, 'browse': browse, 'hear': hear, 'tags': tags, 'takes': takes, 'full': full, 'reel': reel, 'rename': rename, 'images': images}[cfg['stage']](cfg, src, priv))
+        st.update({'analyze': analyze, 'render': render, 'frames': frames, 'cut': cut, 'watch': watch, 'broll': broll, 'browse': browse, 'hear': hear, 'tags': tags, 'takes': takes, 'full': full, 'reel': reel, 'sound': sound, 'rename': rename, 'images': images}[cfg['stage']](cfg, src, priv))
         seal(priv, outdir, cfg.get('pub', 'longcap/results.pub.pem'))
         st['ok'] = True
     except Exception as e:

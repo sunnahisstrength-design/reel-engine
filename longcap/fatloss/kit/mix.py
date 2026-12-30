@@ -21,6 +21,11 @@ G=-12.2-1.8*np.interp(np.arange(N),np.arange(len(g))*h,g);bed*=db(G)            
 assert len(bed)==N,'background is shorter than the reel'
 q=20*np.log10(np.sqrt((bed[int(.6*SR):N-int(1.3*SR)][:(N-int(2*SR))//4800*4800].reshape(-1,4800)**2).mean(1))+1e-9);assert q.min()>np.median(q)-15,('background drops out',q.min(),np.median(q))
 print('background: quietest 0.1 s is %.1f dB under its middle level, fastest level change %.1f dB per second'%(np.median(q)-q.min(),np.abs(np.diff(G[::480])).max()*100))
+def lufs(x):
+    x.astype(np.float32).tofile('l.f32');return float(re.findall(r'I:\s+(-?[\d.]+) LUFS',subprocess.run(['ffmpeg','-hide_banner','-nostats','-f','f32le','-ar',str(SR),'-ac','1','-i','l.f32','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr)[-1])
+Lv,Lb=lufs(v),lufs(bed);U=os.environ.get('UNDER')                                  # UNDER: how far the nasheed sits below the voice, in loudness as heard, the same for every track
+if U: bed*=db(Lv-float(U)-Lb)
+print('loudness: voice %.1f, nasheed %.1f under it%s'%(Lv,Lv-Lb,', now %s under it'%U if U else ''))
 sp=np.repeat(act,h)>0;r=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);print('voice %.1f  nasheed under voice %.1f  in pauses %.1f'%(r(v[:len(sp)][sp]),r(bed[:len(sp)][sp]),r(bed[:len(sp)][~sp])))
 fx=np.zeros(N);pick=json.load(open(ENG+'/longcap/begging-full/sfxpick.json'));used=set()
 for k,s in enumerate(P['sfx']):

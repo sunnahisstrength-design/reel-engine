@@ -29,12 +29,16 @@ def main():
         C['segs'].append(x);seg(len(C['segs'])-1);os.replace(f"seg{len(C['segs'])-1:02d}.mp4",x['name']+'.mp4');C['segs'].pop()
     open('l.txt','w').write(''.join(f"file 'seg{i:02d}.mp4'\n" for i in range(N)))
     subprocess.run('ffmpeg -y -v error -f concat -safe 0 -i l.txt -c copy base.mp4',shell=True,check=True)
+    voice([r[0] for r in res])
+def voice(ns):
     out=[]
     for i,s in enumerate(C['segs']):
         tk=C['takes'][s['take']]
         x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',tk['file'],'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32)
-        a=round((s['a']-tk['start'])*SR);n=res[i][0]*SR//FPS;y=x[a:a+n].copy();y=np.pad(y,(0,n-len(y)))
+        a=round((s['a']-tk['start'])*SR);n=ns[i]*SR//FPS;y=x[a:a+n].copy();y=np.pad(y,(0,n-len(y)))
         m=int(.008*SR);y[:m]*=np.linspace(0,1,m);y[-m:]*=np.linspace(1,0,m);out.append(y)
     v=np.concatenate(out);w=wave.open('voice.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(v,-1,1)*32767).astype(np.int16).tobytes())
     print('seconds',len(v)/SR)
-if __name__=='__main__': main()
+if __name__=='__main__':
+    if 'voice' in sys.argv: voice([round((s['b']-s['a'])*FPS) for s in C['segs']])       # sound only: same cuts, no picture
+    else: main()
