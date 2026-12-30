@@ -1,0 +1,30 @@
+{
+ "stage": "reel",
+ "source_name": "20260812_171401.mp4",
+ "pub": "longcap/fatloss.pub.pem",
+ "dir": "longcap/fatloss/r14",
+ "cw": 2040,
+ "spans": [
+  [
+   705,
+   725
+  ],
+  [
+   734,
+   752
+  ]
+ ],
+ "clips": [
+  "cable2",
+  "chk2",
+  "db1",
+  "egg1",
+  "fish1",
+  "mind1",
+  "ph2",
+  "walk2"
+ ],
+ "sounds": [
+  "px499769"
+ ]
+}
