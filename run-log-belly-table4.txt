@@ -1,0 +1,37 @@
+building table overlay
++ ffmpeg -y -v error -stats -ss 0.0000 -t 170.7333 -i /tmp/reel/src-1_HnbBpwrgK2gW070UNI6HswTUMLckxD- -f concat -safe 0 -i /tmp/reel/table/list.ffconcat -i /tmp/reel/png/c0000.png -i /tmp/reel/png/c0001.png -i /tmp/reel/png/c0002.png -i /tmp/reel/png/c0003.png -i /tmp/reel/png/c0004.png -i /tmp/reel/png/c0005.png -i /tmp/reel/png/c0006.png -i /tmp/reel/png/c0007.png -i /tmp/reel/png/c0008.png -i /tm
++ ffmpeg -y -v error -i /home/runner/work/reel-engine/reel-engine/_out/belly-table4/final.mp4 -vf fps=1/21.317,scale=270:480,tile=8x1 -frames:v 1 /home/runner/work/reel-engine/reel-engine/_out/belly-table4/sheet.jpg
+{
+ "job": "belly-table4",
+ "step": "render",
+ "started": "2026-12-11T11:02:52Z",
+ "source": {
+  "duration": 170.53,
+  "codec": "h264",
+  "mb": 246.2
+ },
+ "result": {
+  "raw_s": 170.53,
+  "final_s": 170.5333,
+  "pieces": 1,
+  "captions": 272,
+  "final_mb": 29.6,
+  "preview_mb": 6.9
+ },
+ "check": {
+  "silences_over_0.35s": 5,
+  "longest_silence_s": 0.52
+ },
+ "edges": {},
+ "recovered": [],
+ "segs": [
+  [
+   0.0,
+   170.533
+  ]
+ ],
+ "drive": "1Y4txOwEUPVoqlh6NdqppY7oVgcn-VSQT",
+ "drive_move": "already there",
+ "ok": true,
+ "finished": "2026-12-11T11:09:35Z"
+}

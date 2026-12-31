@@ -1,0 +1,5 @@
+{
+ "stage": "react",
+ "ok": false,
+ "error": "HTTPError: 400 Client Error: Bad Request for url: https://s3.us-east-1.amazonaws.com/ai-sfx-library/sfx/batches/creator-1000-46dd010c689c/fun/fun-lone-cricket-chirp-and-stop-1181--sha256-64ef13ecee4af389.wav?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAQLTYEZQZWUJM2SLG%2F20261230%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261230T201007Z&X-Amz-Expires=21600&X-Amz-SignedHeaders=host&X-Amz"
+}

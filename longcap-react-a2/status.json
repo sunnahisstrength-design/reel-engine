@@ -1,0 +1,5 @@
+{
+ "stage": "analyze",
+ "ok": false,
+ "error": "CalledProcessError: Command '['ffmpeg', '-y', '-v', 'error', '-i', '/tmp/reel/src-named', '-map', '0:a:0', '-c:a', 'libopus', '-b:a', '160k', '-ar', '48000', '/tmp/reel/priv/audio.ogg']' returned non-zero exit status 234."
+}

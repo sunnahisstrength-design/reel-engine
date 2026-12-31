@@ -1,0 +1,11 @@
+{
+ "job": "trash-ramadan-ready-v1",
+ "step": "move",
+ "started": "2026-12-28T18:32:42Z",
+ "moves": [],
+ "trashed": [
+  200
+ ],
+ "ok": true,
+ "finished": "2026-12-28T18:32:44Z"
+}
